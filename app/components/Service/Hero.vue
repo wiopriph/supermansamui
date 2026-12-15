@@ -3,7 +3,6 @@ import {
   CONTACT_PHONE,
   SOCIALS_WHATSAPP,
   SOCIALS_LINE,
-  SOCIALS_MESSENGER,
 } from '~/constants/contacts';
 import type { SocialKey } from '~/composables/useAnalyticsEvent';
 
@@ -13,57 +12,23 @@ const props = defineProps<{
   description: string;
   imageSrc: string;
   page: string;
-  /** Small line above the title, e.g. the project location */
+  /** Small line above the title; service pages get a default one */
   eyebrow?: string;
-  eyebrowIcon?: string;
+  /** Headline price, e.g. "from 1,000 ฿/hour" */
+  price?: string;
+  priceNote?: string;
 }>();
 
-
-type Item =
-  | {
-    type: 'phone';
-    icon: string;
-    label: string;
-    link: string;
-  }
-  | {
-    type: 'social';
-    key: SocialKey;
-    icon: string;
-    link: string;
-  };
-
-const items = computed(() => [
-  {
-    type: 'phone',
-    icon: 'i-lucide-phone',
-    label: CONTACT_PHONE,
-    link: `tel:${CONTACT_PHONE}`,
-  },
-  {
-    type: 'social',
-    key: 'whatsapp',
-    icon: 'i-simple-icons-whatsapp',
-    link: SOCIALS_WHATSAPP,
-  },
-  {
-    type: 'social',
-    key: 'line',
-    icon: 'i-simple-icons-line',
-    link: SOCIALS_LINE,
-  },
-  {
-    type: 'social',
-    key: 'messenger',
-    icon: 'i-simple-icons-messenger',
-    link: SOCIALS_MESSENGER,
-  },
-].filter((item) => item.link));
-
-
 const LOCATION = 'hero';
-const { locale } = useI18n();
+
+const { t, locale } = useI18n();
+const route = useRoute();
 const { trackPhoneClick, trackSocialClick } = useAnalyticsEvent();
+
+const isServicePage = computed(() => String(route.name ?? '').startsWith('services'));
+const eyebrowText = computed(() => props.eyebrow ?? (isServicePage.value ? t('service') : ''));
+
+const whatsappLink = computed(() => `${SOCIALS_WHATSAPP}?text=${encodeURIComponent(t('message', { title: props.title }))}`);
 
 const onPhoneClick = () => {
   trackPhoneClick({
@@ -74,90 +39,114 @@ const onPhoneClick = () => {
   });
 };
 
-const onSocialClick = (item: Extract<Item, { type: 'social' }>) => {
+const onSocialClick = (social: SocialKey, url: string) => {
   trackSocialClick({
     page: props.page,
     locale: locale.value,
     location: LOCATION,
-    social: item.key,
-    url: item.link,
+    social,
+    url,
   });
-};
-
-const onClick = (item: Item) => {
-  if (item.type === 'phone') {
-    onPhoneClick();
-  } else {
-    onSocialClick(item);
-  }
 };
 </script>
 
+<i18n lang="json">
+{
+  "ru": {
+    "service": "Услуга · Ко Самуи",
+    "whatsapp": "Узнать цену в WhatsApp",
+    "message": "Здравствуйте! Интересует: {title}. Хочу узнать цену."
+  },
+  "en": {
+    "service": "Service · Koh Samui",
+    "whatsapp": "Get a quote on WhatsApp",
+    "message": "Hi! I'm interested in: {title}. I'd like a quote."
+  },
+  "th": {
+    "service": "บริการ · เกาะสมุย",
+    "whatsapp": "สอบถามราคาทาง WhatsApp",
+    "message": "สวัสดีครับ สนใจ: {title} ขอสอบถามราคาครับ"
+  }
+}
+</i18n>
+
 <template>
-  <section class="bleed relative flex min-h-[380px] items-end overflow-hidden sm:min-h-[460px] lg:min-h-[540px]">
+  <section class="grid gap-8 pt-8 pb-10 sm:pt-12 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-12 lg:pb-14">
+    <div>
+      <p
+        v-if="eyebrowText"
+        class="eyebrow"
+      >
+        {{ eyebrowText }}
+      </p>
+
+      <h1 class="mt-5 text-4xl leading-[1.05] font-bold text-balance text-highlighted sm:text-5xl xl:text-6xl">
+        {{ title }}
+      </h1>
+
+      <p class="mt-5 max-w-xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
+        {{ description }}
+      </p>
+
+      <div
+        v-if="price"
+        class="mt-7 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-y border-default py-4"
+      >
+        <span class="font-display text-3xl font-bold text-highlighted">{{ price }}</span>
+
+        <span
+          v-if="priceNote"
+          class="text-sm leading-6 text-muted"
+        >{{ priceNote }}</span>
+      </div>
+
+      <div class="mt-7 flex flex-wrap gap-3">
+        <UButton
+          :to="whatsappLink"
+          target="_blank"
+          rel="noopener"
+          icon="i-simple-icons-whatsapp"
+          trailingIcon="i-lucide-arrow-right"
+          size="xl"
+          class="w-full justify-center font-semibold sm:w-auto"
+          @click="onSocialClick('whatsapp', SOCIALS_WHATSAPP)"
+        >
+          {{ t('whatsapp') }}
+        </UButton>
+
+        <UButton
+          :to="SOCIALS_LINE"
+          target="_blank"
+          rel="noopener"
+          icon="i-simple-icons-line"
+          color="neutral"
+          variant="outline"
+          size="xl"
+          class="flex-1 justify-center sm:flex-none"
+          @click="onSocialClick('line', SOCIALS_LINE)"
+        >
+          LINE
+        </UButton>
+
+        <UButton
+          :to="`tel:${CONTACT_PHONE}`"
+          icon="i-lucide-phone"
+          color="neutral"
+          variant="outline"
+          size="xl"
+          class="flex-1 justify-center font-mono sm:flex-none"
+          @click="onPhoneClick"
+        >
+          {{ CONTACT_PHONE }}
+        </UButton>
+      </div>
+    </div>
+
     <img
       :src="imageSrc"
       :alt="title"
       fetchpriority="high"
-      class="absolute inset-0 h-full w-full object-cover object-center md:object-left"
+      class="aspect-video w-full rounded-sm object-cover lg:aspect-[4/3]"
     >
-
-    <!-- Heavier at the bottom on phones, where only the title sits on the photo -->
-    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/5 md:from-black/60 md:via-black/25 md:to-black/10" />
-
-    <!-- From md the text sits on the left, so darken that side regardless of the photo -->
-    <div class="absolute inset-0 hidden bg-gradient-to-r from-black/70 via-black/35 to-transparent md:block" />
-
-    <div class="relative z-10 w-full py-6 sm:py-10">
-      <div class="max-w-3xl text-white [text-shadow:0_1px_3px_rgb(0_0_0/0.45)]">
-        <div class="mb-3 h-1.5 w-16 bg-primary md:mb-4" />
-
-        <p
-          v-if="eyebrow"
-          class="mb-3 inline-flex items-center gap-1.5 text-sm font-semibold tracking-wider text-white/85 uppercase md:mb-4"
-        >
-          <UIcon
-            v-if="eyebrowIcon"
-            :name="eyebrowIcon"
-            class="size-4"
-          />
-          {{ eyebrow }}
-        </p>
-
-        <h1 class="mb-5 text-3xl leading-[1.1] font-bold text-balance sm:text-5xl lg:text-6xl">
-          {{ title }}
-        </h1>
-
-        <p class="mb-6 hidden text-base leading-7 text-white/80 sm:text-lg md:block">
-          {{ description }}
-        </p>
-
-        <div class="flex flex-wrap gap-3">
-          <UButton
-            v-for="(item, index) in items"
-            :key="index"
-            :to="item.link"
-            :icon="item.icon"
-            :target="item.type === 'social' ? '_blank' : undefined"
-            :rel="item.type === 'social' ? 'noopener' : undefined"
-            color="primary"
-            variant="solid"
-            size="lg"
-            @click="onClick(item as Item)"
-          >
-            <span
-              v-if="item.label"
-              class="hidden sm:block"
-              v-text="item.label"
-            />
-          </UButton>
-        </div>
-      </div>
-    </div>
   </section>
-
-  <!-- On phones the description moves below the photo, onto a white background -->
-  <p class="mt-6 text-base leading-7 text-toned md:hidden">
-    {{ description }}
-  </p>
 </template>

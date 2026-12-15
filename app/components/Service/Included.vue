@@ -2,53 +2,48 @@
 type FeatureItem = {
   title: string
   description?: string
-  icon?: string
 };
 
 const props = withDefaults(defineProps<{
   title: string
   items: FeatureItem[]
-  /** 'muted' gives the section a light grey full-width background */
+  /** 'muted' puts the section on a full-width band */
   tone?: 'default' | 'muted'
 }>(), {
   tone: 'default',
 });
+
+const numberOf = (index: number) => String(index + 1).padStart(2, '0');
 </script>
 
 <template>
   <section
     :class="[
-      'space-y-10 py-14',
-      props.tone === 'muted' && 'bleed bg-elevated/60',
+      'py-14',
+      props.tone === 'muted' && 'bleed border-y border-default bg-elevated/60',
     ]"
   >
     <CoreSectionHeading :title="props.title" />
 
-    <div class="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-      <div
+    <ol class="mt-10 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+      <li
         v-for="(item, index) in props.items"
         :key="index"
-        class="flex gap-4"
+        class="border-t border-default py-5"
       >
-        <span class="flex size-11 shrink-0 items-center justify-center rounded-md bg-secondary/10 text-secondary">
-          <UIcon
-            :name="item.icon || 'i-heroicons-check-circle'"
-            class="size-5"
-          />
-        </span>
+        <span class="font-mono text-xs font-medium text-primary">{{ numberOf(index) }}</span>
 
-        <div>
-          <h3
-            class="text-lg font-semibold text-highlighted"
-            v-text="item.title"
-          />
+        <h3
+          class="mt-2 text-xl leading-6 font-semibold text-highlighted"
+          v-text="item.title"
+        />
 
-          <p
-            class="mt-1 text-sm leading-6 text-muted"
-            v-text="item.description"
-          />
-        </div>
-      </div>
-    </div>
+        <p
+          v-if="item.description"
+          class="mt-2 text-sm leading-6 text-muted"
+          v-text="item.description"
+        />
+      </li>
+    </ol>
   </section>
 </template>

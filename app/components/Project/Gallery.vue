@@ -2,6 +2,8 @@
 type GalleryItem = {
   src: string
   alt: string
+  /** Short caption; the alt text is shown when it is missing */
+  title?: string
 };
 
 const props = defineProps<{
@@ -108,7 +110,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
           </button>
 
           <figcaption class="mt-2.5 text-sm leading-5 text-muted">
-            {{ item.alt }}
+            {{ item.title ?? item.alt }}
           </figcaption>
         </figure>
       </li>
@@ -186,7 +188,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
             />
 
             <p class="min-h-10 flex-1 text-sm leading-5 text-default sm:max-w-2xl sm:flex-none sm:text-center sm:text-base">
-              {{ active?.alt }}
+              {{ active?.title ?? active?.alt }}
             </p>
 
             <UButton

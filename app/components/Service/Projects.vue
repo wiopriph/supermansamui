@@ -1,59 +1,91 @@
 <script setup lang="ts">
+import { getEquipmentById, type EquipmentCategory } from '~/data/equipment';
+
+
 const props = defineProps<{
   service?: string
+  /** Show projects where a machine of this category worked, whatever the project's service */
+  equipmentCategory?: EquipmentCategory
+  /** Pin exact projects, in this order */
+  slugs?: string[]
+  /** Slugs already shown elsewhere on the page */
+  exclude?: string[]
   limit?: number
 }>();
 
 const { t, locale } = useI18n();
 const localeRoute = useLocaleRoute();
-const service = computed(() => props.service);
 const collectionName = computed(() => `projects_${locale.value}` as 'projects_en' | 'projects_ru' | 'projects_th');
 
 const { data: projects } = await useAsyncData(
-  () => `service-projects-${locale.value}-${service.value ?? 'all'}`,
-  () => {
-    const q = queryCollection(collectionName.value).order('date', 'DESC');
-
-    if (service.value) q.where('service', '=', service.value);
-
-    return q.all();
-  },
-  { watch: [locale, service] },
+  () => `service-projects-${locale.value}`,
+  () => queryCollection(collectionName.value)
+    .select('slug', 'title', 'cover', 'location', 'date', 'service', 'equipment', 'beforeAfter')
+    .order('date', 'DESC')
+    .all(),
+  { watch: [locale] },
 );
 
-const latestProjects = computed(() => (projects.value || []).slice(0, props.limit ?? (props.service ? 2 : 4)));
+const latestProjects = computed(() => {
+  const all = projects.value ?? [];
+
+  let matched = all;
+
+  if (props.slugs) {
+    matched = props.slugs.map(slug => all.find(project => project.slug === slug)).filter(project => project !== undefined);
+  } else if (props.equipmentCategory) {
+    matched = all.filter(project => (project.equipment ?? []).some(id => getEquipmentById(id)?.category === props.equipmentCategory));
+  } else if (props.service && props.service !== 'earthworks') {
+    matched = all.filter(project => project.service === props.service);
+  }
+
+  return matched
+    .filter(project => !props.exclude?.includes(project.slug))
+    .slice(0, props.limit ?? 3);
+});
+
+const titleKey = computed(() => {
+  if (props.equipmentCategory) {
+    return props.equipmentCategory === 'truck' ? 'titleTruck' : 'titleExcavator';
+  }
+
+  return props.service ? 'title' : 'titleAll';
+});
 </script>
 
 <i18n lang="json">
 {
   "ru": {
     "serviceProjects": {
-      "title": "Последние проекты",
+      "title": "Ещё проекты по этой услуге",
       "titleAll": "Выполненные работы на Самуи",
-      "description": "Примеры выполненных работ по этой услуге на Самуи.",
+      "description": "Разбор с фото: что было, что сделали, какая техника работала.",
       "descriptionAll": "Расчистка участков, рытьё котлованов, дренаж, выравнивание - смотрите реальные объекты с фото.",
-      "readMore": "Смотреть проект",
-      "viewAll": "Все проекты"
+      "viewAll": "Все проекты",
+      "titleExcavator": "Где работали наши экскаваторы",
+      "titleTruck": "Что и куда мы возили"
     }
   },
   "en": {
     "serviceProjects": {
-      "title": "Recent projects",
+      "title": "More projects for this service",
       "titleAll": "Completed work on Koh Samui",
-      "description": "Examples of completed work for this service on Koh Samui.",
+      "description": "Write-ups with photos: what the site looked like, what we did and which machines worked.",
       "descriptionAll": "Land clearing, pool excavations, drainage, leveling - real projects with photos from across the island.",
-      "readMore": "View project",
-      "viewAll": "All projects"
+      "viewAll": "All projects",
+      "titleExcavator": "Where our excavators worked",
+      "titleTruck": "What we hauled and where"
     }
   },
   "th": {
     "serviceProjects": {
-      "title": "โครงการล่าสุด",
+      "title": "ผลงานอื่นของบริการนี้",
       "titleAll": "งานที่เสร็จแล้วบนเกาะสมุย",
-      "description": "ตัวอย่างงานบริการประเภทนี้ที่ทำเสร็จแล้วบนเกาะสมุย",
+      "description": "รายละเอียดพร้อมรูป: สภาพก่อนทำ สิ่งที่เราทำ และเครื่องจักรที่ใช้",
       "descriptionAll": "เคลียร์พื้นที่ ขุดบ่อ ระบายน้ำ ปรับระดับ - ดูงานจริงพร้อมรูปภาพจากทั่วเกาะ",
-      "readMore": "ดูโครงการ",
-      "viewAll": "ผลงานทั้งหมด"
+      "viewAll": "ผลงานทั้งหมด",
+      "titleExcavator": "งานที่รถขุดของเราทำ",
+      "titleTruck": "เราขนอะไร ไปที่ไหน"
     }
   }
 }
@@ -62,58 +94,14 @@ const latestProjects = computed(() => (projects.value || []).slice(0, props.limi
 <template>
   <section
     v-if="latestProjects.length"
-    class="py-10 sm:py-14"
+    class="py-14"
   >
-    <CoreSectionHeading
-      :title="service ? t('serviceProjects.title') : t('serviceProjects.titleAll')"
-      :subtitle="service ? t('serviceProjects.description') : t('serviceProjects.descriptionAll')"
-    />
+    <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+      <CoreSectionHeading
+        :title="t(`serviceProjects.${titleKey}`)"
+        :subtitle="titleKey === 'titleAll' ? t('serviceProjects.descriptionAll') : t('serviceProjects.description')"
+      />
 
-    <div class="mt-10 grid gap-5 md:grid-cols-2">
-      <NuxtLink
-        v-for="project in latestProjects"
-        :key="project.id"
-        :to="localeRoute({ name: 'projects-slug', params: { slug: project.slug } })"
-        class="group grid overflow-hidden rounded-md bg-default ring ring-default transition hover:bg-elevated/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:grid-cols-[180px_minmax(0,1fr)]"
-      >
-        <div class="aspect-video overflow-hidden bg-elevated sm:aspect-auto">
-          <img
-            :src="project.cover"
-            :alt="project.title"
-            loading="lazy"
-            class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
-          >
-        </div>
-
-        <div class="flex min-w-0 flex-col p-5">
-          <p class="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-secondary uppercase">
-            <UIcon
-              name="i-lucide-map-pin"
-              class="size-3.5"
-            />
-            {{ project.location }}
-          </p>
-
-          <h3 class="mt-2 text-lg font-semibold leading-6 text-highlighted">
-            {{ project.title }}
-          </h3>
-
-          <p class="mt-2 line-clamp-2 text-sm leading-6 text-muted">
-            {{ project.summary }}
-          </p>
-
-          <span class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary sm:mt-auto sm:pt-4">
-            {{ t('serviceProjects.readMore') }}
-            <UIcon
-              name="i-lucide-arrow-up-right"
-              class="size-4"
-            />
-          </span>
-        </div>
-      </NuxtLink>
-    </div>
-
-    <div class="mt-6 flex">
       <UButton
         :to="localeRoute({ name: 'projects' })"
         variant="outline"
@@ -122,6 +110,20 @@ const latestProjects = computed(() => (projects.value || []).slice(0, props.limi
       >
         {{ t('serviceProjects.viewAll') }}
       </UButton>
+    </div>
+
+    <div class="mt-10 grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+      <ProjectCard
+        v-for="project in latestProjects"
+        :key="project.slug"
+        :slug="project.slug"
+        :title="project.title"
+        :cover="project.cover"
+        :location="project.location"
+        :date="project.date"
+        :service="project.service"
+        :hasBeforeAfter="Boolean(project.beforeAfter?.length)"
+      />
     </div>
   </section>
 </template>

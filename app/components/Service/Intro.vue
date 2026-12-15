@@ -1,14 +1,14 @@
 <script setup lang="ts">
-const props = defineProps<{
+defineProps<{
   text: string
 }>();
 </script>
 
 <template>
-  <section class="py-12">
+  <section class="border-t border-default py-10 sm:py-12">
     <p
-      class="text-lg leading-8 text-toned"
-      v-text="props.text"
+      class="max-w-3xl text-lg leading-8 text-default sm:text-xl sm:leading-9"
+      v-text="text"
     />
   </section>
 </template>

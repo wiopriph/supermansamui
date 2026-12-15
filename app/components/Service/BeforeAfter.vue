@@ -37,49 +37,43 @@ const localePath = useLocalePath();
 </i18n>
 
 <template>
-  <section class="space-y-10 py-14">
+  <section class="py-14">
     <CoreSectionHeading :title="title" />
 
-    <div class="space-y-6">
-      <UCard
-        v-for="(item, index) in items"
-        :key="index"
-        class="overflow-hidden"
+    <div class="mt-10 grid gap-x-7 gap-y-12 lg:grid-cols-2">
+      <article
+        v-for="item in items"
+        :key="item.slug"
       >
-        <div class="space-y-5">
-          <div class="space-y-4">
-            <BeforeAfterSlider
-              v-for="(pair, pairIndex) in item.pairs"
-              :key="pairIndex"
-              :beforeImage="pair.beforeImage"
-              :beforeAlt="pair.beforeAlt"
-              :afterImage="pair.afterImage"
-              :afterAlt="pair.afterAlt"
-            />
-          </div>
-
-          <div class="space-y-3">
-            <h3
-              class="text-lg font-semibold sm:text-xl"
-              v-text="item.title"
-            />
-
-            <p
-              v-if="item.description"
-              class="text-sm leading-relaxed text-muted sm:text-base"
-              v-text="item.description"
-            />
-
-            <UButton
-              :to="localePath({ name: 'projects-slug', params: { slug: item.slug } })"
-              variant="outline"
-              size="sm"
-            >
-              {{ t('details') }}
-            </UButton>
-          </div>
+        <div class="space-y-4">
+          <BeforeAfterSlider
+            v-for="(pair, pairIndex) in item.pairs"
+            :key="pairIndex"
+            v-bind="pair"
+          />
         </div>
-      </UCard>
+
+        <h3
+          class="mt-5 text-xl leading-6 font-semibold text-highlighted sm:text-2xl"
+          v-text="item.title"
+        />
+
+        <p
+          v-if="item.description"
+          class="mt-2 text-sm leading-6 text-muted sm:text-base sm:leading-7"
+          v-text="item.description"
+        />
+
+        <UButton
+          :to="localePath({ name: 'projects-slug', params: { slug: item.slug } })"
+          variant="link"
+          color="neutral"
+          trailingIcon="i-lucide-arrow-right"
+          class="mt-3 px-0 font-semibold underline decoration-primary decoration-2 underline-offset-4"
+        >
+          {{ t('details') }}
+        </UButton>
+      </article>
     </div>
   </section>
 </template>

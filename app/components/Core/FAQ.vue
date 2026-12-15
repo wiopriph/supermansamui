@@ -39,17 +39,22 @@ useHead(() => ({
 </script>
 
 <template>
-  <section class="py-14">
+  <section class="grid gap-8 py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-14">
     <CoreSectionHeading
       v-if="props.title"
       :title="props.title"
+      class="lg:sticky lg:top-24 lg:self-start"
     />
 
     <UAccordion
       :items="accordionItems"
       :unmountOnHide="false"
       type="multiple"
-      class="mt-8"
+      class="border-t border-inverted"
+      :ui="{
+        trigger: 'py-4 text-base font-medium sm:text-lg',
+        body: 'max-w-2xl pb-5 text-base leading-7 text-muted',
+      }"
     />
   </section>
 </template>
