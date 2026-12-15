@@ -83,17 +83,52 @@ const coverUrl = computed(() => absoluteUrl(project.value?.cover ?? ''));
 
 // ─── Equipment used ──────────────────────────────────────────────────────────
 
-const equipmentUsed = computed(() => (project.value?.equipment ?? []).map(id => getEquipmentById(id)).filter(Boolean));
+const formatPrice = (value: number) => `${new Intl.NumberFormat(locale.value).format(value)} ฿`;
+
+const equipmentUsed = computed(() => (project.value?.equipment ?? [])
+  .map(id => getEquipmentById(id))
+  .filter(machine => machine !== undefined)
+  .map((machine) => {
+    const { hour, trip } = machine.prices;
+
+    let price = '';
+
+    if (hour) {
+      price = t('perHour', { price: formatPrice(hour) });
+    } else if (trip) {
+      price = t('perTrip', { price: formatPrice(trip) });
+    }
+
+    return {
+      id: machine.id,
+      name: machine.name,
+      image: machine.image,
+      type: machine.i18n[locale.value as 'en' | 'ru' | 'th']?.type ?? machine.i18n.en.type,
+      price,
+    };
+  }));
+
+// ─── Fact sheet ──────────────────────────────────────────────────────────────
+
+const { factsFor, dateFor } = useProjectFacts(locale);
+
+const specs = computed(() => {
+  if (!project.value) return [];
+
+  return [
+    { key: 'location', label: t('locationLabel'), value: project.value.location },
+    { key: 'service', label: t('serviceLabel'), value: serviceLabel.value, to: servicePath.value },
+    ...factsFor(project.value),
+    { key: 'date', label: t('dateLabel'), value: dateFor(project.value.date) },
+  ];
+});
+
+const mainPair = computed(() => project.value?.beforeAfter?.[0]);
+const otherPairs = computed(() => project.value?.beforeAfter?.slice(1) ?? []);
 
 // ─── Gallery ──────────────────────────────────────────────────────────────────
 
-const galleryItems = computed(() =>
-  (project.value?.gallery ?? []).map(item => ({
-    src: item.src,
-    alt: item.alt,
-    title: item.alt,
-  })),
-);
+const galleryItems = computed(() => (project.value?.gallery ?? []).map(item => ({ src: item.src, alt: item.alt })));
 
 // ─── Schema ───────────────────────────────────────────────────────────────────
 
@@ -191,56 +226,77 @@ useHead(() => {
   "ru": {
     "nav": {
       "home": "Главная",
-      "projects": "Все проекты"
+      "projects": "Все проекты",
+      "crumb": "Проекты"
     },
     "details": "О проекте",
     "serviceLabel": "Услуга",
     "locationLabel": "Локация",
-    "gallery": "Галерея проекта",
+    "gallery": "Фотоотчёт",
     "beforeAfterTitle": "До и после",
     "relatedProjects": "Похожие проекты",
     "relatedServices": "Связанные услуги",
     "contacts": "Обсудить похожий проект",
     "contactsDescription": "Расскажите о вашем участке - подберём технику и порядок работ.",
-    "contactButton": "Обсудить проект",
+    "contactButton": "Обсудить мою задачу",
     "contactMessage": "Здравствуйте! Увидел у вас проект «{title}» ({location}). У меня похожая задача, хочу обсудить.",
-    "equipmentUsed": "Использованная техника"
+    "equipmentUsed": "Техника на объекте",
+    "dateLabel": "Дата",
+    "moreBeforeAfter": "Ещё до и после",
+    "perHour": "от {price}/час",
+    "perTrip": "от {price}/рейс",
+    "sideTitle": "Похожая задача?",
+    "sideDescription": "Опишите задачу и пришлите фото или адрес - назовём цену и срок."
   },
   "en": {
     "nav": {
       "home": "Home",
-      "projects": "All projects"
+      "projects": "All projects",
+      "crumb": "Projects"
     },
     "details": "Project details",
     "serviceLabel": "Service",
     "locationLabel": "Location",
-    "gallery": "Project gallery",
+    "gallery": "Photo report",
     "beforeAfterTitle": "Before & after",
     "relatedProjects": "Related projects",
     "relatedServices": "Related services",
     "contacts": "Discuss a similar project",
     "contactsDescription": "Tell us about your site and we will suggest the right machinery and work plan.",
-    "contactButton": "Discuss your project",
+    "contactButton": "Discuss my job",
     "contactMessage": "Hi! I saw your project \"{title}\" ({location}). I have a similar job and would like to discuss it.",
-    "equipmentUsed": "Equipment used"
+    "equipmentUsed": "Machines on site",
+    "dateLabel": "Date",
+    "moreBeforeAfter": "More before & after",
+    "perHour": "from {price}/hr",
+    "perTrip": "from {price}/trip",
+    "sideTitle": "A similar job?",
+    "sideDescription": "Describe the job and send photos or the address - we will quote a price and timing."
   },
   "th": {
     "nav": {
       "home": "หน้าหลัก",
-      "projects": "ผลงานทั้งหมด"
+      "projects": "ผลงานทั้งหมด",
+      "crumb": "ผลงาน"
     },
     "details": "เกี่ยวกับโครงการ",
     "serviceLabel": "บริการ",
     "locationLabel": "สถานที่",
-    "gallery": "แกลเลอรีโครงการ",
+    "gallery": "ภาพหน้างาน",
     "beforeAfterTitle": "ก่อนและหลัง",
     "relatedProjects": "โครงการที่เกี่ยวข้อง",
     "relatedServices": "บริการที่เกี่ยวข้อง",
     "contacts": "คุยเรื่องโครงการที่คล้ายกัน",
     "contactsDescription": "บอกเราเกี่ยวกับพื้นที่ของคุณ แล้วเราจะแนะนำเครื่องจักรและลำดับงานที่เหมาะสม",
-    "contactButton": "ปรึกษาโครงการ",
+    "contactButton": "ปรึกษางานของฉัน",
     "contactMessage": "สวัสดีครับ/ค่ะ เห็นผลงาน \"{title}\" ({location}) ของคุณ ผม/ดิฉันมีงานคล้ายกัน อยากปรึกษาครับ/ค่ะ",
-    "equipmentUsed": "เครื่องจักรที่ใช้"
+    "equipmentUsed": "เครื่องจักรที่ใช้ในงาน",
+    "dateLabel": "วันที่",
+    "moreBeforeAfter": "ก่อนและหลังเพิ่มเติม",
+    "perHour": "เริ่ม {price}/ชม.",
+    "perTrip": "เริ่ม {price}/เที่ยว",
+    "sideTitle": "มีงานลักษณะเดียวกัน?",
+    "sideDescription": "เล่างานของคุณ พร้อมส่งรูปหรือพิกัดมาให้เรา เราจะแจ้งราคาและระยะเวลา"
   }
 }
 </i18n>
@@ -250,292 +306,231 @@ useHead(() => {
     v-if="project"
     class="pb-12 sm:pb-16"
   >
-    <ServiceHero
-      :title="project.title"
-      :description="project.summary"
-      :imageSrc="project.cover"
-      :page="projectPath"
-      :eyebrow="project.location"
-      eyebrowIcon="i-lucide-map-pin"
-    />
-
-    <nav
-      :aria-label="t('nav.projects')"
-      class="mx-auto mt-6 sm:mt-8"
-    >
-      <ol class="flex min-w-0 items-center gap-2 text-sm text-muted">
-        <li class="hidden sm:block">
-          <NuxtLink
-            :to="localePath({ name: 'index' })"
-            class="transition hover:text-highlighted"
-          >
-            {{ t('nav.home') }}
-          </NuxtLink>
-        </li>
-
-        <li
-          class="hidden sm:block"
-          aria-hidden="true"
+    <header class="pt-7 sm:pt-9">
+      <nav
+        :aria-label="t('nav.projects')"
+        class="data-label flex min-w-0 items-center gap-2"
+      >
+        <NuxtLink
+          :to="projectsListPath"
+          class="inline-flex items-center gap-1.5 hover:text-highlighted"
         >
-          /
-        </li>
-
-        <li>
-          <NuxtLink
-            :to="projectsListPath"
-            class="inline-flex items-center gap-1.5 transition hover:text-highlighted"
-          >
-            <UIcon
-              name="i-lucide-arrow-left"
-              class="size-4 sm:hidden"
-            />
-            {{ t('nav.projects') }}
-          </NuxtLink>
-        </li>
-
-        <li
-          class="hidden sm:block"
-          aria-hidden="true"
-        >
-          /
-        </li>
-
-        <li class="hidden min-w-0 truncate text-highlighted sm:block">
-          {{ project.title }}
-        </li>
-      </ol>
-    </nav>
-
-    <!--
-      Phones: one column, ordered text -> gallery -> sidebar via `order`.
-      lg: the inner wrapper becomes a two-column grid (text + sticky sidebar), the gallery follows it full width.
-      The sidebar must not share a parent with the gallery, otherwise `sticky` would ride over it.
-    -->
-    <div class="mx-auto mt-10 grid gap-8 sm:mt-14 lg:block">
-      <div class="contents lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-10">
-        <div class="order-1 min-w-0 lg:order-none">
-          <section
-            v-if="project?.beforeAfter?.length"
-            class="mb-10 sm:mb-14"
-          >
-            <h2
-              class="title-bar mb-5 text-2xl font-semibold text-highlighted"
-              v-text="t('beforeAfterTitle')"
-            />
-
-            <!-- A single pair takes the full column width, several pairs go side by side -->
-            <div
-              class="grid gap-5"
-              :class="project.beforeAfter.length > 1 && 'sm:grid-cols-2'"
-            >
-              <BeforeAfterSlider
-                v-for="(pair, i) in project.beforeAfter"
-                :key="i"
-                :beforeImage="pair.beforeImage"
-                :beforeAlt="pair.beforeAlt"
-                :afterImage="pair.afterImage"
-                :afterAlt="pair.afterAlt"
-              />
-            </div>
-          </section>
-
-          <ContentRenderer
-            :value="project"
-            class="prose prose-lg prose-neutral max-w-none dark:prose-invert prose-headings:text-highlighted prose-p:leading-8 prose-p:text-muted sm:prose-p:leading-9"
+          <UIcon
+            name="i-lucide-arrow-left"
+            class="size-3.5"
           />
+          {{ t('nav.crumb') }}
+        </NuxtLink>
+
+        <span aria-hidden="true">/</span>
+
+        <span class="truncate">{{ serviceLabel }}</span>
+      </nav>
+
+      <h1 class="mt-5 max-w-5xl text-3xl leading-[1.08] font-bold text-balance text-highlighted sm:text-5xl lg:text-6xl">
+        {{ project.title }}
+      </h1>
+
+      <p class="mt-5 max-w-3xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
+        {{ project.summary }}
+      </p>
+
+      <dl class="mt-8 grid grid-cols-2 border-t border-inverted sm:mt-10 sm:flex sm:flex-wrap">
+        <div
+          v-for="spec in specs"
+          :key="spec.key"
+          class="border-b border-default py-4 pr-5 max-sm:odd:border-r max-sm:even:pl-5 sm:flex-1 sm:not-first:pl-5 sm:not-last:border-r"
+        >
+          <dt class="data-label">
+            {{ spec.label }}
+          </dt>
+
+          <dd class="mt-1 font-display text-xl leading-snug font-semibold text-highlighted sm:text-2xl">
+            <NuxtLink
+              v-if="'to' in spec && spec.to"
+              :to="spec.to"
+              class="underline decoration-primary decoration-2 underline-offset-4 hover:text-primary"
+            >
+              {{ spec.value }}
+            </NuxtLink>
+
+            <template v-else>
+              {{ spec.value }}
+            </template>
+          </dd>
+        </div>
+      </dl>
+    </header>
+
+    <div class="mt-8 sm:mt-10">
+      <BeforeAfterSlider
+        v-if="mainPair"
+        v-bind="mainPair"
+        class="lg:aspect-[21/9]"
+      />
+
+      <img
+        v-else
+        :src="project.cover"
+        :alt="project.title"
+        fetchpriority="high"
+        class="aspect-video w-full rounded-sm object-cover lg:aspect-[21/9]"
+      >
+    </div>
+
+    <div class="mt-10 grid gap-10 sm:mt-14 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-14">
+      <ContentRenderer
+        :value="project"
+        class="project-prose max-w-3xl min-w-0"
+      />
+
+      <aside class="space-y-5 lg:sticky lg:top-24">
+        <div class="rounded-sm border-t-2 border-primary bg-elevated p-5">
+          <h2 class="font-display text-2xl font-semibold text-highlighted">
+            {{ t('sideTitle') }}
+          </h2>
+
+          <p class="mt-2 text-base leading-6 text-muted">
+            {{ t('sideDescription') }}
+          </p>
+
+          <CoreContactModal
+            :page="projectPath"
+            location="project_sidebar"
+            :name="project.title"
+            :message="contactMessage"
+            :title="t('contacts')"
+            :description="t('contactsDescription')"
+          >
+            <UButton
+              trailingIcon="i-lucide-arrow-right"
+              size="lg"
+              class="mt-5 w-full justify-center font-semibold"
+            >
+              {{ t('contactButton') }}
+            </UButton>
+          </CoreContactModal>
         </div>
 
-        <aside class="order-3 space-y-5 lg:order-none lg:sticky lg:top-24 lg:self-start">
-          <div class="rounded-md bg-elevated/60 p-5 ring ring-default">
-            <h2 class="title-bar text-xl font-semibold text-highlighted">
-              {{ t('details') }}
-            </h2>
+        <div
+          v-if="equipmentUsed.length"
+          class="rounded-sm bg-elevated p-5"
+        >
+          <h2 class="data-label">
+            {{ t('equipmentUsed') }}
+          </h2>
 
-            <dl class="mt-5 divide-y divide-default">
-              <div class="pb-4">
-                <dt class="text-xs font-semibold uppercase tracking-wide text-muted">
-                  {{ t('serviceLabel') }}
-                </dt>
-
-                <dd class="mt-1.5 font-medium">
-                  <NuxtLink
-                    v-if="servicePath"
-                    :to="servicePath"
-                    class="text-primary transition hover:underline"
-                  >
-                    {{ serviceLabel }}
-                  </NuxtLink>
-
-                  <span
-                    v-else
-                    class="text-highlighted"
-                  >{{ serviceLabel }}</span>
-                </dd>
-              </div>
-
-              <div class="pt-4">
-                <dt class="text-xs font-semibold uppercase tracking-wide text-muted">
-                  {{ t('locationLabel') }}
-                </dt>
-
-                <dd class="mt-1.5 font-medium text-highlighted">
-                  {{ project.location }}
-                </dd>
-              </div>
-            </dl>
-
-            <CoreContactModal
-              :page="projectPath"
-              location="project_sidebar"
-              :name="project.title"
-              :message="contactMessage"
-              :title="t('contacts')"
-              :description="t('contactsDescription')"
+          <ul class="mt-2 divide-y divide-default">
+            <li
+              v-for="machine in equipmentUsed"
+              :key="machine.id"
             >
-              <UButton
-                icon="i-lucide-message-circle"
-                size="lg"
-                class="mt-6 w-full justify-center"
+              <NuxtLink
+                :to="localePath({ name: 'equipment-slug', params: { slug: machine.id } })"
+                class="group flex items-center gap-3 py-3"
               >
-                {{ t('contactButton') }}
-              </UButton>
-            </CoreContactModal>
-          </div>
-
-          <div
-            v-if="equipmentUsed.length"
-            class="rounded-2xl bg-elevated/50 p-5 ring ring-default"
-          >
-            <h2 class="text-sm font-semibold uppercase tracking-wide text-muted">
-              {{ t('equipmentUsed') }}
-            </h2>
-
-            <ul class="mt-3 space-y-2">
-              <li
-                v-for="machine in equipmentUsed"
-                :key="machine!.id"
-              >
-                <NuxtLink
-                  :to="localePath({ name: 'equipment-slug', params: { slug: machine!.id } })"
-                  class="group flex items-center gap-3 rounded-lg p-1.5 text-sm transition hover:bg-elevated"
+                <img
+                  :src="machine.image"
+                  :alt="machine.name"
+                  class="h-12 w-16 shrink-0 rounded-xs object-cover"
+                  loading="lazy"
                 >
-                  <img
-                    :src="machine!.image"
-                    :alt="machine!.name"
-                    class="size-10 shrink-0 rounded-lg object-cover"
-                    loading="lazy"
-                  >
 
-                  <div class="min-w-0">
-                    <p class="truncate font-medium text-highlighted">
-                      {{ machine!.name }}
-                    </p>
+                <div class="min-w-0">
+                  <p class="truncate font-display text-lg leading-6 font-semibold text-highlighted group-hover:text-primary">
+                    {{ machine.name }}
+                  </p>
 
-                    <p class="text-xs text-muted">
-                      {{ machine!.i18n[$i18n.locale as 'en' | 'ru' | 'th']?.type ?? machine!.i18n.en.type }}
-                    </p>
-                  </div>
+                  <p class="truncate font-mono text-xs text-muted">
+                    {{ machine.price || machine.type }}
+                  </p>
+                </div>
+              </NuxtLink>
+            </li>
+          </ul>
+        </div>
 
-                  <UIcon
-                    name="i-lucide-arrow-right"
-                    class="ml-auto size-3.5 shrink-0 text-muted opacity-0 transition group-hover:opacity-100"
-                  />
-                </NuxtLink>
-              </li>
-            </ul>
-          </div>
+        <div
+          v-if="relatedServices.length"
+          class="rounded-sm bg-elevated p-5"
+        >
+          <h2 class="data-label">
+            {{ t('relatedServices') }}
+          </h2>
 
-          <div
-            v-if="relatedServices.length"
-            class="rounded-2xl bg-elevated/50 p-5 ring ring-default"
-          >
-            <h2 class="text-sm font-semibold uppercase tracking-wide text-muted">
-              {{ t('relatedServices') }}
-            </h2>
-
-            <ul class="mt-3 space-y-1">
-              <li
-                v-for="svc in relatedServices"
-                :key="svc.key"
+          <ul class="mt-2 divide-y divide-default">
+            <li
+              v-for="svc in relatedServices"
+              :key="svc.key"
+            >
+              <NuxtLink
+                :to="svc.to"
+                class="group flex items-center gap-2.5 py-2.5 text-sm font-medium text-default hover:text-highlighted"
               >
-                <NuxtLink
-                  :to="svc.to"
-                  class="group flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm transition hover:bg-elevated hover:text-highlighted"
-                >
-                  <UIcon
-                    :name="svc.icon"
-                    class="size-4 shrink-0 text-primary"
-                  />
+                <UIcon
+                  :name="svc.icon"
+                  class="size-4 shrink-0 text-dimmed group-hover:text-primary"
+                />
 
-                  <span>{{ svc.label }}</span>
+                <span>{{ svc.label }}</span>
 
-                  <UIcon
-                    name="i-lucide-arrow-right"
-                    class="ml-auto size-3.5 text-muted opacity-0 transition group-hover:opacity-100"
-                  />
-                </NuxtLink>
-              </li>
-            </ul>
-          </div>
-        </aside>
-      </div>
-
-      <div class="order-2 min-w-0 lg:order-none lg:mt-10">
-        <ServiceGallery
-          :title="t('gallery')"
-          :items="galleryItems"
-        />
-      </div>
+                <UIcon
+                  name="i-lucide-arrow-right"
+                  class="ml-auto size-3.5 text-dimmed"
+                />
+              </NuxtLink>
+            </li>
+          </ul>
+        </div>
+      </aside>
     </div>
 
     <section
-      v-if="relatedProjects?.length"
-      class="mx-auto mt-14 sm:mt-20"
+      v-if="otherPairs.length"
+      class="mt-14 sm:mt-20"
     >
       <h2 class="title-bar text-2xl font-semibold text-highlighted sm:text-3xl">
+        {{ t('moreBeforeAfter') }}
+      </h2>
+
+      <div
+        class="mt-7 grid gap-5"
+        :class="otherPairs.length > 1 && 'sm:grid-cols-2'"
+      >
+        <BeforeAfterSlider
+          v-for="(pair, index) in otherPairs"
+          :key="index"
+          v-bind="pair"
+        />
+      </div>
+    </section>
+
+    <ProjectGallery
+      :title="t('gallery')"
+      :items="galleryItems"
+      class="mt-14 sm:mt-20"
+    />
+
+    <section
+      v-if="relatedProjects?.length"
+      class="bleed mt-14 border-t border-default bg-elevated/60 py-14 sm:mt-20"
+    >
+      <h2 class="eyebrow">
         {{ t('relatedProjects') }}
       </h2>
 
-      <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        <NuxtLink
-          v-for="rel in relatedProjects"
-          :key="rel.id"
-          :to="localePath({ name: 'projects-slug', params: { slug: rel.slug } })"
-          class="group flex flex-col overflow-hidden rounded-lg bg-default ring ring-default transition hover:bg-elevated/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-        >
-          <div class="aspect-video overflow-hidden bg-elevated">
-            <img
-              :src="rel.cover"
-              :alt="rel.title"
-              loading="lazy"
-              class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-            >
-          </div>
-
-          <div class="flex flex-1 flex-col gap-3 p-4">
-            <div class="flex flex-wrap gap-2">
-              <UBadge
-                color="primary"
-                variant="soft"
-                size="sm"
-              >
-                {{ labelFor(rel.service) }}
-              </UBadge>
-
-              <UBadge
-                color="neutral"
-                variant="outline"
-                size="sm"
-              >
-                {{ rel.location }}
-              </UBadge>
-            </div>
-
-            <p class="text-sm font-semibold leading-snug text-highlighted">
-              {{ rel.title }}
-            </p>
-          </div>
-        </NuxtLink>
+      <div class="mt-8 grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        <ProjectCard
+          v-for="related in relatedProjects"
+          :key="related.slug"
+          :slug="related.slug"
+          :title="related.title"
+          :cover="related.cover"
+          :location="related.location"
+          :date="related.date"
+          :service="related.service"
+          :hasBeforeAfter="Boolean(related.beforeAfter?.length)"
+        />
       </div>
     </section>
 
