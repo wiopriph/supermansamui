@@ -14,10 +14,10 @@
     "lint:fix": "eslint . --fix"
   },
   "dependencies": {
-    "@fontsource/ibm-plex-mono": "5.3.2",
-    "@fontsource/ibm-plex-sans": "5.3.1",
-    "@fontsource/ibm-plex-sans-condensed": "5.3.1",
-    "@fontsource/ibm-plex-sans-thai": "5.3.1",
+    "@fontsource/noto-sans-thai": "5.3.1",
+    "@fontsource/roboto": "5.3.1",
+    "@fontsource/roboto-condensed": "5.3.1",
+    "@fontsource/roboto-mono": "5.3.1",
     "@nuxt/content": "3.14.0",
     "@nuxt/ui": "4.8.2",
     "@nuxtjs/i18n": "10.4.0",
