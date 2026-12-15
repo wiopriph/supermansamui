@@ -128,7 +128,7 @@ const onSocialClick = (social: SocialItem, location: string) => {
       "projects": "Projects",
       "equipment": "Equipment",
       "call": "Call now",
-      "getEstimate": "Get estimate",
+      "getEstimate": "Get a quote",
       "rights": "All rights reserved."
     }
   },

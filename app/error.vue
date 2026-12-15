@@ -2,7 +2,7 @@
 import { SOCIALS_WHATSAPP } from '~/constants/contacts';
 
 
-defineProps<{
+const props = defineProps<{
   error: {
     statusCode?: number
     message?: string
@@ -14,17 +14,18 @@ defineProps<{
 const route = useRoute();
 
 const prefix = computed(() => {
-  const seg = route.path.split('/')[1];
+  const segment = route.path.split('/')[1];
 
-  return seg === 'ru' || seg === 'th' ? `/${seg}` : '';
+  return segment === 'ru' || segment === 'th' ? `/${segment}` : '';
 });
 
 const MESSAGES = {
   en: {
     title: 'Page not found',
-    subtitle: "The page you're looking for doesn't exist or has been moved.",
-    hint: 'Maybe you were looking for one of these?',
-    cta: 'Write to us',
+    subtitle: 'This page does not exist or has been moved.',
+    hint: 'Where to go from here',
+    code: 'Error',
+    cta: 'Message us on WhatsApp',
     home: 'Home',
     services: 'Services',
     projects: 'Projects',
@@ -33,8 +34,9 @@ const MESSAGES = {
   ru: {
     title: 'Страница не найдена',
     subtitle: 'Такой страницы не существует или она была перемещена.',
-    hint: 'Возможно, вы искали одно из этого?',
-    cta: 'Написать нам',
+    hint: 'Куда перейти',
+    code: 'Ошибка',
+    cta: 'Написать в WhatsApp',
     home: 'Главная',
     services: 'Услуги',
     projects: 'Проекты',
@@ -43,8 +45,9 @@ const MESSAGES = {
   th: {
     title: 'ไม่พบหน้านี้',
     subtitle: 'หน้าที่คุณค้นหาไม่มีอยู่หรือถูกย้ายแล้ว',
-    hint: 'บางทีคุณกำลังมองหาสิ่งเหล่านี้?',
-    cta: 'ติดต่อเรา',
+    hint: 'ไปต่อที่ไหนดี',
+    code: 'ข้อผิดพลาด',
+    cta: 'ทักทาง WhatsApp',
     home: 'หน้าหลัก',
     services: 'บริการ',
     projects: 'ผลงาน',
@@ -53,9 +56,9 @@ const MESSAGES = {
 } as const;
 
 const msg = computed(() => {
-  const seg = route.path.split('/')[1];
+  const segment = route.path.split('/')[1];
 
-  return MESSAGES[seg === 'ru' || seg === 'th' ? seg : 'en'];
+  return MESSAGES[segment === 'ru' || segment === 'th' ? segment : 'en'];
 });
 
 useHead(() => ({
@@ -63,10 +66,10 @@ useHead(() => ({
 }));
 
 const links = computed(() => [
-  { label: msg.value.home, to: prefix.value || '/', icon: 'i-lucide-house' },
-  { label: msg.value.services, to: `${prefix.value}/services/earthworks`, icon: 'i-lucide-hard-hat' },
-  { label: msg.value.projects, to: `${prefix.value}/projects`, icon: 'i-lucide-images' },
-  { label: msg.value.equipment, to: `${prefix.value}/equipment`, icon: 'i-lucide-tractor' },
+  { label: msg.value.home, to: prefix.value || '/' },
+  { label: msg.value.services, to: `${prefix.value}/services/earthworks` },
+  { label: msg.value.projects, to: `${prefix.value}/projects` },
+  { label: msg.value.equipment, to: `${prefix.value}/equipment` },
 ]);
 
 const goTo = (path: string) => {
@@ -75,61 +78,51 @@ const goTo = (path: string) => {
 </script>
 
 <template>
-  <div class="flex min-h-screen flex-col items-center justify-center space-y-10 px-4 py-20 text-center">
-    <div class="relative select-none">
-      <p class="text-[160px] font-black leading-none tracking-tighter text-primary/10 sm:text-[220px]">
-        404
+  <div class="flex min-h-screen flex-col justify-center px-4 py-20">
+    <div class="mx-auto w-full max-w-xl">
+      <p class="eyebrow">
+        {{ msg.code }} {{ props.error.statusCode ?? 404 }}
       </p>
 
-      <div class="absolute inset-0 flex items-center justify-center">
-        <UIcon
-          name="i-lucide-tractor"
-          class="size-16 text-primary opacity-80 sm:size-24"
-        />
-      </div>
-    </div>
-
-    <div class="max-w-md space-y-3">
-      <h1 class="text-2xl font-bold text-highlighted sm:text-3xl">
+      <h1 class="mt-5 text-4xl leading-[1.05] font-bold text-highlighted sm:text-6xl">
         {{ msg.title }}
       </h1>
 
-      <p class="text-base text-muted">
+      <p class="mt-5 text-base leading-7 text-muted sm:text-lg">
         {{ msg.subtitle }}
       </p>
-    </div>
 
-    <div class="w-full max-w-sm space-y-4">
-      <p class="text-sm font-medium uppercase tracking-wide text-muted">
+      <p class="data-label mt-10">
         {{ msg.hint }}
       </p>
 
-      <div class="grid grid-cols-2 gap-2">
+      <div class="mt-3 border-t border-inverted">
         <button
           v-for="link in links"
           :key="link.label"
           type="button"
-          class="flex items-center gap-2 rounded-xl border border-default bg-default px-4 py-3 text-sm font-medium text-default transition hover:border-primary/30 hover:bg-elevated hover:text-primary"
+          class="group flex w-full items-center justify-between gap-4 border-b border-default py-4 text-left font-display text-xl font-semibold text-highlighted hover:text-primary"
           @click="goTo(link.to)"
         >
-          <UIcon
-            :name="link.icon"
-            class="size-4 flex-none text-primary"
-          />
           {{ link.label }}
+          <UIcon
+            name="i-lucide-arrow-right"
+            class="size-4 shrink-0 text-dimmed group-hover:text-primary"
+          />
         </button>
       </div>
-    </div>
 
-    <UButton
-      v-if="SOCIALS_WHATSAPP"
-      :to="SOCIALS_WHATSAPP"
-      target="_blank"
-      color="primary"
-      size="lg"
-      icon="i-simple-icons-whatsapp"
-    >
-      {{ msg.cta }}
-    </UButton>
+      <UButton
+        :to="SOCIALS_WHATSAPP"
+        target="_blank"
+        rel="noopener"
+        size="xl"
+        icon="i-simple-icons-whatsapp"
+        trailingIcon="i-lucide-arrow-right"
+        class="mt-8 w-full justify-center font-semibold sm:w-auto"
+      >
+        {{ msg.cta }}
+      </UButton>
+    </div>
   </div>
 </template>
