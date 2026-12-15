@@ -434,7 +434,7 @@ useHead(() => {
           >
             <UButton
               trailingIcon="i-lucide-arrow-right"
-              size="lg"
+              size="xl"
               class="mt-5 w-full justify-center font-semibold"
             >
               {{ t('contactButton') }}

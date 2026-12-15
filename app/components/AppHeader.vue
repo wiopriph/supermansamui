@@ -388,8 +388,9 @@ const onSocialClick = (social: SocialItem, location: string) => {
               rel="noopener noreferrer"
               color="neutral"
               variant="outline"
-              size="lg"
+              size="xl"
               block
+              class="font-semibold"
               @click="onSocialClick(socials[1] as SocialItem, 'header_mobile')"
             >
               {{ socials[1].label }}
@@ -400,8 +401,9 @@ const onSocialClick = (social: SocialItem, location: string) => {
               icon="i-lucide-phone"
               color="neutral"
               variant="outline"
-              size="lg"
+              size="xl"
               block
+              class="font-semibold"
               @click="onPhoneClick('header_mobile')"
             >
               {{ t('header.call') }}

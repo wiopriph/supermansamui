@@ -188,7 +188,7 @@ const onPhoneClick = () => {
             rel="noopener"
             color="neutral"
             variant="soft"
-            size="lg"
+            size="xl"
             class="w-full justify-start px-4"
             @click="onChannelClick(channel)"
           >
@@ -201,7 +201,7 @@ const onPhoneClick = () => {
           icon="i-lucide-phone"
           color="neutral"
           variant="soft"
-          size="lg"
+          size="xl"
           class="w-full justify-start px-4"
           @click="onPhoneClick"
         >

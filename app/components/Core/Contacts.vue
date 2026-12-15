@@ -157,7 +157,8 @@ const onSocialClick = (key: SocialKey, url: string) => {
           target="_blank"
           rel="noopener"
           color="primary"
-          size="lg"
+          size="xl"
+          class="font-semibold"
           @click="onSocialClick('whatsapp', whatsappLink)"
         >
           {{ t('whatsapp') }}
@@ -171,7 +172,8 @@ const onSocialClick = (key: SocialKey, url: string) => {
           rel="noopener"
           color="neutral"
           variant="outline"
-          size="lg"
+          size="xl"
+          class="font-semibold"
           @click="onSocialClick('line', lineLink)"
         >
           LINE
@@ -213,7 +215,7 @@ const onSocialClick = (key: SocialKey, url: string) => {
           rel="noopener"
           color="primary"
           size="xl"
-          class="px-6 font-semibold"
+          class="w-full justify-center font-semibold sm:w-auto"
           @click="onSocialClick('whatsapp', whatsappLink)"
         >
           {{ t('whatsapp') }}
@@ -228,10 +230,12 @@ const onSocialClick = (key: SocialKey, url: string) => {
           color="neutral"
           variant="outline"
           size="xl"
-          class="px-6 font-semibold"
+          class="flex-1 justify-center font-semibold sm:flex-none"
           @click="onSocialClick('line', lineLink)"
         >
-          {{ t('line') }}
+          <span class="sm:hidden">LINE</span>
+
+          <span class="max-sm:hidden">{{ t('line') }}</span>
         </UButton>
 
         <UButton
@@ -240,7 +244,7 @@ const onSocialClick = (key: SocialKey, url: string) => {
           color="neutral"
           variant="outline"
           size="xl"
-          class="px-6 font-semibold"
+          class="flex-1 justify-center font-semibold sm:flex-none"
           @click="onPhoneClick"
         >
           {{ CONTACT_PHONE }}

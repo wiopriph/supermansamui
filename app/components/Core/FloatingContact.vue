@@ -110,9 +110,9 @@ const onPhoneClick = () => {
           :to="phoneLink"
           icon="i-lucide-phone"
           color="neutral"
-          variant="soft"
-          size="lg"
-          class="flex-1 justify-center"
+          variant="outline"
+          size="xl"
+          class="flex-1 justify-center font-semibold"
           @click="onPhoneClick"
         >
           {{ t('call') }}
@@ -126,8 +126,8 @@ const onPhoneClick = () => {
         >
           <UButton
             icon="i-lucide-message-circle"
-            size="lg"
-            class="flex-1 justify-center"
+            size="xl"
+            class="flex-1 justify-center font-semibold"
           >
             {{ t('write') }}
           </UButton>

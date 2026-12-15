@@ -177,31 +177,25 @@ const onSocialClick = (social: SocialItem, location: string) => {
             <UButton
               v-if="mainSocial"
               :to="mainSocial.href"
+              :icon="mainSocial.icon"
               target="_blank"
               color="primary"
-              size="lg"
-              class="font-semibold"
+              size="xl"
+              class="flex-auto justify-center font-semibold whitespace-nowrap sm:flex-none"
               @click="onSocialClick(mainSocial, 'footer_cta')"
             >
-              <UIcon
-                :name="mainSocial.icon"
-                class="size-5"
-              />
               {{ t('footer.getEstimate') }}
             </UButton>
 
             <UButton
               :to="phoneLink"
+              icon="i-lucide-phone"
               variant="outline"
               color="neutral"
-              size="lg"
-              class="font-semibold"
+              size="xl"
+              class="flex-auto justify-center font-semibold whitespace-nowrap sm:flex-none"
               @click="onPhoneClick('footer_cta')"
             >
-              <UIcon
-                name="i-lucide-phone"
-                class="size-5"
-              />
               {{ t('footer.call') }}
             </UButton>
           </div>

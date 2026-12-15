@@ -122,7 +122,7 @@ const onSocialClick = (social: SocialKey, url: string) => {
           color="neutral"
           variant="outline"
           size="xl"
-          class="flex-1 justify-center sm:flex-none"
+          class="flex-1 justify-center font-semibold sm:flex-none"
           @click="onSocialClick('line', SOCIALS_LINE)"
         >
           LINE
@@ -134,7 +134,7 @@ const onSocialClick = (social: SocialKey, url: string) => {
           color="neutral"
           variant="outline"
           size="xl"
-          class="flex-1 justify-center font-mono sm:flex-none"
+          class="flex-1 justify-center font-semibold sm:flex-none"
           @click="onPhoneClick"
         >
           {{ CONTACT_PHONE }}

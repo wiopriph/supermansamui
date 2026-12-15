@@ -97,7 +97,7 @@ const onPhoneClick = () => {
           trailingIcon="i-lucide-arrow-right"
           target="_blank"
           rel="noopener"
-          size="lg"
+          size="xl"
           class="w-full justify-center font-semibold sm:w-auto"
           @click="onSocialClick('whatsapp', whatsappLink)"
         >
@@ -112,7 +112,7 @@ const onPhoneClick = () => {
           rel="noopener"
           color="neutral"
           variant="outline"
-          size="lg"
+          size="xl"
           class="flex-1 justify-center font-semibold sm:flex-none"
           @click="onSocialClick('line', SOCIALS_LINE)"
         >
@@ -124,7 +124,7 @@ const onPhoneClick = () => {
           icon="i-lucide-phone"
           color="neutral"
           variant="outline"
-          size="lg"
+          size="xl"
           class="flex-1 justify-center font-semibold sm:flex-none"
           @click="onPhoneClick"
         >
