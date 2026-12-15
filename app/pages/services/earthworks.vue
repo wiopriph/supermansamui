@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Collections } from '@nuxt/content';
+import { DISTRICT_LABELS } from '~/constants/districts';
 
 
 const { t, locale } = useI18n();
@@ -159,18 +160,7 @@ const serviceTypes = computed(() => [
   t('earthworks.schema.serviceTypes.soilRemoval'),
 ]);
 
-const areas = computed(() => [
-  t('earthworks.areas.items.chaweng'),
-  t('earthworks.areas.items.lamai'),
-  t('earthworks.areas.items.maenam'),
-  t('earthworks.areas.items.bophut'),
-  t('earthworks.areas.items.bangrak'),
-  t('earthworks.areas.items.choengmon'),
-  t('earthworks.areas.items.plailaem'),
-  t('earthworks.areas.items.lipanoi'),
-  t('earthworks.areas.items.nathon'),
-  t('earthworks.areas.items.talingngam'),
-]);
+const areas = computed(() => Object.values(DISTRICT_LABELS[locale.value as 'en' | 'ru' | 'th'] ?? DISTRICT_LABELS.en));
 
 const areasBlock = computed(() => ({
   title: t('earthworks.areas.title'),
@@ -297,19 +287,7 @@ useServiceSeo({
       },
       "areas": {
         "title": "Работаем по всему Самуи",
-        "description": "Выезжаем на частные участки и строительные объекты во всех районах острова.",
-        "items": {
-          "chaweng": "Чавенг",
-          "lamai": "Ламай",
-          "maenam": "Маенам",
-          "bophut": "Бопхут",
-          "bangrak": "Банграк",
-          "choengmon": "Чонг Мон",
-          "plailaem": "Плай Лаем",
-          "lipanoi": "Липа Ной",
-          "nathon": "Натон",
-          "talingngam": "Талинг Нгам"
-        }
+        "description": "Выезжаем на частные участки и строительные объекты во всех районах острова."
       },
       "pricing": {
         "title": "Сколько стоят земляные работы",
@@ -472,19 +450,7 @@ useServiceSeo({
       },
       "areas": {
         "title": "Working Across Koh Samui",
-        "description": "We serve private plots and construction sites in all areas of the island.",
-        "items": {
-          "chaweng": "Chaweng",
-          "lamai": "Lamai",
-          "maenam": "Maenam",
-          "bophut": "Bophut",
-          "bangrak": "Bangrak",
-          "choengmon": "Choeng Mon",
-          "plailaem": "Plai Laem",
-          "lipanoi": "Lipa Noi",
-          "nathon": "Nathon",
-          "talingngam": "Taling Ngam"
-        }
+        "description": "We serve private plots and construction sites in all areas of the island."
       },
       "pricing": {
         "title": "How Much Do Earthworks Cost?",
@@ -647,19 +613,7 @@ useServiceSeo({
       },
       "areas": {
         "title": "ให้บริการทั่วเกาะสมุย",
-        "description": "รับงานในที่ดินส่วนบุคคลและไซต์ก่อสร้างทุกพื้นที่บนเกาะ",
-        "items": {
-          "chaweng": "เฉวง",
-          "lamai": "ละไม",
-          "maenam": "แม่น้ำ",
-          "bophut": "บ่อผุด",
-          "bangrak": "บางรัก",
-          "choengmon": "เชิงมน",
-          "plailaem": "ปลายแหลม",
-          "lipanoi": "ลิปะน้อย",
-          "nathon": "หน้าทอน",
-          "talingngam": "ตลิ่งงาม"
-        }
+        "description": "รับงานในที่ดินส่วนบุคคลและไซต์ก่อสร้างทุกพื้นที่บนเกาะ"
       },
       "pricing": {
         "title": "งานดินคิดราคาอย่างไร",
