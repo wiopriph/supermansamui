@@ -19,7 +19,7 @@ const { t } = useI18n();
 </i18n>
 
 <template>
-  <div class="relative aspect-video w-full select-none overflow-hidden rounded-2xl bg-gray-100">
+  <div class="relative aspect-video w-full select-none overflow-hidden rounded-2xl bg-elevated">
     <img
       :src="afterImage"
       :alt="afterAlt"

@@ -1,18 +1,55 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 
-/* Display face for headings: condensed, bold, construction-signage feel. Latin + Cyrillic; Thai falls back to the system font. */
-@import "@fontsource/oswald/500.css";
-@import "@fontsource/oswald/600.css";
-@import "@fontsource/oswald/700.css";
+/* IBM Plex: one family for Latin, Cyrillic and Thai, so all three locales look alike */
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-sans-condensed/600.css";
+@import "@fontsource/ibm-plex-sans-condensed/700.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-sans-thai/400.css";
+@import "@fontsource/ibm-plex-sans-thai/500.css";
+@import "@fontsource/ibm-plex-sans-thai/600.css";
+@import "@fontsource/ibm-plex-sans-thai/700.css";
 
 @theme {
-  --font-display: "Oswald", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --font-sans: "IBM Plex Sans", "IBM Plex Sans Thai", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "IBM Plex Sans Condensed", "IBM Plex Sans Thai", "Arial Narrow", sans-serif;
+  --font-mono: "IBM Plex Mono", "IBM Plex Sans Thai", ui-monospace, monospace;
+
+  /* Darker than the page: closing contact band and footer */
+  --color-pit: #0d0e11;
 }
 
+/* Graphite theme. Color mode is off, so the Nuxt UI tokens are set once here */
 :root {
-  /* Squarer corners than the Nuxt UI default */
+  color-scheme: dark;
+
   --ui-radius: 0.2rem;
+
+  --ui-primary: #e2362c;
+  /* The old blue accent is gone; secondary reads as quiet grey */
+  --ui-secondary: #a1a5ab;
+
+  --ui-bg: #16181c;
+  --ui-bg-muted: #1b1d22;
+  --ui-bg-elevated: #1f2227;
+  --ui-bg-accented: #2a2e35;
+  --ui-bg-inverted: #f2f0ea;
+
+  --ui-text-dimmed: #73787f;
+  --ui-text-muted: #a1a5ab;
+  --ui-text-toned: #c3c5c9;
+  --ui-text: #dddcd7;
+  --ui-text-highlighted: #f5f3ee;
+  --ui-text-inverted: #16181c;
+
+  --ui-border: #33373e;
+  --ui-border-muted: #2a2d33;
+  --ui-border-accented: #454a53;
+  --ui-border-inverted: #f2f0ea;
 }
 
 @layer base {
@@ -23,7 +60,7 @@
 
   h1, h2, h3 {
     font-family: var(--font-display);
-    letter-spacing: 0.01em;
+    letter-spacing: 0;
   }
 
   h1, h2 {
@@ -31,13 +68,35 @@
   }
 }
 
-/* Small blue label above a heading */
+/* Small mono label above a heading, with a short red rule */
 @utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-family: var(--font-mono);
   font-size: var(--text-xs);
-  font-weight: 600;
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.18em;
-  color: var(--ui-secondary);
+  letter-spacing: 0.06em;
+  color: var(--ui-text-muted);
+
+  &::before {
+    content: "";
+    flex: none;
+    width: 1.75rem;
+    height: 2px;
+    background: var(--ui-primary);
+  }
+}
+
+/* Mono caption for facts and figures: district, area, dates, prices */
+@utility data-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ui-text-muted);
 }
 
 /* Faint drafting grid for dark surfaces */

@@ -161,7 +161,7 @@ const onPhoneClick = () => {
             :icon="channel.icon"
             target="_blank"
             rel="noopener"
-            color="success"
+            color="primary"
             size="xl"
             class="w-full justify-start gap-3 px-4 py-3"
             @click="onChannelClick(channel)"

@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import type { NavigationMenuItem } from '@nuxt/ui';
 import {
   CONTACT_PHONE,
   SOCIALS_LINE,
   SOCIALS_WHATSAPP,
   SOCIALS_MESSENGER,
 } from '~/constants/contacts';
+import { SERVICE_ICON, SERVICE_ROUTE, type ServiceKey } from '~/constants/services';
 import type { SocialKey } from '~/composables/useAnalyticsEvent';
 
 
@@ -18,28 +18,48 @@ const route = useRoute();
 
 const { trackPhoneClick, trackSocialClick } = useAnalyticsEvent();
 
-const items = computed<NavigationMenuItem[]>(() => [
+const { labelFor } = useServiceLabels(locale);
+
+type ServiceLink = {
+  key: ServiceKey;
+  label: string;
+  icon: string;
+  to: ReturnType<typeof localeRoute>;
+};
+
+const serviceLink = (key: ServiceKey, label?: string): ServiceLink => ({
+  key,
+  label: label ?? labelFor(key),
+  icon: SERVICE_ICON[key],
+  to: localeRoute({ name: SERVICE_ROUTE[key] }),
+});
+
+const serviceGroups = computed(() => [
   {
-    label: t('header.earthworks'),
-    to: localeRoute({ name: 'services-earthworks' }),
+    title: t('header.groupWorks'),
+    links: (['earthworks', 'site-preparation', 'land-clearing', 'land-leveling', 'drainage'] as ServiceKey[])
+      .map(key => serviceLink(key)),
   },
   {
-    label: t('header.excavator'),
-    to: localeRoute({ name: 'services-excavator' }),
-  },
-  {
-    label: t('header.truck'),
-    to: localeRoute({ name: 'services-truck' }),
-  },
-  {
-    label: t('header.projects'),
-    to: localeRoute({ name: 'projects' }),
-  },
-  {
-    label: t('header.equipment'),
-    to: localeRoute({ name: 'equipment' }),
+    title: t('header.groupRental'),
+    links: [
+      serviceLink('excavator', t('header.excavator')),
+      serviceLink('truck', t('header.truck')),
+    ],
   },
 ]);
+
+const pageLinks = computed(() => [
+  { label: t('header.projects'), to: localeRoute({ name: 'projects' }) },
+  { label: t('header.equipment'), to: localeRoute({ name: 'equipment' }) },
+]);
+
+const isServicesOpen = ref(false);
+const isServicesActive = computed(() => String(route.name).startsWith('services'));
+
+watch(() => route.fullPath, () => {
+  isServicesOpen.value = false;
+});
 
 type SocialItem = {
   key: SocialKey;
@@ -99,33 +119,54 @@ const onSocialClick = (social: SocialItem, location: string) => {
   "ru": {
     "header": {
       "contactUs": "Свяжитесь с нами",
-      "earthworks": "Земляные работы",
-      "excavator": "Аренда экскаватора",
       "projects": "Проекты",
-      "equipment": "Техника",
-      "truck": "Аренда грузовиков",
+      "equipment": "Техника и цены",
+      "services": "Услуги",
+      "groupWorks": "Работы на участке",
+      "groupRental": "Аренда техники с оператором",
+      "excavator": "Аренда экскаватора",
+      "truck": "Самосвалы и перевозки",
+      "menu": "Меню",
+      "whatsapp": "Написать в WhatsApp",
+      "call": "Позвонить",
+      "language": "Язык",
+      "estimate": "Рассчитать работы",
       "title": "Superman Samui"
     }
   },
   "en": {
     "header": {
       "contactUs": "Contact us",
-      "earthworks": "Earthworks",
-      "excavator": "Excavator Rental",
       "projects": "Projects",
-      "equipment": "Equipment",
-      "truck": "Truck Rental",
+      "equipment": "Equipment & rates",
+      "services": "Services",
+      "groupWorks": "Site works",
+      "groupRental": "Equipment hire with operator",
+      "excavator": "Excavator rental",
+      "truck": "Dump trucks & transport",
+      "menu": "Menu",
+      "whatsapp": "Message on WhatsApp",
+      "call": "Call",
+      "language": "Language",
+      "estimate": "Get a quote",
       "title": "Superman Samui"
     }
   },
   "th": {
     "header": {
       "contactUs": "ติดต่อเรา",
-      "earthworks": "งานดิน / ปรับพื้นที่",
-      "excavator": "บริการเช่ารถขุด",
       "projects": "ผลงาน",
-      "equipment": "เครื่องจักร",
-      "truck": "บริการเช่ารถบรรทุก",
+      "equipment": "เครื่องจักรและราคา",
+      "services": "บริการ",
+      "groupWorks": "งานบนพื้นที่",
+      "groupRental": "เช่าเครื่องจักรพร้อมคนขับ",
+      "excavator": "บริการเช่ารถขุด",
+      "truck": "รถดั๊มและบริการขนส่ง",
+      "menu": "เมนู",
+      "whatsapp": "ส่งข้อความทาง WhatsApp",
+      "call": "โทร",
+      "language": "ภาษา",
+      "estimate": "ขอใบเสนอราคา",
       "title": "Superman Samui"
     }
   }
@@ -154,109 +195,222 @@ const onSocialClick = (social: SocialItem, location: string) => {
       </NuxtLink>
     </template>
 
-    <UNavigationMenu :items="items" />
+    <nav
+      class="flex items-center gap-1 text-sm font-medium"
+      :aria-label="t('header.menu')"
+    >
+      <UPopover
+        v-model:open="isServicesOpen"
+        mode="hover"
+        :openDelay="0"
+        :closeDelay="120"
+        :content="{ align: 'start', sideOffset: 14 }"
+        :ui="{ content: 'rounded-sm bg-elevated ring-default shadow-2xl shadow-black/40' }"
+      >
+        <button
+          type="button"
+          class="flex items-center gap-1.5 px-3 py-2 hover:text-highlighted"
+          :class="isServicesOpen || isServicesActive ? 'text-highlighted' : 'text-muted'"
+        >
+          {{ t('header.services') }}
+
+          <UIcon
+            name="i-lucide-chevron-down"
+            class="size-4 transition-transform"
+            :class="{ 'rotate-180': isServicesOpen }"
+          />
+        </button>
+
+        <template #content>
+          <div class="grid w-[38rem] grid-cols-[1.1fr_1fr] gap-x-8 p-6">
+            <div
+              v-for="group in serviceGroups"
+              :key="group.title"
+            >
+              <p class="data-label mb-3 border-b border-default pb-3">
+                {{ group.title }}
+              </p>
+
+              <NuxtLink
+                v-for="link in group.links"
+                :key="link.key"
+                :to="link.to"
+                class="group flex items-center gap-3 py-2 text-[15px] font-medium text-default hover:text-highlighted"
+                activeClass="text-highlighted"
+              >
+                <UIcon
+                  :name="link.icon"
+                  class="size-5 shrink-0 text-dimmed group-hover:text-primary"
+                />
+
+                <span>{{ link.label }}</span>
+              </NuxtLink>
+            </div>
+          </div>
+        </template>
+      </UPopover>
+
+      <NuxtLink
+        v-for="link in pageLinks"
+        :key="link.label"
+        :to="link.to"
+        class="px-3 py-2 text-muted hover:text-highlighted"
+        activeClass="text-highlighted"
+      >
+        {{ link.label }}
+      </NuxtLink>
+    </nav>
 
     <template #right>
       <div class="flex items-center gap-4">
-        <UButton
-          :to="phoneLink"
-          size="sm"
-          color="primary"
-          variant="solid"
-          class="flex items-center gap-2"
-          @click="onPhoneClick('header')"
+        <nav
+          class="hidden items-center gap-3 font-mono text-xs font-medium uppercase lg:flex"
+          :aria-label="t('header.language')"
         >
-          <UIcon
-            name="i-lucide-phone"
-            class="size-4"
-          />
+          <span class="text-highlighted underline underline-offset-4">{{ locale }}</span>
 
-          <span class="text-sm font-semibold tracking-wide hidden sm:block">
-            {{ CONTACT_PHONE }}
-          </span>
-        </UButton>
-
-        <div class="flex items-center gap-2">
           <a
             v-for="lang in availableLocales"
             :key="lang.code"
             :href="switchLocalePath(lang.code)"
+            :title="lang.name"
+            class="text-muted hover:text-highlighted"
+          >{{ lang.code }}</a>
+        </nav>
+
+        <a
+          :href="phoneLink"
+          class="hidden font-mono text-sm font-medium text-highlighted xl:block"
+          @click="onPhoneClick('header')"
+        >{{ CONTACT_PHONE }}</a>
+
+        <CoreContactModal
+          :page="page"
+          location="header"
+        >
+          <UButton
+            size="md"
+            class="hidden font-semibold sm:inline-flex"
           >
-            <UButton
-              as="span"
-              color="neutral"
-              variant="outline"
-              size="sm"
-              :icon="lang.flag"
-              :aria-label="lang.name"
-              :title="lang.name"
-            />
-          </a>
-        </div>
+            {{ t('header.estimate') }}
+          </UButton>
+        </CoreContactModal>
+
+        <UButton
+          :to="phoneLink"
+          icon="i-lucide-phone"
+          size="md"
+          class="sm:hidden"
+          :aria-label="CONTACT_PHONE"
+          @click="onPhoneClick('header')"
+        />
       </div>
     </template>
 
     <template #body>
-      <div class="flex flex-col gap-6">
-        <UNavigationMenu
-          :items="items"
-          orientation="vertical"
-          class="-mx-2.5"
-        />
-
-        <div class="space-y-5 mt-auto pb-8">
-          <p class="text-sm font-medium opacity-70">
-            {{ t('header.contactUs') }}
+      <div class="flex min-h-full flex-col gap-8">
+        <div
+          v-for="group in serviceGroups"
+          :key="group.title"
+        >
+          <p class="data-label mb-1 border-b border-default pb-3">
+            {{ group.title }}
           </p>
 
-          <div class="flex flex-col gap-3">
-            <ULink
-              :to="phoneLink"
-              class="flex items-center gap-3 text-sm"
-              @click="onPhoneClick('header_mobile')"
-            >
-              <UIcon
-                name="i-lucide-phone"
-                class="size-5"
-              />
+          <NuxtLink
+            v-for="link in group.links"
+            :key="link.key"
+            :to="link.to"
+            class="flex items-center gap-3 border-b border-muted py-3.5 font-display text-xl font-semibold text-highlighted"
+            activeClass="text-primary"
+          >
+            <UIcon
+              :name="link.icon"
+              class="size-5 shrink-0 text-dimmed"
+            />
 
-              <span class="font-medium">{{ CONTACT_PHONE }}</span>
-            </ULink>
+            <span class="flex-1">{{ link.label }}</span>
 
-            <ULink
-              v-for="social in socials"
-              :key="social.label"
-              :to="social.href"
+            <UIcon
+              name="i-lucide-chevron-right"
+              class="size-4 text-dimmed"
+            />
+          </NuxtLink>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <NuxtLink
+            v-for="link in pageLinks"
+            :key="link.label"
+            :to="link.to"
+            class="flex items-center justify-between rounded-sm bg-elevated px-4 py-4 font-display text-lg font-semibold text-highlighted ring ring-default"
+          >
+            {{ link.label }}
+
+            <UIcon
+              name="i-lucide-arrow-right"
+              class="size-4 text-dimmed"
+            />
+          </NuxtLink>
+        </div>
+
+        <div class="mt-auto space-y-3 pb-6">
+          <UButton
+            v-if="socials[0]"
+            :to="socials[0].href"
+            :icon="socials[0].icon"
+            target="_blank"
+            rel="noopener noreferrer"
+            size="xl"
+            block
+            class="font-semibold"
+            @click="onSocialClick(socials[0] as SocialItem, 'header_mobile')"
+          >
+            {{ t('header.whatsapp') }}
+          </UButton>
+
+          <div class="grid grid-cols-2 gap-3">
+            <UButton
+              v-if="socials[1]"
+              :to="socials[1].href"
+              :icon="socials[1].icon"
               target="_blank"
               rel="noopener noreferrer"
-              class="flex items-center gap-3 text-sm"
-              @click="onSocialClick(social as SocialItem, 'header_mobile')"
+              color="neutral"
+              variant="outline"
+              size="lg"
+              block
+              @click="onSocialClick(socials[1] as SocialItem, 'header_mobile')"
             >
-              <UIcon
-                :name="social.icon"
-                class="size-5"
-              />
+              {{ socials[1].label }}
+            </UButton>
 
-              <span>{{ social.label }}</span>
-            </ULink>
+            <UButton
+              :to="phoneLink"
+              icon="i-lucide-phone"
+              color="neutral"
+              variant="outline"
+              size="lg"
+              block
+              @click="onPhoneClick('header_mobile')"
+            >
+              {{ t('header.call') }}
+            </UButton>
           </div>
 
-          <div class="flex flex-wrap gap-2 pt-4">
+          <nav
+            class="flex items-center justify-center gap-5 pt-4 font-mono text-xs font-medium uppercase"
+            :aria-label="t('header.language')"
+          >
+            <span class="text-highlighted underline underline-offset-4">{{ locale }}</span>
+
             <a
               v-for="lang in availableLocales"
               :key="lang.code"
               :href="switchLocalePath(lang.code)"
-            >
-              <UButton
-                as="span"
-                variant="outline"
-                size="xs"
-                :icon="lang.flag"
-              >
-                {{ lang.name }}
-              </UButton>
-            </a>
-          </div>
+              class="text-muted"
+            >{{ lang.name }}</a>
+          </nav>
         </div>
       </div>
     </template>

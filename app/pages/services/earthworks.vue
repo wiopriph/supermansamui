@@ -745,8 +745,8 @@ useServiceSeo({
       :items="serviceHubItems"
     />
 
-    <section class="py-10 space-y-6 border-b border-gray-50">
-      <p class="text-base leading-7 text-gray-700 dark:text-gray-300">
+    <section class="py-10 space-y-6 border-b border-default">
+      <p class="text-base leading-7 text-toned">
         {{ t('earthworks.services.linksText.prefix') }}
         <NuxtLink
           :to="localePath({ name: 'services-land-clearing' })"

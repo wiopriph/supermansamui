@@ -169,7 +169,7 @@ const onSocialClick = (social: SocialItem, location: string) => {
 </i18n>
 
 <template>
-  <footer class="border-t border-default">
+  <footer class="border-t border-default bg-pit">
     <UContainer class="py-10 lg:py-12">
       <div class="grid gap-10 lg:grid-cols-[1.4fr_1fr_1fr]">
         <div>
@@ -212,7 +212,7 @@ const onSocialClick = (social: SocialItem, location: string) => {
             <UButton
               :to="phoneLink"
               variant="outline"
-              color="primary"
+              color="neutral"
               size="lg"
               class="font-semibold"
               @click="onPhoneClick('footer_cta')"
@@ -227,7 +227,7 @@ const onSocialClick = (social: SocialItem, location: string) => {
         </div>
 
         <div>
-          <p class="mb-4 text-sm font-bold uppercase text-muted">
+          <p class="data-label mb-4">
             {{ t('footer.services') }}
           </p>
 
@@ -244,7 +244,7 @@ const onSocialClick = (social: SocialItem, location: string) => {
         </div>
 
         <div>
-          <p class="mb-4 text-sm font-bold uppercase text-muted">
+          <p class="data-label mb-4">
             {{ t('footer.contacts') }}
           </p>
 
@@ -256,7 +256,7 @@ const onSocialClick = (social: SocialItem, location: string) => {
             >
               <UIcon
                 name="i-lucide-phone"
-                class="size-5 text-primary"
+                class="size-5 text-dimmed"
               />
               {{ CONTACT_PHONE }}
             </ULink>
@@ -271,14 +271,14 @@ const onSocialClick = (social: SocialItem, location: string) => {
             >
               <UIcon
                 :name="social.icon"
-                class="size-5 text-primary"
+                class="size-5 text-dimmed"
               />
               {{ social.label }}
             </ULink>
           </div>
 
           <div class="mt-6">
-            <p class="mb-3 text-sm font-bold uppercase text-muted">
+            <p class="data-label mb-3">
               {{ t('footer.languages') }}
             </p>
 

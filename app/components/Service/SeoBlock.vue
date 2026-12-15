@@ -27,7 +27,7 @@ defineProps<Props>();
 
     <ul
       v-if="list?.length"
-      class="mt-4 list-disc pl-5 space-y-2 text-gray-500 dark:text-gray-300"
+      class="mt-4 list-disc pl-5 space-y-2 text-muted"
     >
       <li
         v-for="(item, index) in list"

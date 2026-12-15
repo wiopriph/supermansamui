@@ -137,7 +137,7 @@ const onSocialClick = (key: SocialKey, url: string) => {
     data-contact-block
     class="hidden py-6 lg:block"
   >
-    <div class="flex items-center justify-between gap-8 rounded-2xl bg-elevated/60 px-8 py-6 ring ring-default">
+    <div class="flex items-center justify-between gap-8 rounded-sm bg-elevated px-8 py-6 ring ring-default">
       <div class="min-w-0">
         <p
           class="text-lg font-semibold text-highlighted"
@@ -156,7 +156,7 @@ const onSocialClick = (key: SocialKey, url: string) => {
           icon="i-simple-icons-whatsapp"
           target="_blank"
           rel="noopener"
-          color="success"
+          color="primary"
           size="lg"
           @click="onSocialClick('whatsapp', whatsappLink)"
         >
@@ -170,7 +170,7 @@ const onSocialClick = (key: SocialKey, url: string) => {
           target="_blank"
           rel="noopener"
           color="neutral"
-          variant="solid"
+          variant="outline"
           size="lg"
           @click="onSocialClick('line', lineLink)"
         >
@@ -197,7 +197,7 @@ const onSocialClick = (key: SocialKey, url: string) => {
   <section
     v-else
     data-contact-block
-    class="bleed bg-elevated/60 py-14"
+    class="bleed bg-pit py-16"
   >
     <div class="space-y-8">
       <CoreSectionHeading
@@ -211,7 +211,7 @@ const onSocialClick = (key: SocialKey, url: string) => {
           icon="i-simple-icons-whatsapp"
           target="_blank"
           rel="noopener"
-          color="success"
+          color="primary"
           size="xl"
           class="px-6 font-semibold"
           @click="onSocialClick('whatsapp', whatsappLink)"
@@ -226,7 +226,7 @@ const onSocialClick = (key: SocialKey, url: string) => {
           target="_blank"
           rel="noopener"
           color="neutral"
-          variant="solid"
+          variant="outline"
           size="xl"
           class="px-6 font-semibold"
           @click="onSocialClick('line', lineLink)"
@@ -237,8 +237,8 @@ const onSocialClick = (key: SocialKey, url: string) => {
         <UButton
           :to="phoneLink"
           icon="i-lucide-phone"
-          color="primary"
-          variant="solid"
+          color="neutral"
+          variant="outline"
           size="xl"
           class="px-6 font-semibold"
           @click="onPhoneClick"
