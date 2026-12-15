@@ -1,71 +1,49 @@
 <script setup lang="ts">
-import { getEquipmentByCategory, EQUIPMENT, type Equipment } from '~/data/equipment';
+import { PRICING } from '~/constants/pricing';
+import { getListedEquipment, type EquipmentCategory } from '~/data/equipment';
 
+
+const CATEGORY_ORDER: EquipmentCategory[] = ['excavator', 'truck', 'tractor'];
 
 const { t, locale } = useI18n();
-const localePath = useLocalePath();
+const { formatBaht } = useEquipmentSpecs(locale);
 
-const excavators = getEquipmentByCategory('excavator');
-const trucks = getEquipmentByCategory('truck');
-const tractors = getEquipmentByCategory('tractor');
+const listed = getListedEquipment();
 
-const categories = computed(() => [
-  { key: 'excavator', label: t('categories.excavator'), items: excavators },
-  { key: 'truck', label: t('categories.truck'), items: trucks },
-  { key: 'tractor', label: t('categories.tractor'), items: tractors },
-].filter(c => c.items.length > 0));
+const categories = computed(() => {
+  let position = 0;
 
-function specChips(item: Equipment) {
-  const chips = [];
+  return CATEGORY_ORDER.map((key) => {
+    const items = listed
+      .filter(machine => machine.category === key)
+      .map(machine => ({ machine, index: ++position }));
 
-  if (item.specs.operatingWeight) {
-    chips.push({ icon: 'i-lucide-weight', value: item.specs.operatingWeight });
-  }
-
-  if (item.specs.maxDigDepth) {
-    chips.push({ icon: 'i-lucide-ruler', value: item.specs.maxDigDepth });
-  }
-
-  if (item.specs.bucketCapacity) {
-    chips.push({ icon: 'i-lucide-cuboid', value: item.specs.bucketCapacity });
-  }
-
-  if (item.specs.payload) {
-    chips.push({ icon: 'i-lucide-package', value: item.specs.payload });
-  }
-
-  if (item.specs.bodyVolume) {
-    chips.push({ icon: 'i-lucide-box', value: item.specs.bodyVolume });
-  }
-
-  if (item.specs.bladeWidth) {
-    chips.push({ icon: 'i-lucide-move-horizontal', value: item.specs.bladeWidth });
-  }
-
-  if (item.specs.enginePower) {
-    chips.push({ icon: 'i-lucide-zap', value: item.specs.enginePower });
-  }
-
-  return chips.slice(0, 3);
-}
-
-function startingPrice(item: Equipment): { value: string; label: string } | null {
-  if (item.prices.hour) {
     return {
-      value: `฿${item.prices.hour.toLocaleString()}`,
-      label: t('prices.hour'),
+      key,
+      label: t(`categories.${key}`),
+      note: t(`notes.${key}`, {
+        delivery: formatBaht(PRICING.delivery.excavator),
+        hours: PRICING.delivery.excavatorFreeFromHours,
+      }),
+      items,
     };
-  }
+  }).filter(category => category.items.length > 0);
+});
 
-  if (item.prices.trip) {
-    return {
-      value: `฿${item.prices.trip.toLocaleString()}`,
-      label: t('prices.trip'),
-    };
-  }
+const lowestHourRate = Math.min(...listed.flatMap(machine => (machine.prices.hour ? [machine.prices.hour] : [])));
 
-  return null;
-}
+const summary = computed(() => [
+  ...categories.value.map(category => ({
+    value: String(category.items.length),
+    label: t(`summary.${category.key}`),
+    to: `#${category.key}`,
+  })),
+  {
+    value: formatBaht(0),
+    label: t('summary.delivery', { hours: PRICING.delivery.excavatorFreeFromHours }),
+    to: '',
+  },
+]);
 
 const BASE_URL = 'https://supermansamui.com';
 const OG_IMAGE = `${BASE_URL}/images/services/excavators/hero.webp`;
@@ -84,8 +62,8 @@ const jsonLd = computed(() => ({
       '@id': `${canonicalUrl.value}#list`,
       name: t('seo.title'),
       description: t('seo.description'),
-      numberOfItems: EQUIPMENT.length,
-      itemListElement: EQUIPMENT.map((item, index) => {
+      numberOfItems: listed.length,
+      itemListElement: listed.map((item, index) => {
         const loc = item.i18n[locale.value as 'en' | 'ru' | 'th'] ?? item.i18n.en;
         const prefix = locale.value === 'en' ? '' : `/${locale.value}`;
 
@@ -160,131 +138,197 @@ useHead(() => {
   "ru": {
     "seo": {
       "title": "Аренда строительной техники на Самуи",
-      "description": "Собственный парк техники Superman Samui на Ко Самуи: 5 экскаваторов, 6 грузовиков, трактор. Технические характеристики, стоимость аренды и фотографии каждой единицы.",
+      "description": "Собственный парк техники Superman Samui на Ко Самуи: 5 экскаваторов, 5 грузовиков, трактор. Технические характеристики, стоимость аренды и фотографии каждой единицы.",
       "keywords": "строительная техника Самуи, аренда экскаватора Самуи, самосвал Ко Самуи, трактор аренда Самуи, строительные работы Самуи, Superman Samui техника",
       "imageAlt": "Строительная техника Superman Samui на Ко Самуи",
       "intro": "Весь парк находится в собственности компании и постоянно базируется на Ко Самуи - без посредников и ожидания доставки с материка. Операторы работают с этой техникой каждый день, поэтому мы гарантируем точные сроки и предсказуемое качество работ."
     },
-    "title": "Наша техника",
-    "description": "Собственный парк строительной техники на Самуи. Технические характеристики, стоимость аренды, фотографии.",
+    "title": "Техника и цены",
+    "description": "Экскаваторы от 3 до 13 тонн, грузовики от 2 до 10 тонн и трактор. Все машины наши, стоят на Самуи и работают с нашими операторами.",
     "categories": {
       "excavator": "Экскаваторы",
-      "truck": "Самосвалы",
-      "tractor": "Тракторы"
+      "truck": "Грузовики",
+      "tractor": "Трактор"
     },
-    "specs": {
-      "payload": "Грузоподъёмность",
-      "bodyVolume": "Объём кузова",
-      "maxDigDepth": "Глубина копания",
-      "operatingWeight": "Рабочая масса"
+    "eyebrow": "Свой парк · {count} машин на Самуи",
+    "price": "от {price}/час",
+    "priceNote": "Экскаваторы считаем по часам, грузовики по рейсам. Оператор или водитель включён.",
+    "notes": {
+      "excavator": "Цена за час работы с оператором. При заказе от {hours} часов привозим бесплатно, на более короткую работу доставка {delivery}.",
+      "truck": "Цена за рейс или за смену, водитель включён. Самосвалы, грузовик с краном и платформа для перевозки техники.",
+      "tractor": "Чистовая планировка отвалом и покос высокой травы на открытых участках."
     },
-    "prices": {
-      "hour": "₿/час",
-      "shift": "₿/смена",
-      "trip": "₿/рейс"
+    "summary": {
+      "excavator": "экскаваторов от 3 до 13 тонн",
+      "truck": "грузовиков от 2 до 10 тонн",
+      "tractor": "трактор с отвалом и косилкой",
+      "delivery": "доставка экскаватора при заказе от {hours} часов"
     },
-    "viewDetails": "Подробнее",
-    "currency": "฿"
+    "help": {
+      "title": "Не знаете, какая машина нужна?",
+      "text": "Пришлите фото участка и локацию. Подберём технику по ширине въезда, объёму работ и грунту и скажем, сколько часов или рейсов это займёт."
+    },
+    "cta": {
+      "title": "Подберём технику под вашу задачу",
+      "text": "Опишите работу и пришлите фото или адрес - назовём машину, цену и срок."
+    }
   },
   "en": {
     "seo": {
       "title": "Construction Equipment Rental on Koh Samui",
-      "description": "Superman Samui owns and operates 12 machines on Koh Samui: 5 excavators, 6 trucks and a tractor. Full specifications, rental rates and photos for every unit.",
+      "description": "Superman Samui owns and operates 11 machines on Koh Samui: 5 excavators, 5 trucks and a tractor. Full specifications, rental rates and photos for every unit.",
       "keywords": "construction equipment Koh Samui, excavator rental Samui, dump truck rental Samui, tractor Samui, earthworks machinery Samui, Superman Samui equipment",
       "imageAlt": "Superman Samui construction equipment fleet on Koh Samui",
       "intro": "All machinery is company-owned and permanently based on Koh Samui - no middlemen, no waiting for mainland deliveries. Our operators work with these machines daily, so you get reliable schedules and consistent quality on every job."
     },
-    "title": "Our equipment",
-    "description": "Own fleet of construction machinery on Koh Samui. Specifications, rental rates and photos.",
+    "title": "Machines and rates",
+    "description": "Excavators from 3 to 13 tonnes, trucks from 2 to 10 tonnes and a tractor. Every machine is ours, based on Koh Samui and run by our own operators.",
     "categories": {
       "excavator": "Excavators",
-      "truck": "Dump trucks",
-      "tractor": "Tractors"
+      "truck": "Trucks",
+      "tractor": "Tractor"
     },
-    "specs": {
-      "payload": "Payload",
-      "bodyVolume": "Body volume",
-      "maxDigDepth": "Max dig depth",
-      "operatingWeight": "Operating weight"
+    "eyebrow": "Own fleet · {count} machines on Koh Samui",
+    "price": "from {price}/hour",
+    "priceNote": "Excavators are priced by the hour, trucks by the trip. Operator or driver included.",
+    "notes": {
+      "excavator": "Hourly rate with an operator. Delivery is free for bookings of {hours} hours or more; for shorter jobs it is {delivery}.",
+      "truck": "Priced per trip or per shift, driver included. Dump trucks, a crane truck and a flatbed for moving machinery.",
+      "tractor": "Final grading with a blade and mowing tall grass on open ground."
     },
-    "prices": {
-      "hour": "฿/hr",
-      "shift": "฿/shift",
-      "trip": "฿/trip"
+    "summary": {
+      "excavator": "excavators from 3 to 13 tonnes",
+      "truck": "trucks from 2 to 10 tonnes",
+      "tractor": "tractor with a blade and a mower",
+      "delivery": "excavator delivery on bookings of {hours} hours or more"
     },
-    "viewDetails": "View details",
-    "currency": "฿"
+    "help": {
+      "title": "Not sure which machine you need?",
+      "text": "Send photos of the plot and its location. We will pick the machine by access width, the amount of work and the ground, and tell you how many hours or trips it will take."
+    },
+    "cta": {
+      "title": "We will match a machine to your job",
+      "text": "Describe the work and send photos or the address - we will name the machine, the price and the time."
+    }
   },
   "th": {
     "seo": {
       "title": "เครื่องจักรก่อสร้าง เกาะสมุย - รถขุด รถดั๊มพ์ แทรกเตอร์",
-      "description": "Superman Samui มีเครื่องจักร 12 คันบนเกาะสมุย: รถขุด 5 คัน รถบรรทุก 6 คัน และแทรกเตอร์ พร้อมสเปค ราคา และรูปภาพ",
+      "description": "Superman Samui มีเครื่องจักร 11 คันบนเกาะสมุย: รถขุด 5 คัน รถบรรทุก 5 คัน และแทรกเตอร์ พร้อมสเปค ราคา และรูปภาพ",
       "keywords": "เครื่องจักรก่อสร้างเกาะสมุย, เช่ารถขุดสมุย, รถดั๊มพ์สมุย, แทรกเตอร์สมุย, งานดินสมุย, Superman Samui",
       "imageAlt": "เครื่องจักรก่อสร้าง Superman Samui บนเกาะสมุย",
       "intro": "เครื่องจักรทั้งหมดเป็นของบริษัทและประจำอยู่บนเกาะสมุย ไม่มีตัวกลาง ไม่ต้องรอขนส่งจากแผ่นดินใหญ่ ผู้ควบคุมของเราทำงานกับเครื่องจักรเหล่านี้ทุกวัน จึงรับประกันตารางงานที่แม่นยำและคุณภาพงานที่สม่ำเสมอ"
     },
-    "title": "เครื่องจักรของเรา",
-    "description": "ฝูงบินเครื่องจักรก่อสร้างของตัวเองบนเกาะสมุย สเปค ราคา และรูปภาพ",
+    "title": "เครื่องจักรและราคา",
+    "description": "รถขุดขนาด 3 ถึง 13 ตัน รถบรรทุกขนาด 2 ถึง 10 ตัน และรถไถ ทุกคันเป็นของเราเอง ประจำอยู่บนเกาะสมุย และทำงานโดยคนขับของเรา",
     "categories": {
       "excavator": "รถขุด",
-      "truck": "รถดั๊มพ์",
-      "tractor": "แทรกเตอร์"
+      "truck": "รถบรรทุก",
+      "tractor": "รถไถ"
     },
-    "specs": {
-      "payload": "น้ำหนักบรรทุก",
-      "bodyVolume": "ปริมาตรกระบะ",
-      "maxDigDepth": "ความลึกขุดสูงสุด",
-      "operatingWeight": "น้ำหนักปฏิบัติการ"
+    "eyebrow": "เครื่องจักรของเราเอง · {count} คันบนเกาะสมุย",
+    "price": "เริ่มต้น {price}/ชม.",
+    "priceNote": "รถขุดคิดเป็นรายชั่วโมง รถบรรทุกคิดเป็นรายเที่ยว รวมคนขับแล้ว",
+    "notes": {
+      "excavator": "ราคาต่อชั่วโมงรวมคนขับ จ้าง {hours} ชั่วโมงขึ้นไปส่งเครื่องฟรี งานสั้นกว่านั้นคิดค่าขนส่ง {delivery}",
+      "truck": "คิดราคาเป็นรายเที่ยวหรือเหมาวัน รวมคนขับ มีรถดั๊ม รถบรรทุกติดเครน และรถพื้นเรียบสำหรับขนเครื่องจักร",
+      "tractor": "เกลี่ยปรับหน้าดินด้วยใบมีดและตัดหญ้าสูงบนพื้นที่โล่ง"
     },
-    "prices": {
-      "hour": "฿/ชม.",
-      "shift": "฿/กะ",
-      "trip": "฿/เที่ยว"
+    "summary": {
+      "excavator": "รถขุด ขนาด 3 ถึง 13 ตัน",
+      "truck": "รถบรรทุก ขนาด 2 ถึง 10 ตัน",
+      "tractor": "รถไถพร้อมใบมีดและเครื่องตัดหญ้า",
+      "delivery": "ค่าส่งรถขุดเมื่อจ้าง {hours} ชั่วโมงขึ้นไป"
     },
-    "viewDetails": "ดูรายละเอียด",
-    "currency": "฿"
+    "help": {
+      "title": "ไม่แน่ใจว่าต้องใช้เครื่องจักรแบบไหน?",
+      "text": "ส่งรูปที่ดินและพิกัดมา เราจะเลือกเครื่องจักรตามความกว้างทางเข้า ปริมาณงาน และสภาพดิน พร้อมแจ้งว่าต้องใช้กี่ชั่วโมงหรือกี่เที่ยว"
+    },
+    "cta": {
+      "title": "เราช่วยเลือกเครื่องจักรให้เหมาะกับงานของคุณ",
+      "text": "เล่ารายละเอียดงานและส่งรูปหรือที่อยู่มา เราจะแจ้งเครื่องจักร ราคา และระยะเวลา"
+    }
   }
 }
 </i18n>
 
 <template>
-  <div class="pb-10 sm:pb-14 space-y-14">
+  <div class="pb-12 sm:pb-16">
     <ServiceHero
       :title="t('title')"
       :description="t('description')"
+      :eyebrow="t('eyebrow', { count: listed.length })"
+      :price="t('price', { price: formatBaht(lowestHourRate) })"
+      :priceNote="t('priceNote')"
       imageSrc="/images/services/trucks/hero.webp"
       page="equipment"
     />
 
-    <div
-      v-for="category in categories"
-      :key="category.key"
-      class="space-y-6"
-    >
-      <h2 class="title-bar text-2xl font-semibold text-highlighted sm:text-3xl">
-        {{ category.label }}
-      </h2>
+    <dl class="bleed grid grid-cols-2 border-y border-default bg-elevated/60 lg:grid-cols-4">
+      <div
+        v-for="(item, index) in summary"
+        :key="index"
+        class="py-5 pr-4 max-lg:even:pl-4 max-lg:[&:nth-child(-n+2)]:border-b max-lg:[&:nth-child(-n+2)]:border-default lg:py-6 lg:not-first:border-l lg:not-first:border-default lg:not-first:pl-6"
+      >
+        <dd class="font-display text-3xl leading-none font-bold text-highlighted sm:text-4xl">
+          <a
+            v-if="item.to"
+            :href="item.to"
+            class="hover:text-primary"
+          >{{ item.value }}</a>
 
-      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <template v-else>
+            {{ item.value }}
+          </template>
+        </dd>
+
+        <dt class="mt-2 max-w-52 text-sm leading-5 text-muted">
+          {{ item.label }}
+        </dt>
+      </div>
+    </dl>
+
+    <section
+      v-for="category in categories"
+      :id="category.key"
+      :key="category.key"
+      class="scroll-mt-24 pt-14 sm:pt-20"
+    >
+      <CoreSectionHeading
+        :title="category.label"
+        :subtitle="category.note"
+        class="max-w-3xl"
+      />
+
+      <div class="mt-10 grid gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
         <EquipmentCard
           v-for="item in category.items"
-          :key="item.id"
-          :to="localePath({ name: 'equipment-slug', params: { slug: item.id } })"
-          :image="item.image"
-          :title="item.name"
-          :subtitle="item.i18n[$i18n.locale as 'en' | 'ru' | 'th']?.type ?? item.i18n.en.type"
-          :description="item.i18n[$i18n.locale as 'en' | 'ru' | 'th']?.summary ?? item.i18n.en.summary"
-          :specs="specChips(item)"
-          :priceLabel="startingPrice(item)?.label"
-          :priceValue="startingPrice(item)?.value"
-          :viewLabel="t('viewDetails')"
+          :key="item.machine.id"
+          :machine="item.machine"
+          :index="item.index"
         />
       </div>
-    </div>
+    </section>
 
-    <p class="text-sm leading-relaxed text-muted/80">
+    <ServiceNote
+      icon="i-lucide-message-circle-question"
+      :title="t('help.title')"
+      :description="t('help.text')"
+      class="mt-14 sm:mt-20"
+    />
+
+    <p class="mt-8 max-w-3xl text-sm leading-6 text-muted">
       {{ t('seo.intro') }}
     </p>
+
+    <div class="mt-14 sm:mt-20">
+      <CoreContacts
+        page="equipment"
+        location="equipment_bottom"
+        :title="t('cta.title')"
+        :description="t('cta.text')"
+      />
+    </div>
 
     <CoreFloatingContact page="equipment" />
   </div>

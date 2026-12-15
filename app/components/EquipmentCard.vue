@@ -1,93 +1,103 @@
 <script setup lang="ts">
-type SpecChip = {
-  icon: string
-  value: string
-};
+import type { Equipment } from '~/data/equipment';
+
 
 const props = defineProps<{
-  to: string
-  image: string
-  title: string
-  subtitle?: string
-  description?: string
-  specs?: SpecChip[]
-  priceLabel?: string
-  priceValue?: string
-  viewLabel: string
+  machine: Equipment;
+  /** Position in the catalogue, shown as "01", "02"... */
+  index: number;
 }>();
+
+const { t, locale } = useI18n();
+const localePath = useLocalePath();
+const { rowsFor, textsFor, formatBaht } = useEquipmentSpecs(locale);
+
+const texts = computed(() => textsFor(props.machine));
+const specs = computed(() => rowsFor(props.machine).slice(0, 3));
+
+const rate = computed(() => {
+  const { hour, trip } = props.machine.prices;
+
+  return hour ?
+    { value: formatBaht(hour), unit: t('hour') } :
+    { value: formatBaht(trip ?? 0), unit: t('trip') };
+});
 </script>
+
+<i18n lang="json">
+{
+  "ru": {
+    "hour": "час",
+    "trip": "рейс",
+    "shift": "Смена {price}"
+  },
+  "en": {
+    "hour": "hour",
+    "trip": "trip",
+    "shift": "Shift {price}"
+  },
+  "th": {
+    "hour": "ชม.",
+    "trip": "เที่ยว",
+    "shift": "เหมาวัน {price}"
+  }
+}
+</i18n>
 
 <template>
   <NuxtLink
-    :to="props.to"
-    class="group flex flex-col overflow-hidden rounded-md bg-default ring ring-default transition hover:bg-elevated/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+    :to="localePath({ name: 'equipment-slug', params: { slug: machine.id } })"
+    class="group flex flex-col"
   >
-    <div class="aspect-video overflow-hidden bg-elevated">
+    <div class="relative overflow-hidden rounded-sm bg-elevated">
       <img
-        :src="props.image"
-        :alt="props.title"
+        :src="machine.image"
+        :alt="`${machine.name} - ${texts.type}`"
         loading="lazy"
-        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+        class="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
       >
+
+      <span class="absolute top-0 left-0 bg-default px-2.5 py-1.5 font-mono text-xs font-medium text-highlighted">
+        {{ String(index).padStart(2, '0') }}
+      </span>
     </div>
 
-    <div class="flex flex-1 flex-col gap-4 p-5">
-      <div>
-        <p
-          v-if="props.subtitle"
-          class="eyebrow"
-          v-text="props.subtitle"
-        />
+    <p class="data-label mt-4">
+      {{ texts.type }}
+    </p>
 
-        <h3
-          class="mt-1 text-xl font-bold text-highlighted"
-          v-text="props.title"
-        />
+    <h3 class="mt-1.5 text-2xl leading-7 font-bold text-highlighted group-hover:text-primary">
+      {{ machine.name }}
+    </h3>
 
-        <p
-          v-if="props.description"
-          class="mt-2 text-sm leading-6 text-muted line-clamp-3"
-          v-text="props.description"
-        />
-      </div>
+    <p class="mt-2 text-sm leading-6 text-muted">
+      {{ texts.summary }}
+    </p>
 
+    <dl class="mt-4 border-t border-default">
       <div
-        v-if="props.specs && props.specs.length"
-        class="flex flex-wrap gap-1.5"
+        v-for="spec in specs"
+        :key="spec.key"
+        class="flex items-baseline justify-between gap-4 border-b border-default py-2"
       >
-        <span
-          v-for="chip in props.specs"
-          :key="chip.value"
-          class="inline-flex items-center gap-1 rounded-full bg-elevated px-2.5 py-1 text-xs font-medium text-muted ring ring-default"
-        >
-          <UIcon
-            :name="chip.icon"
-            class="size-3 shrink-0"
-          />
-          {{ chip.value }}
-        </span>
-      </div>
+        <dt class="text-sm text-muted">
+          {{ spec.label }}
+        </dt>
 
-      <div class="mt-auto flex items-center justify-between border-t border-default pt-3">
-        <div
-          v-if="props.priceLabel && props.priceValue"
-          class="text-sm text-muted"
-        >
-          <span
-            class="font-display text-xl font-semibold text-highlighted tabular-nums"
-            v-text="props.priceValue"
-          />
-          {{ props.priceLabel }}
-        </div>
-
-        <span class="ml-auto inline-flex items-center gap-1 text-sm font-medium text-primary">
-          {{ props.viewLabel }}
-          <UIcon
-            name="i-lucide-arrow-right"
-            class="size-4 transition-transform duration-150 group-hover:translate-x-0.5"
-          />
-        </span>
+        <dd class="text-right font-mono text-sm font-medium text-highlighted">
+          {{ spec.value }}
+        </dd>
       </div>
+    </dl>
+
+    <div class="mt-auto flex items-baseline justify-between gap-4 pt-4">
+      <p class="font-display text-2xl font-bold whitespace-nowrap text-highlighted">
+        {{ rate.value }}<span class="ml-1 font-mono text-xs font-medium text-muted">/ {{ rate.unit }}</span>
+      </p>
+
+      <p class="font-mono text-xs whitespace-nowrap text-muted">
+        {{ t('shift', { price: formatBaht(machine.prices.shift) }) }}
+      </p>
     </div>
   </NuxtLink>
 </template>

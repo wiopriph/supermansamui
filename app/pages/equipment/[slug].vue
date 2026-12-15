@@ -1,13 +1,17 @@
 <script setup lang="ts">
 import type { Collections } from '@nuxt/content';
-import { getEquipmentById } from '~/data/equipment';
+import { PRICING } from '~/constants/pricing';
+import { getEquipmentById, getListedEquipment, type Equipment } from '~/data/equipment';
 
 
 const SITE_URL = 'https://supermansamui.com';
+const PASSPORT_SIZE = 4;
 
 const route = useRoute();
 const { t, locale } = useI18n();
 const localePath = useLocalePath();
+const { rowsFor, textsFor, formatBaht } = useEquipmentSpecs(locale);
+const { labelFor, routeFor } = useServiceLabels(locale);
 
 const slug = computed(() => String(route.params.slug || ''));
 const equipment = computed(() => getEquipmentById(slug.value));
@@ -16,88 +20,84 @@ if (!equipment.value) {
   throw createError({ statusCode: 404, statusMessage: 'Equipment not found' });
 }
 
-const localeData = computed(() => {
-  const loc = locale.value as 'en' | 'ru' | 'th';
+const localeData = computed(() => textsFor(equipment.value!));
 
-  return equipment.value!.i18n[loc] ?? equipment.value!.i18n.en;
-});
-
-// ─── Specs table ─────────────────────────────────────────────────────────────
-
-type SpecRow = { label: string; value: string };
-
-const specRows = computed<SpecRow[]>(() => {
-  if (!equipment.value) return [];
-
-  const specs = equipment.value.specs;
-  const rows: SpecRow[] = [];
-
-  const add = (key: keyof typeof specs, labelKey: string) => {
-    const value = specs[key];
-
-    if (value) {
-      rows.push({ label: t(`specs.${labelKey}`), value });
-    }
-  };
-
-  if (equipment.value.category === 'excavator') {
-    add('operatingWeight', 'operatingWeight');
-    add('bucketCapacity', 'bucketCapacity');
-    add('maxDigDepth', 'maxDigDepth');
-    add('maxReach', 'maxReach');
-    add('enginePower', 'enginePower');
-    add('tailSwing', 'tailSwing');
-    add('trackWidth', 'trackWidth');
-  } else if (equipment.value.category === 'tractor') {
-    add('operatingWeight', 'operatingWeight');
-    add('enginePower', 'enginePower');
-    add('drivetrain', 'drivetrain');
-    add('bladeWidth', 'bladeWidth');
-    add('mowerWidth', 'mowerWidth');
-    add('pto', 'pto');
-  } else {
-    add('payload', 'payload');
-    add('bodyVolume', 'bodyVolume');
-    add('gvw', 'gvw');
-    add('axles', 'axles');
-    add('bodyType', 'bodyType');
-    add('bodyDimensions', 'bodyDimensions');
-  }
-
-  return rows;
-});
+const specRows = computed(() => (equipment.value ? rowsFor(equipment.value) : []));
+const passport = computed(() => specRows.value.slice(0, PASSPORT_SIZE));
 
 // ─── Prices ──────────────────────────────────────────────────────────────────
 
-type PriceRow = { label: string; value: string };
+type PriceRow = { label: string; value: string; note?: string };
+
+const rateOf = (machine: Equipment) => (machine.prices.hour ?
+  t('perHour', { price: formatBaht(machine.prices.hour) }) :
+  t('perTrip', { price: formatBaht(machine.prices.trip ?? 0) }));
 
 const priceRows = computed<PriceRow[]>(() => {
-  if (!equipment.value) return [];
+  if (!equipment.value) {
+    return [];
+  }
 
-  const { prices } = equipment.value;
+  const { prices, category } = equipment.value;
   const rows: PriceRow[] = [];
 
   if (prices.hour) {
-    rows.push({ label: t('prices.hour'), value: `฿ ${prices.hour}` });
+    rows.push({ label: t('prices.hour'), value: formatBaht(prices.hour) });
   }
 
   if (prices.trip) {
-    rows.push({ label: t('prices.trip'), value: `฿ ${prices.trip}` });
+    rows.push({ label: t('prices.trip'), value: formatBaht(prices.trip) });
   }
 
-  rows.push({ label: t('prices.shift'), value: `฿ ${prices.shift}` });
+  rows.push({ label: t('prices.shift'), value: formatBaht(prices.shift) });
+
+  if (category === 'excavator') {
+    rows.push({
+      label: t('prices.delivery'),
+      value: formatBaht(PRICING.delivery.excavator),
+      note: t('prices.deliveryNote', { hours: PRICING.delivery.excavatorFreeFromHours }),
+    });
+  }
 
   return rows;
 });
 
-// ─── Projects that used this equipment ───────────────────────────────────────
+const heroPriceNote = computed(() => (equipment.value ?
+  t(`priceNote.${equipment.value.category}`, {
+    shift: formatBaht(equipment.value.prices.shift),
+    hours: PRICING.delivery.excavatorFreeFromHours,
+  }) :
+  ''));
+
+// ─── Related ─────────────────────────────────────────────────────────────────
+
+const serviceLinks = computed(() => (equipment.value?.services ?? []).flatMap((service) => {
+  const to = routeFor(service);
+
+  return to ? [{ key: service, label: labelFor(service), to }] : [];
+}));
+
+const otherMachines = computed(() => getListedEquipment()
+  .filter(machine => machine.category === equipment.value?.category && machine.id !== slug.value)
+  .map(machine => ({
+    title: machine.name,
+    image: machine.image,
+    subtitle: textsFor(machine).type,
+    description: textsFor(machine).summary,
+    to: localePath({ name: 'equipment-slug', params: { slug: machine.id } }),
+    prices: [
+      { label: t('rate'), value: rateOf(machine) },
+      { label: t('shift'), value: formatBaht(machine.prices.shift) },
+    ],
+  })));
 
 const collectionName = computed(() => `projects_${locale.value}` as keyof Collections);
 
 const { data: linkedProjects } = await useAsyncData(
   () => `equipment-projects-${locale.value}-${slug.value}`,
   async () => {
-    const all = await queryCollection(collectionName.value).all();
+    const all = await queryCollection(collectionName.value).order('date', 'DESC')
+      .all();
 
     return all.filter(project => (project.equipment ?? []).includes(slug.value)).slice(0, 6);
   },
@@ -180,117 +180,138 @@ useHead(() => {
       "home": "Главная",
       "equipment": "Техника"
     },
-    "specs": {
-      "operatingWeight": "Рабочая масса",
-      "bucketCapacity": "Объём ковша",
-      "maxDigDepth": "Глубина копания",
-      "maxReach": "Максимальный вылет",
-      "enginePower": "Мощность двигателя",
-      "tailSwing": "Хвостовой радиус",
-      "trackWidth": "Ширина гусениц",
-      "payload": "Грузоподъёмность",
-      "bodyVolume": "Объём кузова",
-      "gvw": "Полная масса",
-      "axles": "Колёсная формула",
-      "bodyType": "Тип кузова",
-      "bodyDimensions": "Размер кузова",
-      "drivetrain": "Привод",
-      "bladeWidth": "Ширина отвала",
-      "mowerWidth": "Ширина косилки",
-      "pto": "Вал отбора мощности"
-    },
     "prices": {
-      "hour": "В час",
-      "shift": "За смену (8 ч)",
-      "trip": "За рейс"
+      "hour": "Час работы",
+      "trip": "Рейс",
+      "shift": "Смена, 8 часов",
+      "delivery": "Доставка",
+      "deliveryNote": "Бесплатно при заказе от {hours} часов"
     },
-    "features": "Особенности",
-    "specsTitle": "Технические характеристики",
-    "pricesTitle": "Стоимость аренды",
-    "projectsTitle": "Проекты с этой техникой",
-    "contactTitle": "Арендовать технику",
-    "contactDescription": "Свяжитесь с нами, чтобы уточнить доступность и рассчитать стоимость.",
-    "contactButton": "Связаться",
+    "features": "Для каких задач",
+    "specsTitle": "Характеристики",
+    "pricesTitle": "Стоимость",
+    "projectsTitle": "Проекты с этой машиной",
+    "contactTitle": "Узнать цену и свободные даты",
+    "contactDescription": "Опишите задачу и пришлите фото или адрес - скажем, подходит ли эта машина, цену и срок.",
+    "contactButton": "Узнать цену и даты",
     "contactMessage": "Здравствуйте! Интересует аренда {name} ({type}). Подскажите доступность и стоимость.",
-    "viewProject": "Смотреть"
+    "priceNote": {
+      "excavator": "Смена {shift}. Оператор включён, доставка бесплатно при заказе от {hours} часов.",
+      "truck": "Смена {shift}. Водитель включён.",
+      "tractor": "Смена {shift}. Оператор включён."
+    },
+    "included": {
+      "excavator": "Оператор входит в цену.",
+      "truck": "Водитель входит в цену.",
+      "tractor": "Оператор входит в цену."
+    },
+    "perHour": "{price}/час",
+    "perTrip": "{price}/рейс",
+    "rate": "Тариф",
+    "shift": "Смена",
+    "servicesTitle": "В каких работах участвует",
+    "projectsNote": "Где {name} уже работал: задача, сроки и фото.",
+    "others": {
+      "excavator": "Другие экскаваторы",
+      "truck": "Другие грузовики",
+      "tractor": "Другая техника"
+    },
+    "cta": {
+      "title": "Нужен {name}?",
+      "text": "Опишите задачу и пришлите фото или адрес - скажем, подходит ли эта машина, цену и срок."
+    }
   },
   "en": {
     "nav": {
       "home": "Home",
       "equipment": "Equipment"
     },
-    "specs": {
-      "operatingWeight": "Operating weight",
-      "bucketCapacity": "Bucket capacity",
-      "maxDigDepth": "Max dig depth",
-      "maxReach": "Max reach",
-      "enginePower": "Engine power",
-      "tailSwing": "Tail swing",
-      "trackWidth": "Track width",
-      "payload": "Payload",
-      "bodyVolume": "Body volume",
-      "gvw": "GVW",
-      "axles": "Drivetrain",
-      "bodyType": "Body type",
-      "bodyDimensions": "Body dimensions",
-      "drivetrain": "Drivetrain",
-      "bladeWidth": "Blade width",
-      "mowerWidth": "Mower width",
-      "pto": "PTO"
-    },
     "prices": {
       "hour": "Per hour",
-      "shift": "Per shift (8 h)",
-      "trip": "Per trip"
+      "trip": "Per trip",
+      "shift": "Shift, 8 hours",
+      "delivery": "Delivery",
+      "deliveryNote": "Free for bookings of {hours} hours or more"
     },
-    "features": "Key features",
-    "specsTitle": "Technical specifications",
-    "pricesTitle": "Rental rates",
-    "projectsTitle": "Projects using this machine",
-    "contactTitle": "Rent this machine",
-    "contactDescription": "Contact us to check availability and get a quote.",
-    "contactButton": "Get in touch",
+    "features": "What it is used for",
+    "specsTitle": "Specifications",
+    "pricesTitle": "Rates",
+    "projectsTitle": "Projects with this machine",
+    "contactTitle": "Ask for a price and free dates",
+    "contactDescription": "Describe the job and send photos or the address - we will tell you whether this machine fits, the price and the timing.",
+    "contactButton": "Ask for price and dates",
     "contactMessage": "Hi! I'm interested in hiring the {name} ({type}). Could you tell me about availability and price?",
-    "viewProject": "View"
+    "priceNote": {
+      "excavator": "Shift {shift}. Operator included, free delivery for bookings of {hours} hours or more.",
+      "truck": "Shift {shift}. Driver included.",
+      "tractor": "Shift {shift}. Operator included."
+    },
+    "included": {
+      "excavator": "The operator is included in the price.",
+      "truck": "The driver is included in the price.",
+      "tractor": "The operator is included in the price."
+    },
+    "perHour": "{price}/hr",
+    "perTrip": "{price}/trip",
+    "rate": "Rate",
+    "shift": "Full shift",
+    "servicesTitle": "Jobs this machine works on",
+    "projectsNote": "Where the {name} has already worked: the task, the timing and photos.",
+    "others": {
+      "excavator": "Other excavators",
+      "truck": "Other trucks",
+      "tractor": "Other machines"
+    },
+    "cta": {
+      "title": "Need the {name}?",
+      "text": "Describe the job and send photos or the address - we will tell you whether this machine fits, the price and the timing."
+    }
   },
   "th": {
     "nav": {
       "home": "หน้าหลัก",
       "equipment": "เครื่องจักร"
     },
-    "specs": {
-      "operatingWeight": "น้ำหนักปฏิบัติการ",
-      "bucketCapacity": "ความจุถัง",
-      "maxDigDepth": "ความลึกขุดสูงสุด",
-      "maxReach": "ระยะเอื้อมสูงสุด",
-      "enginePower": "กำลังเครื่องยนต์",
-      "tailSwing": "รัศมีหาง",
-      "trackWidth": "ความกว้างแทร็ก",
-      "payload": "น้ำหนักบรรทุก",
-      "bodyVolume": "ปริมาตรกระบะ",
-      "gvw": "น้ำหนักรวม",
-      "axles": "ระบบขับเคลื่อน",
-      "bodyType": "ประเภทกระบะ",
-      "bodyDimensions": "ขนาดกระบะ",
-      "drivetrain": "ระบบขับเคลื่อน",
-      "bladeWidth": "ความกว้างใบมีด",
-      "mowerWidth": "ความกว้างเครื่องตัดหญ้า",
-      "pto": "PTO"
-    },
     "prices": {
       "hour": "ต่อชั่วโมง",
-      "shift": "ต่อกะ (8 ชม.)",
-      "trip": "ต่อเที่ยว"
+      "trip": "ต่อเที่ยว",
+      "shift": "เหมาวัน 8 ชั่วโมง",
+      "delivery": "ค่าขนส่งเครื่อง",
+      "deliveryNote": "ฟรีเมื่อจ้าง {hours} ชั่วโมงขึ้นไป"
     },
-    "features": "คุณสมบัติหลัก",
-    "specsTitle": "สเปคเทคนิค",
-    "pricesTitle": "อัตราค่าเช่า",
-    "projectsTitle": "โครงการที่ใช้เครื่องจักรนี้",
-    "contactTitle": "เช่าเครื่องจักรนี้",
-    "contactDescription": "ติดต่อเราเพื่อตรวจสอบความพร้อมและรับใบเสนอราคา",
-    "contactButton": "ติดต่อ",
+    "features": "เหมาะกับงานแบบไหน",
+    "specsTitle": "ข้อมูลจำเพาะ",
+    "pricesTitle": "ราคา",
+    "projectsTitle": "ผลงานที่ใช้เครื่องจักรคันนี้",
+    "contactTitle": "สอบถามราคาและคิวว่าง",
+    "contactDescription": "เล่ารายละเอียดงานและส่งรูปหรือที่อยู่มา เราจะแจ้งว่าเครื่องจักรคันนี้เหมาะหรือไม่ พร้อมราคาและระยะเวลา",
+    "contactButton": "สอบถามราคาและคิวว่าง",
     "contactMessage": "สวัสดีครับ/ค่ะ สนใจเช่า {name} ({type}) ขอทราบคิวว่างและราคาครับ/ค่ะ",
-    "viewProject": "ดู"
+    "priceNote": {
+      "excavator": "เหมาวัน {shift} รวมคนขับ ส่งเครื่องฟรีเมื่อจ้าง {hours} ชั่วโมงขึ้นไป",
+      "truck": "เหมาวัน {shift} รวมคนขับ",
+      "tractor": "เหมาวัน {shift} รวมคนขับ"
+    },
+    "included": {
+      "excavator": "ราคารวมคนขับแล้ว",
+      "truck": "ราคารวมคนขับแล้ว",
+      "tractor": "ราคารวมคนขับแล้ว"
+    },
+    "perHour": "{price}/ชม.",
+    "perTrip": "{price}/เที่ยว",
+    "rate": "อัตรา",
+    "shift": "เหมาวัน",
+    "servicesTitle": "งานที่ใช้เครื่องจักรคันนี้",
+    "projectsNote": "งานที่ {name} เคยทำ พร้อมรายละเอียดงาน ระยะเวลา และรูปถ่าย",
+    "others": {
+      "excavator": "รถขุดคันอื่น",
+      "truck": "รถบรรทุกคันอื่น",
+      "tractor": "เครื่องจักรอื่น"
+    },
+    "cta": {
+      "title": "ต้องการใช้ {name}?",
+      "text": "เล่ารายละเอียดงานและส่งรูปหรือที่อยู่มา เราจะแจ้งว่าเครื่องจักรคันนี้เหมาะหรือไม่ พร้อมราคาและระยะเวลา"
+    }
   }
 }
 </i18n>
@@ -300,176 +321,108 @@ useHead(() => {
     v-if="equipment"
     class="pb-12 sm:pb-16"
   >
+    <nav
+      :aria-label="t('nav.equipment')"
+      class="data-label flex min-w-0 items-center gap-2 pt-7 sm:pt-9"
+    >
+      <NuxtLink
+        :to="equipmentListPath"
+        class="inline-flex items-center gap-1.5 hover:text-highlighted"
+      >
+        <UIcon
+          name="i-lucide-arrow-left"
+          class="size-3.5"
+        />
+        {{ t('nav.equipment') }}
+      </NuxtLink>
+
+      <span aria-hidden="true">/</span>
+
+      <span class="truncate">{{ equipment.name }}</span>
+    </nav>
+
     <ServiceHero
       :title="equipment.name"
-      :description="localeData.description"
+      :description="localeData.summary"
       :imageSrc="equipment.image"
       :page="equipmentPath"
       :eyebrow="localeData.type"
+      :price="rateOf(equipment)"
+      :priceNote="heroPriceNote"
+      class="pt-5! sm:pt-6!"
     />
 
-    <!-- Breadcrumb -->
-    <nav
-      :aria-label="t('nav.equipment')"
-      class="mx-auto mt-6 sm:mt-8"
-    >
-      <ol class="flex min-w-0 items-center gap-2 text-sm text-muted">
-        <li class="hidden sm:block">
-          <NuxtLink
-            :to="localePath({ name: 'index' })"
-            class="transition hover:text-highlighted"
+    <dl class="grid grid-cols-2 border-t border-inverted sm:flex sm:flex-wrap">
+      <div
+        v-for="spec in passport"
+        :key="spec.key"
+        class="border-b border-default py-4 pr-5 max-sm:odd:border-r max-sm:even:pl-5 sm:flex-1 sm:not-first:pl-5 sm:not-last:border-r"
+      >
+        <dt class="data-label">
+          {{ spec.label }}
+        </dt>
+
+        <dd class="mt-1 font-display text-xl leading-snug font-semibold text-highlighted sm:text-2xl">
+          {{ spec.value }}
+        </dd>
+      </div>
+    </dl>
+
+    <div class="mt-12 grid gap-10 sm:mt-16 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start lg:gap-14">
+      <div>
+        <CoreSectionHeading :title="t('features')" />
+
+        <p class="mt-6 max-w-2xl text-base leading-7 text-default sm:text-lg sm:leading-8">
+          {{ localeData.description }}
+        </p>
+
+        <ol class="mt-8 grid gap-x-10 sm:grid-cols-2">
+          <li
+            v-for="(feature, index) in localeData.features"
+            :key="feature"
+            class="flex gap-4 border-t border-default py-4"
           >
-            {{ t('nav.home') }}
-          </NuxtLink>
-        </li>
+            <span class="pt-0.5 font-mono text-xs font-medium text-primary">{{ String(index + 1).padStart(2, '0') }}</span>
 
-        <li
-          class="hidden sm:block"
-          aria-hidden="true"
-        >
-          /
-        </li>
-
-        <li>
-          <NuxtLink
-            :to="equipmentListPath"
-            class="inline-flex items-center gap-1.5 transition hover:text-highlighted"
-          >
-            <UIcon
-              name="i-lucide-arrow-left"
-              class="size-4 sm:hidden"
-            />
-            {{ t('nav.equipment') }}
-          </NuxtLink>
-        </li>
-
-        <li
-          class="hidden sm:block"
-          aria-hidden="true"
-        >
-          /
-        </li>
-
-        <li class="hidden min-w-0 truncate text-highlighted sm:block">
-          {{ equipment.name }}
-        </li>
-      </ol>
-    </nav>
-
-    <!-- Main content + sidebar -->
-    <div class="mx-auto mt-10 grid gap-8 sm:mt-14 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-10">
-      <!-- Main column -->
-      <div class="space-y-10">
-        <!-- Features -->
-        <section>
-          <h2 class="title-bar text-2xl font-semibold text-highlighted">
-            {{ t('features') }}
-          </h2>
-
-          <ul class="mt-4 space-y-3">
-            <li
-              v-for="feature in localeData.features"
-              :key="feature"
-              class="flex items-start gap-3 text-sm leading-6 text-muted"
-            >
-              <UIcon
-                name="i-lucide-check-circle"
-                class="mt-0.5 size-4 shrink-0 text-primary"
-              />
-              {{ feature }}
-            </li>
-          </ul>
-        </section>
-
-        <!-- Specs table -->
-        <section>
-          <h2 class="title-bar text-2xl font-semibold text-highlighted">
-            {{ t('specsTitle') }}
-          </h2>
-
-          <div class="mt-4 overflow-hidden rounded-md ring ring-default">
-            <table class="w-full text-sm">
-              <tbody class="divide-y divide-default">
-                <tr
-                  v-for="row in specRows"
-                  :key="row.label"
-                  class="grid grid-cols-2"
-                >
-                  <td class="bg-elevated/60 px-4 py-3 font-medium text-muted">
-                    {{ row.label }}
-                  </td>
-
-                  <td class="px-4 py-3 font-semibold text-highlighted">
-                    {{ row.value }}
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <!-- Linked projects -->
-        <section v-if="linkedProjects?.length">
-          <h2 class="title-bar text-2xl font-semibold text-highlighted">
-            {{ t('projectsTitle') }}
-          </h2>
-
-          <div class="mt-4 grid gap-4 sm:grid-cols-2">
-            <NuxtLink
-              v-for="project in linkedProjects"
-              :key="project.id"
-              :to="localePath({ name: 'projects-slug', params: { slug: project.slug } })"
-              class="group flex items-center gap-4 overflow-hidden rounded-md bg-default p-4 ring ring-default transition hover:bg-elevated"
-            >
-              <img
-                :src="project.cover"
-                :alt="project.title"
-                class="size-16 shrink-0 rounded-sm object-cover"
-                loading="lazy"
-              >
-
-              <div class="min-w-0">
-                <p class="truncate text-sm font-semibold text-highlighted">
-                  {{ project.title }}
-                </p>
-
-                <p class="mt-0.5 text-xs text-muted">
-                  {{ project.location }}
-                </p>
-              </div>
-
-              <UIcon
-                name="i-lucide-arrow-up-right"
-                class="ml-auto size-4 shrink-0 text-primary opacity-0 transition group-hover:opacity-100"
-              />
-            </NuxtLink>
-          </div>
-        </section>
+            <span class="text-base leading-6 text-highlighted">{{ feature }}</span>
+          </li>
+        </ol>
       </div>
 
-      <!-- Sidebar -->
-      <aside class="space-y-5 lg:sticky lg:top-24 lg:self-start">
-        <!-- Prices -->
-        <div class="rounded-md bg-elevated/60 p-5 ring ring-default">
-          <h2 class="title-bar text-xl font-semibold text-highlighted">
+      <aside class="lg:sticky lg:top-24">
+        <div class="rounded-sm border-t-2 border-primary bg-elevated p-5">
+          <h2 class="data-label">
             {{ t('pricesTitle') }}
           </h2>
 
-          <dl class="mt-4 divide-y divide-default">
+          <dl class="mt-2 divide-y divide-default">
             <div
               v-for="row in priceRows"
               :key="row.label"
-              class="flex items-center justify-between py-3"
+              class="py-3"
             >
-              <dt class="text-sm text-muted">
-                {{ row.label }}
-              </dt>
+              <div class="flex items-baseline justify-between gap-4">
+                <dt class="text-sm text-muted">
+                  {{ row.label }}
+                </dt>
 
-              <dd class="font-display text-2xl font-semibold text-highlighted tabular-nums">
-                {{ row.value }}
-              </dd>
+                <dd class="font-display text-2xl font-bold whitespace-nowrap text-highlighted">
+                  {{ row.value }}
+                </dd>
+              </div>
+
+              <p
+                v-if="row.note"
+                class="mt-1 text-xs leading-5 text-muted"
+              >
+                {{ row.note }}
+              </p>
             </div>
           </dl>
+
+          <p class="mt-2 text-sm leading-6 text-muted">
+            {{ t(`included.${equipment.category}`) }}
+          </p>
 
           <CoreContactModal
             :page="equipmentPath"
@@ -480,9 +433,9 @@ useHead(() => {
             :description="t('contactDescription')"
           >
             <UButton
-              icon="i-lucide-message-circle"
+              trailingIcon="i-lucide-arrow-right"
               size="lg"
-              class="mt-6 w-full justify-center"
+              class="mt-5 w-full justify-center font-semibold"
             >
               {{ t('contactButton') }}
             </UButton>
@@ -491,28 +444,93 @@ useHead(() => {
       </aside>
     </div>
 
-    <!-- Gallery -->
-    <div
-      v-if="equipment.gallery.length > 1"
-      class="mx-auto mt-10"
+    <section class="mt-14 sm:mt-20">
+      <CoreSectionHeading :title="t('specsTitle')" />
+
+      <dl class="mt-8 grid gap-x-14 border-t border-inverted sm:grid-cols-2">
+        <div
+          v-for="row in specRows"
+          :key="row.key"
+          class="flex items-baseline justify-between gap-6 border-b border-default py-3.5"
+        >
+          <dt class="text-sm text-muted">
+            {{ row.label }}
+          </dt>
+
+          <dd class="text-right font-mono text-sm font-medium text-highlighted sm:text-base">
+            {{ row.value }}
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <section
+      v-if="serviceLinks.length"
+      class="mt-14 sm:mt-20"
     >
-      <ServiceGallery
-        :title="equipment.name"
-        :items="equipment.gallery.map(src => ({ src, alt: equipment!.name, title: equipment!.name }))"
+      <h2 class="data-label">
+        {{ t('servicesTitle') }}
+      </h2>
+
+      <ul class="mt-4 flex flex-wrap gap-2.5">
+        <li
+          v-for="service in serviceLinks"
+          :key="service.key"
+        >
+          <NuxtLink
+            :to="service.to"
+            class="inline-flex items-center gap-2 rounded-sm border border-default px-3.5 py-2 text-sm font-medium text-highlighted hover:border-primary hover:text-primary"
+          >
+            {{ service.label }}
+            <UIcon
+              name="i-lucide-arrow-right"
+              class="size-3.5"
+            />
+          </NuxtLink>
+        </li>
+      </ul>
+    </section>
+
+    <section
+      v-if="linkedProjects?.length"
+      class="bleed mt-14 border-y border-default bg-elevated/60 py-14 sm:mt-20"
+    >
+      <CoreSectionHeading
+        :title="t('projectsTitle')"
+        :subtitle="t('projectsNote', { name: equipment.name })"
+      />
+
+      <div class="mt-8 grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        <ProjectCard
+          v-for="project in linkedProjects"
+          :key="project.slug"
+          :slug="project.slug"
+          :title="project.title"
+          :cover="project.cover"
+          :location="project.location"
+          :date="project.date"
+          :service="project.service"
+          :hasBeforeAfter="Boolean(project.beforeAfter?.length)"
+        />
+      </div>
+    </section>
+
+    <ServiceEquipment
+      v-if="otherMachines.length"
+      :title="t(`others.${equipment.category}`)"
+      :items="otherMachines"
+    />
+
+    <div class="mt-6">
+      <CoreContacts
+        :page="equipmentPath"
+        location="equipment_bottom"
+        :title="t('cta.title', { name: equipment.name })"
+        :description="t('cta.text')"
+        :name="equipment.name"
+        :message="contactMessage"
       />
     </div>
-
-    <!-- Contact CTA -->
-    <CoreContacts
-      compact
-      :page="equipmentPath"
-      location="equipment_bottom"
-      :title="t('contactTitle')"
-      :description="t('contactDescription')"
-      :name="equipment.name"
-      :message="contactMessage"
-      class="mt-6"
-    />
 
     <CoreFloatingContact
       :page="equipmentPath"
