@@ -12,7 +12,7 @@ import type { SocialKey } from '~/composables/useAnalyticsEvent';
 const { t, locale, locales } = useI18n();
 const localeRoute = useLocaleRoute();
 const switchLocalePath = useSwitchLocalePath();
-const availableLocales = computed(() => locales.value.filter(i => i.code !== locale.value));
+const availableLocales = computed(() => locales.value.filter(item => item.code !== locale.value));
 
 const route = useRoute();
 
@@ -262,7 +262,26 @@ const onSocialClick = (social: SocialItem, location: string) => {
     </nav>
 
     <template #right>
-      <div class="flex items-center gap-4">
+      <div class="flex items-center gap-2 lg:gap-4">
+        <nav
+          class="flex items-center gap-2 lg:hidden"
+          :aria-label="t('header.language')"
+        >
+          <a
+            v-for="lang in availableLocales"
+            :key="lang.code"
+            :href="switchLocalePath(lang.code)"
+            :title="lang.name"
+            :aria-label="lang.name"
+            class="flex size-8 items-center justify-center rounded-sm border border-default hover:border-accented"
+          >
+            <UIcon
+              :name="lang.flag"
+              class="size-5"
+            />
+          </a>
+        </nav>
+
         <nav
           class="hidden items-center gap-3 font-mono text-xs font-medium uppercase lg:flex"
           :aria-label="t('header.language')"
@@ -295,15 +314,6 @@ const onSocialClick = (social: SocialItem, location: string) => {
             {{ t('header.estimate') }}
           </UButton>
         </CoreContactModal>
-
-        <UButton
-          :to="phoneLink"
-          icon="i-lucide-phone"
-          size="md"
-          class="sm:hidden"
-          :aria-label="CONTACT_PHONE"
-          @click="onPhoneClick('header')"
-        />
       </div>
     </template>
 
