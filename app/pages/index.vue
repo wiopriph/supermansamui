@@ -1,9 +1,17 @@
 <script setup lang="ts">
-import { PRICING } from '~/constants/pricing';
-
-
-const { t } = useI18n();
+const { t, locale } = useI18n();
 const localeRoute = useLocaleRoute();
+
+const collectionName = computed(() => `projects_${locale.value}` as 'projects_en' | 'projects_ru' | 'projects_th');
+
+const { data: projects } = await useAsyncData(
+  () => `home-projects-${locale.value}`,
+  () => queryCollection(collectionName.value)
+    .select('slug', 'title', 'summary', 'cover', 'location', 'district', 'date', 'service', 'equipment', 'facts', 'beforeAfter')
+    .order('date', 'DESC')
+    .all(),
+  { watch: [locale] },
+);
 
 const servicesItems = computed(() => [
   {
@@ -124,95 +132,8 @@ useHead(() => {
   };
 });
 
-const benefitsItems = computed(() => [
-  {
-    icon: 'i-lucide-badge-dollar-sign',
-    title: t('benefits.items.clearPrice.title'),
-    description: t('benefits.items.clearPrice.description'),
-  },
-  {
-    icon: 'i-lucide-hard-hat',
-    title: t('benefits.items.ownMachines.title'),
-    description: t('benefits.items.ownMachines.description'),
-  },
-  {
-    icon: 'i-lucide-map',
-    title: t('benefits.items.localTeam.title'),
-    description: t('benefits.items.localTeam.description'),
-  },
-]);
-
-const formatPrice = (key: 'hour' | 'trip' | 'shift', value: number) =>
-  t(`pricing.units.${key}`, { price: value });
-
-const pricingGroups = computed(() => [
-  {
-    title: t('pricing.excavators.title'),
-    items: [
-      {
-        label: t('pricing.excavators.small'),
-        prices: [
-          formatPrice('hour', PRICING.excavators.pc30.hour),
-          formatPrice('shift', PRICING.excavators.pc30.shift),
-        ],
-      },
-      {
-        label: t('pricing.excavators.medium'),
-        prices: [
-          formatPrice('hour', PRICING.excavators.cat305cr.hour),
-          formatPrice('shift', PRICING.excavators.cat305cr.shift),
-        ],
-      },
-      {
-        label: t('pricing.excavators.mediumLarge'),
-        prices: [
-          formatPrice('hour', PRICING.excavators.vio70.hour),
-          formatPrice('shift', PRICING.excavators.vio70.shift),
-        ],
-      },
-      {
-        label: t('pricing.excavators.large'),
-        prices: [
-          formatPrice('hour', PRICING.excavators.pc128.hour),
-          formatPrice('shift', PRICING.excavators.pc128.shift),
-        ],
-      },
-    ],
-  },
-  {
-    title: t('pricing.trucks.title'),
-    items: [
-      {
-        label: t('pricing.trucks.elf'),
-        prices: [
-          formatPrice('trip', PRICING.trucks.elf.trip),
-          formatPrice('shift', PRICING.trucks.elf.shift),
-        ],
-      },
-      {
-        label: t('pricing.trucks.hino300'),
-        prices: [
-          formatPrice('trip', PRICING.trucks.hino300.trip),
-          formatPrice('shift', PRICING.trucks.hino300.shift),
-        ],
-      },
-      {
-        label: t('pricing.trucks.fm18'),
-        prices: [
-          formatPrice('trip', PRICING.trucks.fm18.trip),
-          formatPrice('shift', PRICING.trucks.fm18.shift),
-        ],
-      },
-    ],
-  },
-]);
-
-const pricingExtraItems = computed(() => [
-  t('pricing.extra.crane', { price: PRICING.crane.hour }),
-  t('pricing.extra.delivery', { price: PRICING.delivery.excavator }),
-]);
-
 const seoBlock = computed(() => ({
+  eyebrow: t('seoBlock.eyebrow'),
   title: t('seoBlock.title'),
   paragraphs: [
     t('seoBlock.p1'),
@@ -239,12 +160,12 @@ const seoBlock = computed(() => ({
       "title": "Superman Samui — техника и команда на острове",
       "p1": "Работаем с частными заказчиками, застройщиками и подрядчиками на Самуи. В нашем парке — экскаваторы Komatsu, Caterpillar и Yanmar, самосвалы Hino и трактор Kubota. Вся техника наша и стоит на острове, ничего не нужно везти с материка.",
       "p2": "Можно заказать отдельную машину с оператором или поручить нам несколько видов работ сразу: от небольшого котлована до многомесячных проектов с сотнями рейсов. Работаем напрямую, без посредников.",
-      "p3": "Не знаете, с чего начать? Пришлите локацию, фото и описание задачи. Дадим рекомендации и обсудим стоимость и условия до начала работ."
+      "p3": "Не знаете, с чего начать? Пришлите локацию, фото и описание задачи. Дадим рекомендации и обсудим стоимость и условия до начала работ.",
+      "eyebrow": "О компании"
     },
     "services": {
-      "title": "Чем мы можем помочь",
-      "subtitle": "Выберите направление работ или отдельную услугу для вашего участка.",
-      "details": "Подробнее",
+      "title": "Что нужно сделать на участке",
+      "subtitle": "Можно заказать одну машину с оператором или отдать нам подготовку участка целиком.",
       "earthworks": {
         "title": "Земляные работы",
         "text": "Работы с грунтом и участком: от котлована и отсыпки до расчистки, выравнивания и дренажа."
@@ -268,53 +189,8 @@ const seoBlock = computed(() => ({
       "drainage": {
         "title": "Дренаж участка",
         "text": "Организуем отвод дождевой воды: копаем канавы и траншеи, укладываем трубы с учётом рельефа участка."
-      }
-    },
-    "benefits": {
-      "title": "Почему с нами удобно работать",
-      "items": {
-        "clearPrice": {
-          "title": "Понятная стоимость",
-          "description": "Оценим проект, дадим рекомендации и согласуем цены и условия до начала работ. Дополнительные работы обсудим с вами заранее."
-        },
-        "ownMachines": {
-          "title": "Своя техника и команда",
-          "description": "Подберём машины и организуем их работу на участке. Экскаваторы, самосвалы и операторы — через одного подрядчика."
-        },
-        "localTeam": {
-          "title": "Знаем особенности Самуи",
-          "description": "Учитываем узкие подъезды, крутые склоны, грунт и сезон дождей. Планируем работы с учётом условий вашего участка."
-        }
-      }
-    },
-    "pricing": {
-      "title": "Цены на аренду техники",
-      "description": "Ниже — стартовые тарифы. Стоимость вашего заказа рассчитаем с учётом техники, объёма работ, доставки и условий участка.",
-      "units": {
-        "hour": "от {price} бат/час",
-        "trip": "от {price} бат/рейс",
-        "shift": "от {price} бат/смену"
       },
-      "excavators": {
-        "title": "Экскаваторы",
-        "small": "Малый экскаватор (3 т)",
-        "medium": "Средний экскаватор (5 т)",
-        "mediumLarge": "Экскаватор (8 т)",
-        "large": "Большой экскаватор (13 т)"
-      },
-      "trucks": {
-        "title": "Самосвалы",
-        "elf": "Компактный самосвал",
-        "hino300": "6-колёсный самосвал",
-        "fm18": "10-колёсный самосвал"
-      },
-      "extra": {
-        "title": "Дополнительно",
-        "crane": "Кран — от {price} бат/час",
-        "delivery": "Доставка экскаватора — {price} бат. При заказе от 3 часов работы — бесплатно."
-      },
-      "note": "Чтобы узнать стоимость работ, пришлите локацию, фото участка и подъезда, а также короткое описание задачи.",
-      "equipment": "Посмотреть всю технику и цены"
+      "eyebrow": "Услуги"
     }
   },
   "en": {
@@ -332,12 +208,12 @@ const seoBlock = computed(() => ({
       "title": "Superman Samui — Local Equipment & Team",
       "p1": "We work with private clients, developers and contractors on Koh Samui. Our own fleet is based on the island: Komatsu, Caterpillar and Yanmar excavators, Hino dump trucks and a Kubota tractor, with no mainland logistics.",
       "p2": "Book a single machine with an operator or hand us several types of work at once: from a single excavation to months-long projects with hundreds of truck runs. We work directly, without middlemen.",
-      "p3": "Not sure where to start? Send your location, photos and a short description. We’ll offer practical advice and discuss costs and terms before work begins."
+      "p3": "Not sure where to start? Send your location, photos and a short description. We’ll offer practical advice and discuss costs and terms before work begins.",
+      "eyebrow": "About us"
     },
     "services": {
-      "title": "How We Can Help",
-      "subtitle": "Explore our main services or choose a specific job for your site.",
-      "details": "Learn more",
+      "title": "What needs doing on your site",
+      "subtitle": "Book a single machine with an operator or hand us the whole site preparation.",
       "earthworks": {
         "title": "Earthworks",
         "text": "Excavation and backfilling, land clearing, grading and drainage for your site."
@@ -361,53 +237,8 @@ const seoBlock = computed(() => ({
       "drainage": {
         "title": "Land Drainage",
         "text": "Drainage channels, trenches and pipes planned around your land’s contours to carry rainwater away."
-      }
-    },
-    "benefits": {
-      "title": "Why Work With Us",
-      "items": {
-        "clearPrice": {
-          "title": "Clear Costs",
-          "description": "We assess your project, offer practical advice and agree on prices and terms before starting. Any additional work is discussed with you in advance."
-        },
-        "ownMachines": {
-          "title": "Our Own Equipment & Team",
-          "description": "We select the machines and coordinate work on site. Excavators, dump trucks and operators through one contractor."
-        },
-        "localTeam": {
-          "title": "Local Knowledge",
-          "description": "Narrow access, steep slopes, soil conditions and the rainy season all shape how we plan your work."
-        }
-      }
-    },
-    "pricing": {
-      "title": "Equipment Rental Rates",
-      "description": "Starting rates are listed below. Your quote will account for the equipment, scope of work, delivery and site conditions.",
-      "units": {
-        "hour": "from {price} THB/hour",
-        "trip": "from {price} THB/trip",
-        "shift": "from {price} THB/day"
       },
-      "excavators": {
-        "title": "Excavators",
-        "small": "Small excavator (3 ton)",
-        "medium": "Medium excavator (5 ton)",
-        "mediumLarge": "Excavator (8 ton)",
-        "large": "Large excavator (13 ton)"
-      },
-      "trucks": {
-        "title": "Dump trucks",
-        "elf": "Compact dump truck",
-        "hino300": "6-wheel dump truck",
-        "fm18": "10-wheel dump truck"
-      },
-      "extra": {
-        "title": "Additional Services",
-        "crane": "Crane — from {price} THB/hour",
-        "delivery": "Excavator delivery — {price} THB. Free when you book at least 3 hours of work."
-      },
-      "note": "For a quote, send your location, photos of the site and access road, and a short description of the job.",
-      "equipment": "View All Equipment & Rates"
+      "eyebrow": "Services"
     }
   },
   "th": {
@@ -425,12 +256,12 @@ const seoBlock = computed(() => ({
       "title": "Superman Samui — เครื่องจักรและทีมงานบนเกาะ",
       "p1": "ให้บริการลูกค้าทั่วไป ผู้พัฒนาโครงการ และผู้รับเหมาบนเกาะสมุย เครื่องจักรเป็นของเราเองและประจำอยู่บนเกาะ ทั้งรถขุด Komatsu, Caterpillar และ Yanmar รถดั๊ม Hino และแทรกเตอร์ Kubota ไม่ต้องรอขนจากแผ่นดินใหญ่",
       "p2": "เลือกใช้เครื่องจักรพร้อมคนขับเพียงคันเดียว หรือให้เรารับงานหลายประเภทพร้อมกัน ตั้งแต่ขุดบ่อเล็ก ๆ จนถึงโครงการหลายเดือนที่ขนส่งหลายร้อยเที่ยว ทำงานโดยตรงไม่ผ่านคนกลาง",
-      "p3": "ยังไม่รู้จะเริ่มตรงไหน? ส่งโลเคชัน รูปถ่าย และรายละเอียดงานมาให้เรา เราจะให้คำแนะนำ พร้อมคุยเรื่องราคาและเงื่อนไขก่อนเริ่มงาน"
+      "p3": "ยังไม่รู้จะเริ่มตรงไหน? ส่งโลเคชัน รูปถ่าย และรายละเอียดงานมาให้เรา เราจะให้คำแนะนำ พร้อมคุยเรื่องราคาและเงื่อนไขก่อนเริ่มงาน",
+      "eyebrow": "เกี่ยวกับเรา"
     },
     "services": {
-      "title": "เราช่วยคุณได้อย่างไร",
-      "subtitle": "เลือกประเภทงานหลักหรือบริการเฉพาะที่เหมาะกับพื้นที่ของคุณ",
-      "details": "ดูเพิ่มเติม",
+      "title": "พื้นที่ของคุณต้องทำอะไรบ้าง",
+      "subtitle": "จองเครื่องจักรพร้อมคนขับเพียงคันเดียว หรือให้เราดูแลการเตรียมพื้นที่ทั้งหมด",
       "earthworks": {
         "title": "งานดิน",
         "text": "ขุดดิน ถมดิน เคลียร์ที่ดิน ปรับระดับ และทำระบบระบายน้ำตามความต้องการของพื้นที่"
@@ -454,53 +285,8 @@ const seoBlock = computed(() => ({
       "drainage": {
         "title": "ระบบระบายน้ำ",
         "text": "ขุดคู ขุดร่อง และวางท่อระบายน้ำฝน โดยคำนึงถึงระดับและความลาดเอียงของพื้นที่"
-      }
-    },
-    "benefits": {
-      "title": "ทำไมลูกค้าเลือกเรา",
-      "items": {
-        "clearPrice": {
-          "title": "ราคาชัดเจน",
-          "description": "ประเมินงาน ให้คำแนะนำ และตกลงราคาและเงื่อนไขก่อนเริ่ม หากมีงานเพิ่มเติม เราจะคุยกับคุณล่วงหน้า"
-        },
-        "ownMachines": {
-          "title": "เครื่องจักรและทีมงานของเราเอง",
-          "description": "เลือกเครื่องจักรและประสานงานหน้างานให้ ทั้งรถขุด รถดั๊ม และคนขับ ติดต่อผ่านผู้รับเหมารายเดียว"
-        },
-        "localTeam": {
-          "title": "รู้จักพื้นที่สมุย",
-          "description": "วางแผนตามสภาพพื้นที่จริง ทั้งทางเข้าแคบ พื้นที่ลาดชัน สภาพดิน และฤดูฝน"
-        }
-      }
-    },
-    "pricing": {
-      "title": "อัตราค่าบริการเครื่องจักร",
-      "description": "ด้านล่างคือราคาเริ่มต้น ราคาสำหรับงานของคุณจะคำนวณตามเครื่องจักร ปริมาณงาน ค่าขนส่ง และสภาพพื้นที่",
-      "units": {
-        "hour": "เริ่มต้น {price} บาท/ชั่วโมง",
-        "trip": "เริ่มต้น {price} บาท/เที่ยว",
-        "shift": "เริ่มต้น {price} บาท/วัน"
       },
-      "excavators": {
-        "title": "รถขุด",
-        "small": "รถขุดขนาดเล็ก (3 ตัน)",
-        "medium": "รถขุดขนาดกลาง (5 ตัน)",
-        "mediumLarge": "รถขุด (8 ตัน)",
-        "large": "รถขุดขนาดใหญ่ (13 ตัน)"
-      },
-      "trucks": {
-        "title": "รถดั๊ม",
-        "elf": "รถดั๊มขนาดเล็ก",
-        "hino300": "รถดั๊ม 6 ล้อ",
-        "fm18": "รถดั๊ม 10 ล้อ"
-      },
-      "extra": {
-        "title": "บริการเพิ่มเติม",
-        "crane": "เครน — เริ่มต้น {price} บาท/ชั่วโมง",
-        "delivery": "ค่าขนส่งรถขุด — {price} บาท ฟรีเมื่อจองงานตั้งแต่ 3 ชั่วโมงขึ้นไป"
-      },
-      "note": "หากต้องการทราบราคา ส่งโลเคชัน รูปพื้นที่และทางเข้า พร้อมรายละเอียดงานสั้น ๆ มาให้เรา",
-      "equipment": "ดูเครื่องจักรและราคาทั้งหมด"
+      "eyebrow": "บริการ"
     }
   }
 }
@@ -508,41 +294,37 @@ const seoBlock = computed(() => ({
 
 <template>
   <UPage>
-    <ServiceHero
+    <HomeHero
       :title="t('hero.title')"
       :description="t('hero.description')"
       :eyebrow="t('hero.eyebrow')"
-      imageSrc="/images/services/excavators/hero.webp"
+      :project="projects?.[0]"
+      fallbackImage="/images/services/excavators/hero.webp"
       page="/"
     />
 
+    <HomeFacts />
+
     <HomeServices
+      :eyebrow="t('services.eyebrow')"
       :title="t('services.title')"
       :subtitle="t('services.subtitle')"
-      :details="t('services.details')"
       :items="servicesItems"
     />
 
-    <ServiceProjects />
+    <HomePortfolio :projects="projects ?? []" />
 
-    <ServiceIncluded
-      :title="t('benefits.title')"
-      :items="benefitsItems"
-    />
+    <HomeProcess />
 
-    <HomePricing
-      :title="t('pricing.title')"
-      :description="t('pricing.description')"
-      :groups="pricingGroups"
-      :extraTitle="t('pricing.extra.title')"
-      :extraItems="pricingExtraItems"
-      :note="t('pricing.note')"
-      :equipmentLabel="t('pricing.equipment')"
-    />
+    <HomeFleet />
+
+    <HomeReviews />
 
     <ServiceSeoBlock
+      :eyebrow="seoBlock.eyebrow"
       :title="seoBlock.title"
       :paragraphs="seoBlock.paragraphs"
+      class="border-t border-default"
     />
 
     <CoreContacts

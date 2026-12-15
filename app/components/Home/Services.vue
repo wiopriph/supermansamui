@@ -9,67 +9,55 @@ type ServiceItem = {
 };
 
 defineProps<{
+  eyebrow: string
   title: string
   subtitle: string
-  details: string
   items: ServiceItem[]
 }>();
 </script>
 
 <template>
-  <section class="py-10 space-y-6">
-    <div class="space-y-8">
+  <section class="py-14 sm:py-20">
+    <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
       <CoreSectionHeading
+        :eyebrow="eyebrow"
         :title="title"
-        :subtitle="subtitle"
       />
 
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <NuxtLink
-          v-for="service in items"
-          :key="service.key"
-          :to="service.to"
-          class="relative group/service flex h-full flex-col overflow-hidden rounded-md bg-default ring ring-default transition hover:bg-elevated/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      <p class="max-w-md text-base leading-7 text-muted">
+        {{ subtitle }}
+      </p>
+    </div>
+
+    <div class="mt-9 grid border-t border-inverted md:grid-cols-2">
+      <NuxtLink
+        v-for="service in items"
+        :key="service.key"
+        :to="service.to"
+        class="group grid grid-cols-[4.5rem_1fr_auto] items-center gap-4 border-b border-default py-4 focus-visible:outline-none sm:grid-cols-[6rem_1fr_auto] sm:gap-5 md:odd:border-r md:odd:pr-7 md:even:pl-7"
+      >
+        <img
+          :src="service.image"
+          :alt="service.imageAlt || service.title"
+          loading="lazy"
+          class="aspect-[4/3] w-full rounded-sm object-cover"
         >
-          <div class="aspect-video overflow-hidden bg-elevated">
-            <img
-              :src="service.image"
-              :alt="service.imageAlt || service.title"
-              loading="lazy"
-              class="h-full w-full object-cover transition-transform duration-300 group-hover/service:scale-[1.03]"
-            >
-          </div>
 
-          <div class="flex flex-1 flex-col gap-3 p-5">
-            <div class="flex items-start justify-between gap-3">
-              <h3
-                class="text-xl font-semibold leading-6 text-highlighted"
-                v-text="service.title"
-              />
+        <div class="min-w-0">
+          <h3 class="text-xl leading-tight font-semibold text-highlighted group-hover:text-primary group-focus-visible:text-primary">
+            {{ service.title }}
+          </h3>
 
-              <UIcon
-                name="i-lucide-arrow-up-right"
-                class="mt-0.5 h-4 w-4 shrink-0 text-primary"
-              />
-            </div>
+          <p class="mt-1 line-clamp-2 text-sm leading-5 text-muted">
+            {{ service.text }}
+          </p>
+        </div>
 
-            <p
-              class="text-sm leading-6 text-muted"
-              v-text="service.text"
-            />
-
-            <div class="mt-auto flex items-center gap-2 pt-1 text-sm font-medium text-primary">
-              <span v-text="details" />
-
-              <UIcon
-                name="i-lucide-arrow-up-right"
-                class="mt-0.5 h-4 w-4 shrink-0 text-primary"
-                aria-hidden="true"
-              />
-            </div>
-          </div>
-        </NuxtLink>
-      </div>
+        <UIcon
+          name="i-lucide-arrow-right"
+          class="size-5 text-dimmed transition-transform group-hover:translate-x-1 group-hover:text-primary"
+        />
+      </NuxtLink>
     </div>
   </section>
 </template>

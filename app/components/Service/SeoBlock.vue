@@ -1,5 +1,6 @@
 <script setup lang="ts">
 type Props = {
+  eyebrow?: string
   title: string
   paragraphs?: string[]
   list?: string[]
@@ -11,11 +12,14 @@ defineProps<Props>();
 
 <template>
   <section class="py-14 space-y-8">
-    <CoreSectionHeading :title="title" />
+    <CoreSectionHeading
+      :eyebrow="eyebrow"
+      :title="title"
+    />
 
     <div
       v-if="paragraphs?.length"
-      class="space-y-3 text-base leading-7 text-toned"
+      class="max-w-3xl space-y-3 text-base leading-7 text-toned"
     >
       <p
         v-for="(p, index) in paragraphs"
