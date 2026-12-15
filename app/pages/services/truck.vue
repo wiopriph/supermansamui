@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { PRICING } from '~/constants/pricing';
 import { getEquipmentByCategory } from '~/data/equipment';
 
 
@@ -7,6 +8,20 @@ const localePath = useLocalePath();
 
 const heroTitle = computed(() => t('trucks.hero.title'));
 const heroDescription = computed(() => t('trucks.hero.description'));
+
+const formatBaht = (value: number) => `${new Intl.NumberFormat(locale.value).format(value)} ฿`;
+
+const heroPrice = computed(() => {
+  const machines = getEquipmentByCategory('truck');
+
+  return {
+    price: t('trucks.hero.price', { price: formatBaht(Math.min(...machines.map(machine => machine.prices.trip ?? Infinity))) }),
+    note: t('trucks.hero.priceNote', {
+      shift: formatBaht(Math.min(...machines.map(machine => machine.prices.shift))),
+      hours: PRICING.delivery.excavatorFreeFromHours,
+    }),
+  };
+});
 
 const tasksItems = computed(() => [
   {
@@ -41,7 +56,7 @@ const tasksItems = computed(() => [
   },
 ]);
 
-const formatPrice = (value: number) => t('trucks.equipment.prices.thb', { price: value });
+const formatPrice = (value: number) => formatBaht(value);
 
 const equipmentItems = computed(() =>
   getEquipmentByCategory('truck').map(item => {
@@ -171,34 +186,36 @@ useServiceSeo({
       },
       "hero": {
         "title": "Самосвалы и грузоперевозки на Самуи",
-        "description": "Вывозим грунт и строительный мусор, доставляем песок, щебень и другие материалы, перевозим технику. Один рейс или перевозки на весь период работ."
+        "description": "Грузовики и самосвалы от 2 до 10 тонн, грузовик с краном и платформа для техники. Вывозим грунт и мусор, привозим песок, щебень и стройматериалы.",
+        "price": "от {price}/рейс",
+        "priceNote": "Смена от {shift}. Водитель включён."
       },
-      "intro": "Подберём машину под груз, маршрут и подъезд к объекту. Поможем оценить объём и количество рейсов, согласуем место погрузки и выгрузки. До выезда объясним стоимость и что входит в заказ.",
+      "intro": "Перевозка на Самуи упирается не в расстояние, а в дорогу: крутой подъём, узкий сой, низкие провода. Поэтому сначала спрашиваем, куда ехать, и только потом, что везти. Если большой самосвал не пройдёт, возим малым и говорим заранее, сколько рейсов это добавит.",
       "tasks": {
-        "title": "Что мы перевозим",
+        "title": "Что возим",
         "t1": {
-          "title": "Вывоз грунта",
-          "description": "Забираем лишнюю землю, глину и камни после копки котлована, траншей или планировки участка."
+          "title": "Грунт после копки",
+          "description": "Землю, глину и камни из котлованов и траншей. Считаем рейсы по объёму: Hino 300 берёт пять тонн, Isuzu Elf - три."
         },
         "t2": {
-          "title": "Вывоз строительного мусора",
-          "description": "Вывозим бетон, остатки демонтажа, корни и другие отходы с объекта. Состав груза и способ погрузки уточняем заранее."
+          "title": "Строительный мусор",
+          "description": "Битый бетон, доски, кровлю и остатки после ремонта или сноса везём на полигон. Тяжёлое грузим экскаватором."
         },
         "t3": {
-          "title": "Доставка песка и щебня",
-          "description": "Привозим сыпучие материалы для строительства, дорог и дренажа. Согласуем вид материала, количество и место выгрузки."
+          "title": "Песок, щебень, грунт",
+          "description": "Привозим сыпучие материалы от одной машины до десятков рейсов на отсыпку участка."
         },
         "t4": {
-          "title": "Доставка грунта",
-          "description": "Завозим грунт для отсыпки, поднятия уровня участка и засыпки ям. Можно заказать одну машину или несколько рейсов."
+          "title": "Металл и длинномер",
+          "description": "Арматура, балки, фермы, готовые металлоконструкции. Для стройки можем возить по графику, чтобы металл приезжал к нужному этапу."
         },
         "t5": {
-          "title": "Перевозки на стройке",
-          "description": "Организуем рейсы под график работ и погрузку экскаватором: вывозим вынутый грунт и подвозим нужные материалы."
+          "title": "Грузы с разгрузкой краном",
+          "description": "Восьмитонный Hino с краном сам снимает трубы, блоки, генераторы и оборудование там, где нет погрузчика."
         },
         "t6": {
-          "title": "Перевозка техники",
-          "description": "Перевозим экскаваторы, оборудование и тяжёлые грузы между объектами. Подбираем транспорт по массе, габаритам и условиям погрузки."
+          "title": "Техника и нестандартные грузы",
+          "description": "Экскаваторы и оборудование на платформе между объектами. Берём и нестандартные перевозки: обсудим груз, маршрут и разрешения."
         }
       },
       "equipment": {
@@ -226,18 +243,18 @@ useServiceSeo({
         }
       },
       "included": {
-        "title": "Перевозки без лишних хлопот",
+        "title": "Как считаем перевозку",
         "driver": {
-          "title": "Учитываем дороги Самуи",
-          "description": "Наши водители знают остров. Перед заказом проверяем подъезд, уклоны и место для разворота и выгрузки."
+          "title": "Рейс или смена",
+          "description": "Рейс малого грузовика стоит от 700 ฿, смена от 3 000 ฿. Если рейсов много, смена обычно выгоднее."
         },
         "routing": {
-          "title": "Помогаем рассчитать рейсы",
-          "description": "Оценим количество поездок по объёму, массе и типу груза. Подберём машину, которая подходит для вашего маршрута."
+          "title": "Рейсы по объёму",
+          "description": "Пришлите фото кучи или размеры котлована, и мы назовём число рейсов и подходящую машину до выезда."
         },
         "flexible": {
-          "title": "Согласуем цену заранее",
-          "description": "За рейс, смену или весь объём — выберем формат под задачу и объясним, что включено в стоимость."
+          "title": "Погрузка",
+          "description": "Сыпучее грузим своим экскаватором, штучное - краном на грузовике. Ручную погрузку обсуждаем отдельно."
         }
       },
       "faq": {
@@ -316,34 +333,36 @@ useServiceSeo({
       },
       "hero": {
         "title": "Dump Truck & Hauling Services on Koh Samui",
-        "description": "Soil and construction waste removal, bulk material delivery and equipment transport. Book a single trip or hauling throughout your project."
+        "description": "Trucks and dump trucks from 2 to 10 tonnes, a crane truck and a flatbed for machinery. We haul away soil and rubble and deliver sand, gravel and building materials.",
+        "price": "from {price}/trip",
+        "priceNote": "Full shift from {shift}. Driver included."
       },
-      "intro": "We match the truck to the load, route and site access. We help estimate volume and trip numbers, and agree on loading and unloading locations. Before dispatch, we explain the price and what your booking includes.",
+      "intro": "Haulage on Koh Samui is limited by the road, not the distance: a steep climb, a narrow soi, low cables. So we ask where the load is going before we ask what it is. If a big dump truck cannot get through, we use a small one and tell you up front how many extra trips that means.",
       "tasks": {
-        "title": "What We Transport",
+        "title": "What we haul",
         "t1": {
-          "title": "Soil Removal",
-          "description": "Removal of surplus soil, clay and rocks after excavation, trenching or land grading."
+          "title": "Spoil from excavations",
+          "description": "Soil, clay and rock from pits and trenches. We count trips from the volume: the Hino 300 carries five tonnes, the Isuzu Elf three."
         },
         "t2": {
-          "title": "Construction Waste Removal",
-          "description": "Hauling concrete, demolition debris, roots and other site waste. We confirm the load contents and loading method in advance."
+          "title": "Construction waste",
+          "description": "Broken concrete, timber, roofing and waste from renovation or demolition goes to the landfill. Heavy material is loaded by excavator."
         },
         "t3": {
-          "title": "Sand & Gravel Delivery",
-          "description": "Bulk materials for construction, roads and drainage. We agree on material type, quantity and the unloading location."
+          "title": "Sand, gravel and fill",
+          "description": "We deliver bulk materials from a single load up to dozens of trips for filling a plot."
         },
         "t4": {
-          "title": "Fill Soil Delivery",
-          "description": "Soil for backfilling, raising ground levels and filling holes. Book one truckload or several trips."
+          "title": "Steel and long loads",
+          "description": "Rebar, beams, trusses and fabricated steelwork. For a building site we can deliver to a schedule so the steel arrives for the right stage."
         },
         "t5": {
-          "title": "Construction Site Hauling",
-          "description": "Trips coordinated with your work schedule and excavator loading, removing excavated soil and bringing in materials."
+          "title": "Loads unloaded by crane",
+          "description": "The eight-tonne Hino with a crane lifts off pipes, blocks, generators and equipment where there is no forklift."
         },
         "t6": {
-          "title": "Equipment Transport",
-          "description": "Moving excavators, equipment and heavy loads between sites. We select transport based on weight, dimensions and loading requirements."
+          "title": "Machinery and unusual cargo",
+          "description": "Excavators and plant on a flatbed between sites. We also take on unusual loads: we will talk through the cargo, the route and any permits."
         }
       },
       "equipment": {
@@ -371,18 +390,18 @@ useServiceSeo({
         }
       },
       "included": {
-        "title": "Straightforward Hauling",
+        "title": "How we price haulage",
         "driver": {
-          "title": "Knowledge of Samui Roads",
-          "description": "Our drivers know the island. Before booking, we check access, slopes and room for turning and unloading."
+          "title": "Per trip or per shift",
+          "description": "A trip in a small truck starts at 700 ฿, a shift at 3,000 ฿. With many trips, a shift usually works out cheaper."
         },
         "routing": {
-          "title": "Help Estimating Trips",
-          "description": "We estimate trips from load volume, weight and material type, then recommend a truck suited to your route."
+          "title": "Trips worked out from volume",
+          "description": "Send a photo of the heap or the dimensions of the excavation and we will give you a trip count and the right truck before we set off."
         },
         "flexible": {
-          "title": "Prices Agreed in Advance",
-          "description": "By trip, day or full volume: we agree on a pricing basis for your job and explain what is included."
+          "title": "Loading",
+          "description": "Bulk material is loaded by our excavator, single items by the truck's own crane. Hand loading is agreed separately."
         }
       },
       "faq": {
@@ -461,34 +480,36 @@ useServiceSeo({
       },
       "hero": {
         "title": "รถดั๊มและบริการขนส่งบนเกาะสมุย",
-        "description": "ขนดินและเศษวัสดุก่อสร้างออก ส่งทราย หิน และวัสดุอื่น พร้อมขนย้ายเครื่องจักร เลือกใช้บริการเที่ยวเดียวหรือขนส่งตลอดโครงการ"
+        "description": "รถบรรทุกและรถดั๊มขนาด 2 ถึง 10 ตัน รถบรรทุกติดเครน และรถพื้นเรียบสำหรับขนเครื่องจักร รับขนดินและเศษวัสดุออก ส่งทราย หิน และวัสดุก่อสร้าง",
+        "price": "เริ่ม {price}/เที่ยว",
+        "priceNote": "เหมาวันเริ่ม {shift} รวมคนขับ"
       },
-      "intro": "เลือกรถให้เหมาะกับของที่บรรทุก เส้นทาง และทางเข้าหน้างาน ช่วยประเมินปริมาณและจำนวนเที่ยว พร้อมตกลงจุดขึ้นและลงของ ก่อนนำรถออก เราจะแจ้งราคาและสิ่งที่รวมอยู่ในงาน",
+      "intro": "การขนส่งบนเกาะสมุยติดที่สภาพถนน ไม่ใช่ระยะทาง ทั้งทางชัน ซอยแคบ และสายไฟต่ำ เราจึงถามก่อนว่าจะไปส่งที่ไหน แล้วค่อยถามว่าขนอะไร ถ้ารถดั๊มคันใหญ่เข้าไม่ได้ เราใช้คันเล็กและแจ้งล่วงหน้าว่าจะเพิ่มกี่เที่ยว",
       "tasks": {
-        "title": "เราขนส่งอะไรบ้าง",
+        "title": "งานขนส่งที่เรารับ",
         "t1": {
-          "title": "ขนดินออก",
-          "description": "ขนดินส่วนเกิน ดินเหนียว และหิน หลังงานขุดบ่อ ขุดร่อง หรือปรับระดับพื้นที่"
+          "title": "ดินจากงานขุด",
+          "description": "ดิน ดินเหนียว และหินจากบ่อและร่องขุด คิดจำนวนเที่ยวจากปริมาตร Hino 300 บรรทุกได้ห้าตัน Isuzu Elf สามตัน"
         },
         "t2": {
-          "title": "ขนเศษวัสดุก่อสร้างออก",
-          "description": "ขนคอนกรีต เศษรื้อถอน รากไม้ และเศษวัสดุอื่นจากหน้างาน โดยตรวจสอบประเภทของและวิธีขึ้นของล่วงหน้า"
+          "title": "เศษวัสดุก่อสร้าง",
+          "description": "เศษคอนกรีต ไม้ หลังคา และขยะจากงานปรับปรุงหรืองานรื้อถอนขนไปทิ้งที่บ่อขยะ ของหนักตักด้วยรถขุด"
         },
         "t3": {
-          "title": "ส่งทรายและหิน",
-          "description": "ส่งวัสดุเทกองสำหรับก่อสร้าง ถนน และระบบระบายน้ำ ตกลงประเภทวัสดุ ปริมาณ และจุดลงของก่อนส่ง"
+          "title": "ทราย หิน และดินถม",
+          "description": "ส่งวัสดุมวลรวมตั้งแต่หนึ่งคันรถไปจนถึงหลายสิบเที่ยวสำหรับงานถมที่ดิน"
         },
         "t4": {
-          "title": "ส่งดินถม",
-          "description": "ส่งดินสำหรับถมที่ ยกระดับพื้นที่ และถมหลุม สั่งได้ตั้งแต่หนึ่งคันรถไปจนถึงหลายเที่ยว"
+          "title": "เหล็กและของยาว",
+          "description": "เหล็กเส้น คาน โครงถัก และโครงสร้างเหล็กสำเร็จรูป สำหรับไซต์ก่อสร้างเราส่งตามตารางได้ เพื่อให้เหล็กมาถึงตรงกับขั้นตอนงาน"
         },
         "t5": {
-          "title": "ขนส่งในงานก่อสร้าง",
-          "description": "จัดเที่ยวรถให้สอดคล้องกับตารางงานและการตักของรถขุด ทั้งขนดินที่ขุดออกและส่งวัสดุเข้า"
+          "title": "ของที่ต้องใช้เครนยกลง",
+          "description": "Hino แปดตันติดเครนยกท่อ บล็อก เครื่องปั่นไฟ และอุปกรณ์ลงได้เองในที่ที่ไม่มีรถยก"
         },
         "t6": {
-          "title": "ขนย้ายเครื่องจักร",
-          "description": "ขนย้ายรถขุด อุปกรณ์ และของหนักระหว่างหน้างาน เลือกรถตามน้ำหนัก ขนาด และวิธีขึ้นของ"
+          "title": "เครื่องจักรและของพิเศษ",
+          "description": "ขนรถขุดและอุปกรณ์ระหว่างไซต์ด้วยรถพื้นเรียบ และรับงานขนส่งพิเศษ โดยคุยเรื่องสินค้า เส้นทาง และใบอนุญาตกันก่อน"
         }
       },
       "equipment": {
@@ -516,18 +537,18 @@ useServiceSeo({
         }
       },
       "included": {
-        "title": "ขนส่งสะดวก ลดภาระจัดการ",
+        "title": "เราคิดค่าขนส่งอย่างไร",
         "driver": {
-          "title": "รู้จักเส้นทางบนสมุย",
-          "description": "คนขับของเรารู้จักพื้นที่ ก่อนรับงานจะตรวจสอบทางเข้า ความชัน และพื้นที่กลับรถและลงของ"
+          "title": "รายเที่ยวหรือเหมาวัน",
+          "description": "รถบรรทุกเล็กเริ่มเที่ยวละ 700 ฿ เหมาวันเริ่ม 3,000 ฿ ถ้าต้องวิ่งหลายเที่ยว เหมาวันมักคุ้มกว่า"
         },
         "routing": {
-          "title": "ช่วยคำนวณจำนวนเที่ยว",
-          "description": "ประเมินจำนวนเที่ยวจากปริมาตร น้ำหนัก และประเภทของ พร้อมเลือกรถให้เหมาะกับเส้นทาง"
+          "title": "จำนวนเที่ยวตามปริมาตร",
+          "description": "ส่งรูปกองวัสดุหรือขนาดบ่อขุดมา เราจะแจ้งจำนวนเที่ยวและรถที่เหมาะสมก่อนออกรถ"
         },
         "flexible": {
-          "title": "ตกลงราคาล่วงหน้า",
-          "description": "เลือกคิดต่อเที่ยว รายวัน หรือเหมาทั้งงานตามความเหมาะสม พร้อมอธิบายว่าราคารวมอะไรบ้าง"
+          "title": "การตักขึ้นรถ",
+          "description": "วัสดุมวลรวมตักด้วยรถขุดของเรา ของเป็นชิ้นยกด้วยเครนบนรถ ส่วนการยกด้วยแรงคนตกลงกันแยกต่างหาก"
         }
       },
       "faq": {
@@ -596,14 +617,32 @@ useServiceSeo({
       :description="heroDescription"
       imageSrc="/images/services/trucks/hero.webp"
       page="services/truck"
+      :price="heroPrice.price"
+      :priceNote="heroPrice.note"
     />
 
+    <ServiceProof service="truck" />
+
     <ServiceIntro :text="t('trucks.intro')" />
+
+    <ServiceEquipment
+      :title="t('trucks.equipment.title')"
+      :note="t('trucks.equipment.note')"
+      :items="equipmentItems"
+    />
+
+    <ServiceNote
+      :title="t('trucks.packages.title')"
+      :description="t('trucks.packages.text')"
+      icon="i-lucide-shovel"
+    />
 
     <ServiceIncluded
       :title="t('trucks.tasks.title')"
       :items="tasksItems"
     />
+
+    <ServiceCase slug="bang-rak-waste-removal-and-fill" />
 
     <ServiceIncluded
       :title="t('trucks.included.title')"
@@ -618,37 +657,27 @@ useServiceSeo({
       :name="t('trucks.seo.title')"
     />
 
-    <ServiceEquipment
-      :title="t('trucks.equipment.title')"
-      :note="t('trucks.equipment.note')"
-      :items="equipmentItems"
-      page="services/truck"
+    <ServiceProjects
+      equipmentCategory="truck"
+      :slugs="['chong-mon-steel-delivery', 'chaweng-steel-arch-delivery', 'crocodile-transport-phuket']"
     />
 
-    <UAlert
-      :title="t('trucks.packages.title')"
-      :description="t('trucks.packages.text')"
-      class="mt-6"
-      variant="soft"
-      color="primary"
-      icon="i-lucide-shovel"
-    />
-
-    <ServiceProjects service="truck" />
-
-    <ServiceGallery
+    <ProjectGallery
+      class="py-14"
       :title="t('trucks.photos.title')"
       :items="photos"
+    />
+
+    <ServiceReview :index="2" />
+
+    <CoreFAQ
+      :title="t('trucks.faq.title')"
+      :items="faqItems"
     />
 
     <ServiceRelated
       :title="t('trucks.related.title')"
       :items="relatedServices"
-    />
-
-    <CoreFAQ
-      :title="t('trucks.faq.title')"
-      :items="faqItems"
     />
 
     <CoreContacts

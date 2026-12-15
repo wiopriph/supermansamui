@@ -178,49 +178,49 @@ useServiceSeo({
       },
       "hero": {
         "title": "Дренаж участка на Самуи",
-        "description": "Устраиваем отвод дождевой воды на участках, вдоль дорог и у въездов. Копаем канавы и траншеи, укладываем трубы и формируем уклоны по согласованной схеме."
+        "description": "Отводим дождевую воду с участков, от домов и въездов: копаем канавы, прокладываем трубы, осушаем заболоченную землю перед отсыпкой."
       },
-      "intro": "Оценим, откуда приходит вода, где она скапливается и куда её можно отвести. На Самуи основной сток приходится на сезон дождей с октября по декабрь, поэтому трассу и уклоны рассчитываем на ливень, а не на обычный дождь. До начала работ согласуем объём, материалы, стоимость и условия.",
+      "intro": "С октября по декабрь ливни на Самуи идут днями, и вода находит самое низкое место участка. Дренаж начинается с двух вопросов: откуда вода приходит и куда её можно законно и без вреда соседям отвести. Пока нет ответа на второй, копать рано.",
       "tasks": {
         "title": "Какие дренажные работы выполняем",
         "t1": {
-          "title": "Отвод воды из низких мест",
-          "description": "Открываем путь воде из низин, где она стоит после дождя: канава, труба или уклон в сторону существующего стока. Решение показываем на месте после осмотра."
+          "title": "Открытые канавы",
+          "description": "Копаем канавы вдоль границ участка и дорог. Это самый дешёвый способ отвести воду, и его легко чистить после сезона."
         },
         "t2": {
-          "title": "Канавы и траншеи",
-          "description": "Копаем открытые канавы мини-экскаватором там, где подъезд узкий, и тяжёлой машиной на больших участках. Глубину и уклон выдерживаем по отметкам."
+          "title": "Трубы под въездом и дорогой",
+          "description": "Там, где канава пересекает проезд, укладываем трубу, засыпаем и восстанавливаем покрытие, чтобы по въезду снова можно было ездить."
         },
         "t3": {
-          "title": "Трубы под дорогами и въездами",
-          "description": "Укладываем водоотводные трубы там, где канава пересекает проезд, засыпаем траншею и восстанавливаем покрытие."
+          "title": "Осушение заболоченной земли",
+          "description": "Открываем и углубляем канал, даём воде уйти и только потом завозим грунт. Отсыпать землю, в которой стоит вода, бесполезно: она просядет."
         },
         "t4": {
-          "title": "Уклоны для стока воды",
-          "description": "Срезаем или подсыпаем отдельные участки рельефа, чтобы поверхностная вода уходила к канавам, а не стояла у дома и на подъезде."
+          "title": "Септики и канализация",
+          "description": "Копаем котлованы под септики и траншеи под трубы, опускаем ёмкости и засыпаем. Между уже построенными домами работаем трёхтонным экскаватором."
         },
         "t5": {
-          "title": "Водоотвод перед отсыпкой",
-          "description": "На заболоченных участках сначала открываем канал и даём воде уйти, потом завозим грунт. Так готовили топкий участок в Маенаме: канал, труба под дорогой, затем отсыпка."
+          "title": "Перехват воды со склона",
+          "description": "Если вода приходит с участка выше, ставим нагорную канаву вдоль верхней границы и уводим поток в обход дома и площадок."
         },
         "t6": {
           "title": "Водоотвод на стройплощадке",
-          "description": "Канавы и трубы на время стройки, чтобы рабочие зоны и подъезд не раскисали в дождь и техника строителей могла заезжать."
+          "description": "Временные канавы и водосборные ямы на время стройки, чтобы котлован не превратился в пруд, а подъезд не раскис под грузовиками."
         }
       },
       "included": {
-        "title": "Что учитываем при устройстве дренажа",
+        "title": "Что проверяем до копки",
         "rain": {
-          "title": "Сезон дождей на Самуи",
-          "description": "С октября по декабрь ливни идут днями, низкие и глинистые участки стоят в воде неделями. Смотрим не только на лужи, но и на то, откуда вода приходит на участок."
+          "title": "Участок под дождём",
+          "description": "Сухой участок мало что показывает. Просим фото или видео после ливня: где стоит вода, откуда течёт и как быстро уходит."
         },
         "foundation": {
-          "title": "Здания и подъезды",
-          "description": "Учитываем расположение дома, въезда и рабочих площадок при выборе трассы отвода."
+          "title": "Точка сброса",
+          "description": "Воду надо куда-то привести: в придорожную канаву, ручей или существующий сток. Сбрасывать её на соседний участок нельзя."
         },
         "levels": {
-          "title": "Существующие и будущие уровни",
-          "description": "Связываем канавы и трубы с рельефом участка и запланированной отсыпкой."
+          "title": "Глубина и уклон трассы",
+          "description": "Канава и труба работают только с постоянным уклоном к точке сброса. Проверяем отметки по всей длине до начала копки."
         }
       },
       "seoBlock": {
@@ -346,49 +346,49 @@ useServiceSeo({
       },
       "hero": {
         "title": "Land drainage on Koh Samui",
-        "description": "We create rainwater drainage routes for plots, roadsides and entrances. We dig channels and trenches, install pipes and adjust slopes to the planned layout."
+        "description": "We take rainwater away from plots, houses and driveways: we dig ditches, lay pipes and drain waterlogged land before it is filled."
       },
-      "intro": "We assess where water enters, where it collects and where it can drain. Most runoff on Koh Samui comes with the rainy season from October to December, so routes and slopes are sized for a downpour, not an average shower. We agree on the scope, materials, cost and terms before starting.",
+      "intro": "From October to December it rains for days on Koh Samui, and the water finds the lowest point of your plot. Drainage starts with two questions: where the water comes from, and where it can go legally and without harming the neighbours. Until the second one is answered, it is too early to dig.",
       "tasks": {
-        "title": "Drainage work we carry out",
+        "title": "Drainage work we do",
         "t1": {
-          "title": "Drainage for low areas",
-          "description": "We open a way out for water from low spots that flood after rain: a channel, a pipe or a slope towards an existing outlet. We show the solution on site after an inspection."
+          "title": "Open ditches",
+          "description": "We dig ditches along plot boundaries and roads. It is the cheapest way to move water and the easiest to clean out after the season."
         },
         "t2": {
-          "title": "Channels and trenches",
-          "description": "We dig open channels with a mini excavator where access is tight and with a heavier machine on larger plots, holding depth and fall to the set levels."
+          "title": "Pipes under driveways and roads",
+          "description": "Where a ditch crosses a driveway we lay a pipe, backfill and reinstate the surface so the entrance can be driven over again."
         },
         "t3": {
-          "title": "Pipes under roads and entrances",
-          "description": "We install drainage pipes where a channel crosses a driveway, backfill the trench and reinstate the surface."
+          "title": "Draining waterlogged land",
+          "description": "We open and deepen a channel, let the water leave, and only then bring in fill. Filling ground that still holds water is pointless: it will settle."
         },
         "t4": {
-          "title": "Slopes for surface runoff",
-          "description": "We cut or fill selected areas so surface water runs towards the channels instead of standing by the house and the entrance."
+          "title": "Septic tanks and sewer lines",
+          "description": "We dig pits for septic tanks and trenches for the pipes, lower the tanks in and backfill. Between existing houses we use a three-tonne excavator."
         },
         "t5": {
-          "title": "Drainage before land filling",
-          "description": "On waterlogged plots we open the channel first and let the water out, then bring in fill. That is how we prepared a boggy plot in Maenam: a channel, a pipe under the road, then fill."
+          "title": "Cutting off water from uphill",
+          "description": "When water arrives from the plot above, a cut-off ditch along the upper boundary takes the flow around the house and the platforms."
         },
         "t6": {
-          "title": "Construction site drainage",
-          "description": "Temporary channels and pipes for the construction period so work areas and access do not turn to mud in the rain and builders’ vehicles can get in."
+          "title": "Drainage on a building site",
+          "description": "Temporary ditches and sump pits for the build, so the excavation does not turn into a pond and the access does not break up under trucks."
         }
       },
       "included": {
-        "title": "What we consider when planning drainage",
+        "title": "What we check before digging",
         "rain": {
-          "title": "Samui’s rainy season",
-          "description": "From October to December it can rain for days, and low or clay plots stay flooded for weeks. We look beyond the puddles to where water enters the site."
+          "title": "The plot in the rain",
+          "description": "A dry plot tells you very little. We ask for photos or video after heavy rain: where the water stands, where it comes from and how fast it goes."
         },
         "foundation": {
-          "title": "Buildings and access",
-          "description": "We account for the house, entrance and work areas when choosing the drainage route."
+          "title": "The outfall",
+          "description": "The water has to end up somewhere: a roadside ditch, a stream or an existing drain. Sending it onto the neighbouring plot is not an option."
         },
         "levels": {
-          "title": "Existing and future levels",
-          "description": "We coordinate channels and pipes with the terrain and any planned land filling."
+          "title": "Depth and fall of the line",
+          "description": "A ditch or pipe only works with a steady fall to the outfall. We check the levels along the whole run before digging starts."
         }
       },
       "seoBlock": {
@@ -514,49 +514,49 @@ useServiceSeo({
       },
       "hero": {
         "title": "งานระบายน้ำบนเกาะสมุย",
-        "description": "จัดทางระบายน้ำฝนในที่ดิน ริมถนน และบริเวณทางเข้า ขุดคูและร่อง วางท่อ และปรับความลาดเอียงตามแนวที่วางไว้"
+        "description": "ระบายน้ำฝนออกจากที่ดิน ตัวบ้าน และทางเข้า ด้วยการขุดร่อง วางท่อ และระบายน้ำจากที่ดินเฉอะแฉะก่อนถม"
       },
-      "intro": "เราประเมินว่าน้ำมาจากไหน ขังอยู่จุดใด และระบายออกทางไหนได้ บนเกาะสมุยน้ำส่วนใหญ่มากับฤดูฝนช่วงตุลาคมถึงธันวาคม จึงกำหนดแนวและความลาดเอียงให้รับฝนหนักได้ พร้อมตกลงขอบเขต วัสดุ ราคา และเงื่อนไขก่อนเริ่มงาน",
+      "intro": "ช่วงตุลาคมถึงธันวาคมฝนบนเกาะสมุยตกติดต่อกันหลายวัน และน้ำจะไหลไปรวมที่จุดต่ำสุดของที่ดิน งานระบายน้ำเริ่มจากสองคำถาม คือน้ำมาจากไหน และจะระบายออกไปทางไหนได้อย่างถูกต้องโดยไม่กระทบเพื่อนบ้าน ถ้ายังตอบข้อสองไม่ได้ ก็ยังไม่ควรเริ่มขุด",
       "tasks": {
         "title": "งานระบายน้ำที่เรารับทำ",
         "t1": {
-          "title": "ระบายน้ำจากจุดต่ำ",
-          "description": "เปิดทางให้น้ำออกจากจุดต่ำที่ขังหลังฝนตก ด้วยคู ท่อ หรือการปรับความลาดเอียงไปยังจุดระบายเดิม แนะนำวิธีหน้างานหลังตรวจดูพื้นที่"
+          "title": "ร่องระบายน้ำเปิด",
+          "description": "ขุดร่องตามแนวเขตที่ดินและริมถนน เป็นวิธีระบายน้ำที่ประหยัดที่สุดและทำความสะอาดง่ายหลังหมดฤดูฝน"
         },
         "t2": {
-          "title": "ขุดคูและร่องระบายน้ำ",
-          "description": "ขุดคูเปิดด้วยรถขุดเล็กในที่ทางเข้าแคบ และใช้รถขุดขนาดใหญ่ในพื้นที่กว้าง คุมความลึกและความลาดเอียงตามระดับที่กำหนด"
+          "title": "ท่อลอดทางเข้าและถนน",
+          "description": "จุดที่ร่องน้ำตัดผ่านทางรถ เราวางท่อ กลบ และคืนสภาพผิวทางให้รถวิ่งผ่านได้ตามเดิม"
         },
         "t3": {
-          "title": "วางท่อใต้ถนนและทางเข้า",
-          "description": "วางท่อระบายน้ำตรงจุดที่คูตัดผ่านทางเข้า กลบร่องและคืนสภาพผิวทาง"
+          "title": "ระบายน้ำจากที่ดินเฉอะแฉะ",
+          "description": "เปิดและขุดลอกทางน้ำ ปล่อยให้น้ำไหลออกก่อน แล้วจึงนำดินมาถม การถมบนดินที่ยังมีน้ำขังไม่มีประโยชน์ เพราะดินจะทรุด"
         },
         "t4": {
-          "title": "ปรับความลาดเอียงเพื่อระบายน้ำ",
-          "description": "ตัดหรือถมดินเฉพาะจุดให้น้ำผิวดินไหลไปยังคู ไม่ขังอยู่ข้างบ้านหรือทางเข้า"
+          "title": "ถังบำบัดและท่อน้ำทิ้ง",
+          "description": "ขุดหลุมถังบำบัดและร่องวางท่อ วางถังลงและกลบ หากต้องทำงานระหว่างบ้านที่สร้างแล้ว เราใช้รถขุดสามตัน"
         },
         "t5": {
-          "title": "วางแผนระบายน้ำก่อนถมดิน",
-          "description": "ในที่ดินน้ำท่วมขัง เปิดคูให้น้ำออกก่อน แล้วจึงนำดินเข้าถม เช่นงานที่ดินแฉะที่แม่น้ำ: คูระบายน้ำ ท่อลอดถนน แล้วจึงถมดิน"
+          "title": "ดักน้ำจากที่สูง",
+          "description": "หากน้ำไหลมาจากแปลงที่อยู่สูงกว่า เราขุดร่องดักน้ำตามแนวเขตด้านบนเพื่อพาน้ำอ้อมตัวบ้านและลาน"
         },
         "t6": {
           "title": "ระบายน้ำในไซต์ก่อสร้าง",
-          "description": "คูและท่อชั่วคราวระหว่างก่อสร้าง เพื่อให้พื้นที่ทำงานและทางเข้าไม่เป็นโคลนเมื่อฝนตก และรถของผู้รับเหมาเข้าได้"
+          "description": "ร่องชั่วคราวและบ่อพักน้ำระหว่างก่อสร้าง เพื่อไม่ให้บ่อฐานรากกลายเป็นสระ และทางเข้าไม่เละเพราะรถบรรทุก"
         }
       },
       "included": {
-        "title": "สิ่งที่คำนึงถึงในการทำทางระบายน้ำ",
+        "title": "สิ่งที่เราตรวจก่อนขุด",
         "rain": {
-          "title": "ฤดูฝนบนเกาะสมุย",
-          "description": "ช่วงตุลาคมถึงธันวาคมฝนตกต่อเนื่องหลายวัน ที่ดินต่ำหรือดินเหนียวอาจมีน้ำขังเป็นสัปดาห์ เราดูทั้งจุดน้ำขังและจุดที่น้ำไหลเข้าพื้นที่"
+          "title": "ที่ดินตอนฝนตก",
+          "description": "ที่ดินตอนแห้งบอกอะไรได้น้อย เราขอรูปหรือวิดีโอหลังฝนตกหนัก ว่าน้ำขังตรงไหน ไหลมาจากไหน และแห้งเร็วแค่ไหน"
         },
         "foundation": {
-          "title": "อาคารและทางเข้า",
-          "description": "คำนึงถึงตำแหน่งบ้าน ทางเข้า และพื้นที่ทำงานในการเลือกแนวระบายน้ำ"
+          "title": "จุดปล่อยน้ำ",
+          "description": "น้ำต้องมีที่ไป เช่น ร่องน้ำริมถนน ลำธาร หรือทางระบายน้ำเดิม จะปล่อยลงที่ดินข้างเคียงไม่ได้"
         },
         "levels": {
-          "title": "ระดับปัจจุบันและระดับที่วางแผนไว้",
-          "description": "กำหนดคูและท่อให้สอดคล้องกับภูมิประเทศและแผนถมดิน"
+          "title": "ความลึกและความลาดของแนวท่อ",
+          "description": "ร่องและท่อใช้งานได้ต่อเมื่อมีความลาดต่อเนื่องไปยังจุดปล่อยน้ำ เราตรวจระดับตลอดแนวก่อนเริ่มขุด"
         }
       },
       "seoBlock": {
@@ -675,6 +675,10 @@ useServiceSeo({
       page="services/drainage"
     />
 
+    <ServiceProof service="drainage" />
+
+    <ServiceCase slug="maenam-drainage-and-fill" />
+
     <ServiceIntro :text="t('drainage.intro')" />
 
     <ServiceIncluded
@@ -688,6 +692,19 @@ useServiceSeo({
       :items="includedItems"
     />
 
+    <ServiceProcess
+      :title="t('drainage.process.title')"
+      :items="processItems"
+    />
+
+    <ServiceMachines />
+
+    <ServiceNote
+      :title="t('drainage.pricing.title')"
+      :description="t('drainage.pricing.text')"
+      icon="i-lucide-calculator"
+    />
+
     <CoreContacts
       compact
       page="services/drainage"
@@ -695,39 +712,22 @@ useServiceSeo({
       :name="t('drainage.seo.title')"
     />
 
-    <ServiceProjects service="drainage" />
+    <ServiceProjects
+      service="drainage"
+      :exclude="['maenam-drainage-and-fill']"
+    />
 
-    <ServiceGallery
+    <ProjectGallery
+      class="py-14"
       :title="t('drainage.photos.title')"
       :items="photos"
     />
 
-    <ServiceIncluded
-      :title="t('drainage.process.title')"
-      :items="processItems"
-    />
+    <ServiceReview :index="0" />
 
-    <UAlert
-      :title="t('drainage.pricing.title')"
-      :description="t('drainage.pricing.text')"
-      class="mt-6"
-      variant="soft"
-      color="primary"
-      icon="i-lucide-calculator"
-    />
-
-    <UAlert
-      :title="t('drainage.cta.title')"
-      :description="t('drainage.cta.text')"
-      class="mt-6 mb-10 sm:mb-14"
-      variant="soft"
-      color="primary"
-      icon="i-lucide-camera"
-    />
-
-    <ServiceRelated
-      :title="t('drainage.related.title')"
-      :items="relatedServices"
+    <CoreFAQ
+      :title="t('drainage.faq.title')"
+      :items="faqItems"
     />
 
     <ServiceSeoBlock
@@ -735,14 +735,16 @@ useServiceSeo({
       :paragraphs="seoBlock.paragraphs"
     />
 
-    <CoreFAQ
-      :title="t('drainage.faq.title')"
-      :items="faqItems"
+    <ServiceRelated
+      :title="t('drainage.related.title')"
+      :items="relatedServices"
     />
 
     <CoreContacts
       page="services/drainage"
       location="bottom"
+      :title="t('drainage.cta.title')"
+      :description="t('drainage.cta.text')"
       :name="t('drainage.seo.title')"
     />
 

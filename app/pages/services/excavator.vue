@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { PRICING } from '~/constants/pricing';
 import { getEquipmentByCategory } from '~/data/equipment';
 
 
@@ -7,6 +8,20 @@ const localePath = useLocalePath();
 
 const heroTitle = computed(() => t('excavator.hero.title'));
 const heroDescription = computed(() => t('excavator.hero.description'));
+
+const formatBaht = (value: number) => `${new Intl.NumberFormat(locale.value).format(value)} ฿`;
+
+const heroPrice = computed(() => {
+  const machines = getEquipmentByCategory('excavator');
+
+  return {
+    price: t('excavator.hero.price', { price: formatBaht(Math.min(...machines.map(machine => machine.prices.hour ?? Infinity))) }),
+    note: t('excavator.hero.priceNote', {
+      shift: formatBaht(Math.min(...machines.map(machine => machine.prices.shift))),
+      hours: PRICING.delivery.excavatorFreeFromHours,
+    }),
+  };
+});
 
 const tasksItems = computed(() => [
   {
@@ -41,7 +56,7 @@ const tasksItems = computed(() => [
   },
 ]);
 
-const formatPrice = (value: number) => t('excavator.equipment.prices.thb', { price: value });
+const formatPrice = (value: number) => formatBaht(value);
 
 const equipmentItems = computed(() =>
   getEquipmentByCategory('excavator').map(item => {
@@ -190,34 +205,36 @@ useServiceSeo({
       },
       "hero": {
         "title": "Аренда экскаватора на Самуи",
-        "description": "Экскаваторы с оператором для котлованов, траншей, погрузки и демонтажа. Работаем почасово, посменно или по согласованному объёму."
+        "description": "Пять экскаваторов от 3 до 13 тонн с нашими операторами. Заказ от пары часов до нескольких недель; гидромолот есть.",
+        "price": "от {price}/час",
+        "priceNote": "Смена от {shift}. Оператор включён, доставка бесплатно при заказе от {hours} часов."
       },
-      "intro": "Для небольшого двора и большого котлована нужна разная техника. Поможем выбрать машину по ширине подъезда, глубине копки и грунту. До выезда согласуем задачу, тариф, доставку и условия работы.",
+      "intro": "Аренда - это когда вы или ваш прораб сами знаете, что копать, и вам нужны машина и оператор. Мы привозим экскаватор, оператор работает по вашим указаниям, вы платите за часы. Если задачу проще отдать целиком, это уже земляные работы под нашей организацией.",
       "tasks": {
-        "title": "Что можно сделать экскаватором",
+        "title": "Для чего берут экскаватор",
         "t1": {
-          "title": "Котлованы и ямы",
-          "description": "Копаем под фундамент, бассейн, септик и опоры по согласованным размерам и глубине."
+          "title": "Котлован под бассейн или цоколь",
+          "description": "Для бассейна, цоколя или подпорной стены берут Komatsu на 13 тонн: котлован под обычный бассейн он копает за день-два."
         },
         "t2": {
-          "title": "Траншеи под коммуникации",
-          "description": "Роем траншеи для водопровода, канализации, кабелей и дренажа по заданной трассе."
+          "title": "Траншеи во дворе",
+          "description": "Под воду, канализацию и кабель берут трёхтонную машину: ей хватает проезда шириной около двух метров, и она работает между домом и забором."
         },
         "t3": {
-          "title": "Демонтаж и гидромолот",
-          "description": "Разбираем старые конструкции, разбиваем бетон и твёрдые основания. Подбираем оборудование под материал и объём."
+          "title": "Ломать бетон",
+          "description": "Yanmar ViO70 с гидромолотом разбивает плиты, старые фундаменты и твёрдые основания."
         },
         "t4": {
-          "title": "Погрузка в самосвал",
-          "description": "Грузим грунт, камни, корни и строительный мусор для вывоза с участка."
+          "title": "Грузить самосвалы",
+          "description": "Когда грунт или мусор уже лежит кучей и его надо вывезти. Экскаватор грузит, самосвалы возят по кругу, площадка освобождается без простоя машин."
         },
         "t5": {
-          "title": "Работа в тесных условиях",
-          "description": "Подбираем компактную машину для дворов и узких проездов. Заранее проверяем место для проезда и поворота."
+          "title": "Двигать камни",
+          "description": "Поднять валуны на склон, выложить подпорную стенку, расставить камни в саду. Для этого подходит экскаватор на 5-7 тонн."
         },
         "t6": {
-          "title": "Работа на стройке",
-          "description": "Копаем, перемещаем грунт и подаём сыпучие материалы в рабочую зону по задачам вашей строительной команды."
+          "title": "Работать на стройке по дням",
+          "description": "Экскаватор с оператором на объекте, пока идёт фундамент: копает, засыпает, подаёт песок и щебень туда, куда не подъедет грузовик."
         }
       },
       "equipment": {
@@ -245,18 +262,18 @@ useServiceSeo({
         "text": "Если грунт нужно вывозить, организуем самосвал вместе с экскаватором: один грузит, другой вывозит. Согласуем количество машин, порядок рейсов и стоимость перевозки отдельно от работы экскаватора."
       },
       "included": {
-        "title": "Удобно заказать и работать",
+        "title": "Условия аренды",
         "flexible": {
-          "title": "Подходящий формат оплаты",
-          "description": "Можно заказать несколько часов, смену или согласовать цену за объём работ. До выезда объясним, как считается оплата."
+          "title": "Час, смена или объём",
+          "description": "Мини-экскаватор стоит 1 000 ฿ в час или 8 000 ฿ за смену. Если объём понятен заранее, называем цену за всю работу."
         },
         "machine": {
-          "title": "Машина под вашу задачу",
-          "description": "Учитываем подъезд, глубину копки, грунт и место для работы. Подбираем размер экскаватора и нужное оснащение."
+          "title": "Доставка",
+          "description": "При заказе от трёх часов привозим экскаватор бесплатно. На более короткую работу доставка стоит 1 000 ฿."
         },
         "report": {
-          "title": "Связь во время работы",
-          "description": "Можем присылать фото и видео с объекта. Если потребуется изменить объём или условия, сначала обсудим это с вами."
+          "title": "Оператор в цене",
+          "description": "Все машины выходят с нашим оператором, без него технику не сдаём. Если вы не на объекте, присылаем фото по ходу работы."
         }
       },
       "faq": {
@@ -352,34 +369,36 @@ useServiceSeo({
       },
       "hero": {
         "title": "Excavator Rental on Koh Samui",
-        "description": "Excavators with operators for excavation, trenching, loading and demolition. Book by the hour, by the day or for an agreed scope of work."
+        "description": "Five excavators from 3 to 13 tonnes with our own operators. Hire from a couple of hours to several weeks; hydraulic hammer available.",
+        "price": "from {price}/hour",
+        "priceNote": "Full shift from {shift}. Operator included, free delivery for bookings of {hours} hours or more."
       },
-      "intro": "A small yard and a large excavation need different machines. We help you choose based on access width, digging depth and soil conditions. Before dispatch, we agree on the task, rate, delivery and working terms.",
+      "intro": "Hire is for when you or your foreman know exactly what needs digging and you need a machine and an operator. We deliver the excavator, the operator works to your instructions and you pay for the hours. If you would rather hand over the whole task, that is earthworks run by us.",
       "tasks": {
-        "title": "What Our Excavators Can Do",
+        "title": "What people hire an excavator for",
         "t1": {
-          "title": "Excavations & Pits",
-          "description": "Digging for foundations, pools, septic tanks and posts to agreed dimensions and depths."
+          "title": "A pool or basement excavation",
+          "description": "For a pool, a basement or a retaining wall people take the 13-tonne Komatsu: it digs an ordinary pool in a day or two."
         },
         "t2": {
-          "title": "Utility Trenches",
-          "description": "Trenching for water, sewer lines, cables and drainage along a specified route."
+          "title": "Trenches in a yard",
+          "description": "For water, sewer and cable runs people take a three-tonne machine: it needs a passage about two metres wide and can work between a house and a fence."
         },
         "t3": {
-          "title": "Demolition & Hydraulic Breaker",
-          "description": "Dismantling old structures and breaking concrete or hard surfaces. We select equipment for the material and scope."
+          "title": "Breaking concrete",
+          "description": "The Yanmar ViO70 with a hydraulic hammer breaks slabs, old foundations and hard ground."
         },
         "t4": {
-          "title": "Loading Dump Trucks",
-          "description": "Loading soil, rocks, roots and construction debris for removal from the site."
+          "title": "Loading dump trucks",
+          "description": "When the soil or rubble is already in a heap and has to go. The excavator loads, the dump trucks run a loop and the site is emptied with no machine standing idle."
         },
         "t5": {
-          "title": "Work in Tight Spaces",
-          "description": "Compact machines for yards and narrow access. We check entry and turning space before choosing the excavator."
+          "title": "Moving boulders",
+          "description": "Lifting boulders up a slope, building a retaining wall, placing rocks in a garden. A 5-7 tonne excavator is the right size for this."
         },
         "t6": {
-          "title": "Construction Site Work",
-          "description": "Digging, moving soil and placing loose materials in the work area as required by your construction team."
+          "title": "Day work on a building site",
+          "description": "An excavator with an operator on site while the foundations go in: digging, backfilling and carrying sand and gravel to places a truck cannot reach."
         }
       },
       "equipment": {
@@ -407,18 +426,18 @@ useServiceSeo({
         "text": "If soil needs to leave the site, we arrange a dump truck alongside the excavator: one loads, the other hauls. We agree on the number of machines, truck schedule and hauling costs separately from excavator rental."
       },
       "included": {
-        "title": "Straightforward Booking & Service",
+        "title": "Hire terms",
         "flexible": {
-          "title": "Flexible Rental Options",
-          "description": "Book a few hours, a day or agree on a price for a defined scope. We explain how charges are calculated before dispatch."
+          "title": "By the hour, shift or job",
+          "description": "A mini excavator is 1,000 ฿ an hour or 8,000 ฿ a shift. When the scope is clear in advance, we quote a price for the whole job."
         },
         "machine": {
-          "title": "Equipment Matched to the Job",
-          "description": "Access, digging depth, soil and working space guide our choice of machine size and attachments."
+          "title": "Delivery",
+          "description": "For bookings of three hours or more we deliver the excavator free of charge. For shorter jobs delivery is 1,000 ฿."
         },
         "report": {
-          "title": "Updates During the Job",
-          "description": "We can send photos and videos from the site. Any changes to scope or terms are discussed with you first."
+          "title": "Operator included",
+          "description": "Every machine comes with our operator; we do not hire them out without one. If you are not on site, we send photos as the work goes on."
         }
       },
       "faq": {
@@ -514,34 +533,36 @@ useServiceSeo({
       },
       "hero": {
         "title": "เช่ารถขุดบนเกาะสมุย",
-        "description": "รถขุดพร้อมคนขับสำหรับขุดบ่อ ขุดร่อง ตักวัสดุ และรื้อถอน เลือกได้ทั้งรายชั่วโมง รายวัน หรือเหมางานตามขอบเขตที่ตกลง"
+        "description": "รถขุดห้าคัน ขนาด 3 ถึง 13 ตัน พร้อมคนขับของเรา จ้างได้ตั้งแต่สองสามชั่วโมงถึงหลายสัปดาห์ มีหัวเจาะไฮดรอลิก",
+        "price": "เริ่ม {price}/ชม.",
+        "priceNote": "เหมาวันเริ่ม {shift} รวมคนขับ ส่งเครื่องฟรีเมื่อจ้าง {hours} ชั่วโมงขึ้นไป"
       },
-      "intro": "ลานบ้านขนาดเล็กกับงานขุดขนาดใหญ่ต้องใช้รถต่างกัน เราช่วยเลือกเครื่องจักรตามความกว้างทางเข้า ความลึกที่ต้องขุด และสภาพดิน พร้อมตกลงรายละเอียดงาน อัตราค่าบริการ ค่าขนส่ง และเงื่อนไขก่อนนำรถออก",
+      "intro": "การเช่าเหมาะเมื่อคุณหรือโฟร์แมนรู้อยู่แล้วว่าต้องขุดอะไร และต้องการเพียงรถกับคนขับ เรานำรถขุดไปส่ง คนขับทำงานตามที่คุณสั่ง และคุณจ่ายตามชั่วโมง หากอยากมอบงานทั้งหมดให้เราดูแล นั่นคือบริการงานดินที่เราจัดการเอง",
       "tasks": {
-        "title": "รถขุดของเราทำงานอะไรได้บ้าง",
+        "title": "งานที่ลูกค้าเช่ารถขุดไปทำ",
         "t1": {
-          "title": "ขุดบ่อและหลุม",
-          "description": "ขุดสำหรับฐานราก สระว่ายน้ำ บ่อเกรอะ และเสา ตามขนาดและความลึกที่ตกลง"
+          "title": "บ่อสระว่ายน้ำหรือชั้นใต้ดิน",
+          "description": "งานสระว่ายน้ำ ชั้นใต้ดิน หรือกำแพงกันดินใช้ Komatsu 13 ตัน ซึ่งขุดบ่อสระขนาดทั่วไปเสร็จในหนึ่งถึงสองวัน"
         },
         "t2": {
-          "title": "ขุดร่องวางระบบ",
-          "description": "ขุดร่องสำหรับท่อน้ำประปา ท่อน้ำเสีย สายเคเบิล และระบบระบายน้ำตามแนวที่กำหนด"
+          "title": "ร่องในบริเวณบ้าน",
+          "description": "งานท่อน้ำ ท่อน้ำทิ้ง และสายไฟใช้รถขุดสามตัน ซึ่งต้องการทางเข้ากว้างราวสองเมตรและทำงานระหว่างตัวบ้านกับรั้วได้"
         },
         "t3": {
-          "title": "รื้อถอนและงานหัวเจาะ",
-          "description": "รื้อโครงสร้างเก่า ทุบคอนกรีตและพื้นแข็ง เลือกอุปกรณ์ให้เหมาะกับวัสดุและปริมาณงาน"
+          "title": "ทุบคอนกรีต",
+          "description": "Yanmar ViO70 ติดหัวเจาะไฮดรอลิกใช้ทุบพื้นคอนกรีต ฐานรากเก่า และพื้นแข็ง"
         },
         "t4": {
-          "title": "ตักวัสดุขึ้นรถดั๊ม",
-          "description": "ตักดิน หิน รากไม้ และเศษวัสดุก่อสร้างขึ้นรถเพื่อขนออกจากพื้นที่"
+          "title": "ตักใส่รถดั๊ม",
+          "description": "เมื่อดินหรือเศษวัสดุกองอยู่แล้วและต้องขนออก รถขุดตัก รถดั๊มวิ่งวน พื้นที่โล่งโดยไม่มีเครื่องจักรจอดรอ"
         },
         "t5": {
-          "title": "งานในพื้นที่จำกัด",
-          "description": "เลือกรถขนาดเล็กสำหรับลานบ้านและทางเข้าแคบ ตรวจสอบพื้นที่เข้าออกและหมุนตัวก่อนเลือกเครื่องจักร"
+          "title": "ย้ายหินก้อนใหญ่",
+          "description": "ยกหินขึ้นเนิน เรียงกำแพงกันดิน หรือจัดวางหินในสวน งานนี้เหมาะกับรถขุดขนาด 5-7 ตัน"
         },
         "t6": {
-          "title": "งานในไซต์ก่อสร้าง",
-          "description": "ขุด ย้ายดิน และตักวัสดุเทกองเข้าพื้นที่ทำงานตามความต้องการของทีมช่าง"
+          "title": "ทำงานรายวันในไซต์ก่อสร้าง",
+          "description": "รถขุดพร้อมคนขับประจำไซต์ช่วงทำฐานราก ทั้งขุด กลบ และลำเลียงทรายกับหินไปยังจุดที่รถบรรทุกเข้าไม่ถึง"
         }
       },
       "equipment": {
@@ -569,18 +590,18 @@ useServiceSeo({
         "text": "หากต้องขนดินออก เราจัดรถดั๊มให้ทำงานร่วมกับรถขุด คันหนึ่งตัก อีกคันขน โดยตกลงจำนวนรถ ลำดับเที่ยว และค่าขนส่งแยกจากค่ารถขุด"
       },
       "included": {
-        "title": "จองง่าย ทำงานสะดวก",
+        "title": "เงื่อนไขการเช่า",
         "flexible": {
-          "title": "เลือกรูปแบบคิดราคาได้",
-          "description": "จองไม่กี่ชั่วโมง รายวัน หรือเหมางานตามขอบเขตที่กำหนด เราจะอธิบายวิธีคิดค่าบริการก่อนนำรถออก"
+          "title": "รายชั่วโมง เหมาวัน หรือเหมางาน",
+          "description": "รถขุดเล็กชั่วโมงละ 1,000 ฿ หรือเหมาวัน 8,000 ฿ หากขอบเขตงานชัดเจนตั้งแต่ต้น เราเสนอราคาเหมาทั้งงาน"
         },
         "machine": {
-          "title": "เลือกรถให้เหมาะกับงาน",
-          "description": "พิจารณาทางเข้า ความลึกที่ต้องขุด สภาพดิน และพื้นที่ทำงาน เพื่อเลือกขนาดรถและอุปกรณ์ที่เหมาะสม"
+          "title": "ค่าขนส่งเครื่อง",
+          "description": "จ้างสามชั่วโมงขึ้นไปส่งรถขุดฟรี งานสั้นกว่านั้นคิดค่าขนส่ง 1,000 ฿"
         },
         "report": {
-          "title": "ติดต่อได้ระหว่างทำงาน",
-          "description": "สามารถส่งรูปและวิดีโอจากหน้างาน หากต้องเปลี่ยนขอบเขตหรือเงื่อนไข เราจะคุยกับคุณก่อน"
+          "title": "รวมคนขับ",
+          "description": "ทุกคันมาพร้อมคนขับของเรา เราไม่ให้เช่าเฉพาะเครื่อง หากคุณไม่อยู่หน้างาน เราส่งรูปความคืบหน้าให้ระหว่างทำงาน"
         }
       },
       "faq": {
@@ -661,14 +682,37 @@ useServiceSeo({
       :description="heroDescription"
       imageSrc="/images/services/excavators/hero.webp"
       page="services/excavator"
+      :price="heroPrice.price"
+      :priceNote="heroPrice.note"
     />
 
+    <ServiceProof service="excavator" />
+
     <ServiceIntro :text="t('excavator.intro')" />
+
+    <ServiceEquipment
+      :title="t('excavator.equipment.title')"
+      :note="t('excavator.equipment.note')"
+      :items="equipmentItems"
+    />
+
+    <ServiceNote
+      :title="t('excavator.packages.title')"
+      :description="t('excavator.packages.text')"
+      icon="i-lucide-truck"
+    />
+
+    <ServiceSeoBlock
+      :title="seoBlock.title"
+      :paragraphs="seoBlock.paragraphs"
+    />
 
     <ServiceIncluded
       :title="t('excavator.tasks.title')"
       :items="tasksItems"
     />
+
+    <ServiceCase slug="nathon-pool-excavation" />
 
     <ServiceIncluded
       :title="t('excavator.included.title')"
@@ -683,41 +727,27 @@ useServiceSeo({
       :name="t('excavator.seo.title')"
     />
 
-    <ServiceEquipment
-      :title="t('excavator.equipment.title')"
-      :note="t('excavator.equipment.note')"
-      :items="equipmentItems"
-      page="services/excavator"
+    <ServiceProjects
+      equipmentCategory="excavator"
+      :slugs="['chaweng-stone-relocation', 'bang-makham-hillside-foundation', 'maenam-septic-and-site-leveling']"
     />
 
-    <UAlert
-      :title="t('excavator.packages.title')"
-      :description="t('excavator.packages.text')"
-      variant="soft"
-      color="primary"
-      icon="i-lucide-truck"
-    />
-
-    <ServiceProjects service="excavator" />
-
-    <ServiceGallery
+    <ProjectGallery
+      class="py-14"
       :title="t('excavator.photos.title')"
       :items="photos"
+    />
+
+    <ServiceReview :index="1" />
+
+    <CoreFAQ
+      :title="t('excavator.faq.title')"
+      :items="faqItems"
     />
 
     <ServiceRelated
       :title="t('excavator.related.title')"
       :items="relatedServices"
-    />
-
-    <ServiceSeoBlock
-      :title="seoBlock.title"
-      :paragraphs="seoBlock.paragraphs"
-    />
-
-    <CoreFAQ
-      :title="t('excavator.faq.title')"
-      :items="faqItems"
     />
 
     <CoreContacts

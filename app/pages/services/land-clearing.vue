@@ -180,49 +180,49 @@ useServiceSeo({
       },
       "hero": {
         "title": "Расчистка участка на Самуи",
-        "description": "Убираем заросли, деревья, пни и мусор. Освобождаем участок для дальнейших работ и при необходимости организуем вывоз."
+        "description": "Убираем заросли, деревья, пальмы, пни и мусор, сносим старые постройки. Заросший участок среднего размера обычно расчищаем за один-три дня."
       },
-      "intro": "Можно расчистить весь участок, отдельную зону или подъезд. Перед началом определим границы работ, отметим деревья и объекты, которые нужно сохранить, и согласуем, что убрать и вывезти.",
+      "intro": "Расчистка - это всё, что растёт и лежит на участке и мешает им пользоваться. Перед началом отмечаем границы и деревья, которые остаются: взрослая пальма или манго стоят дороже, чем час работы экскаватора вокруг них. Что делать с землёй после расчистки, решается отдельно.",
       "tasks": {
-        "title": "Что можно включить в расчистку",
+        "title": "Что убираем с участка",
         "t1": {
-          "title": "Удаление деревьев и пальм",
-          "description": "Убираем согласованные деревья, мешающие использованию участка. Способ работы выбираем с учётом их размера и ближайших построек."
+          "title": "Деревья и пальмы",
+          "description": "Валим и разбираем деревья и кокосовые пальмы, которые мешают стройке или подъезду. Рядом с домом, забором или проводами работаем по частям."
         },
         "t2": {
-          "title": "Корчевание пней и корней",
-          "description": "Выкапываем пни и крупные корни в рабочей зоне. Объём удаления согласуем под дальнейшее использование земли."
+          "title": "Пни и корни",
+          "description": "Выкапываем пни экскаватором вместе с корнями, а не срезаем вровень с землёй. Для крупных пней берём машину от пяти тонн."
         },
         "t3": {
-          "title": "Уборка зарослей",
-          "description": "Очищаем территорию от кустарника, травы, лиан и плотной растительности, чтобы открыть доступ к участку."
+          "title": "Заросли и трава",
+          "description": "Кустарник, лианы и бамбук срезаем ковшом, высокую траву на открытых участках косим трактором с косилкой - так быстрее и дешевле."
         },
         "t4": {
-          "title": "Разбор старых конструкций",
-          "description": "Убираем старые заборы, навесы, лёгкие конструкции и остатки построек. Возможность демонтажа оцениваем заранее."
+          "title": "Старые постройки",
+          "description": "Сносим деревянные и бетонные дома, навесы, заборы и площадки. Бетон разбиваем гидромолотом, доски и металл по желанию складываем отдельно."
         },
         "t5": {
-          "title": "Сбор и вывоз остатков",
-          "description": "Собираем ветки, пни, корни и мусор. По согласованию грузим их в самосвалы и вывозим с участка."
+          "title": "Мусор и свалки",
+          "description": "Собираем то, что годами копилось на заброшенной земле: строительные остатки, пластик, старую мебель, провода. Сортируем и грузим в самосвал."
         },
         "t6": {
-          "title": "Расчистка подъезда",
-          "description": "Убираем растительность и мусор вдоль согласованного проезда, чтобы освободить путь к рабочей зоне."
+          "title": "Проход и подъезд",
+          "description": "Прорубаем проезд к дальней части участка или проход по склону, чтобы на землю можно было зайти и завести технику."
         }
       },
       "included": {
-        "title": "Расчистка с учётом ваших планов",
+        "title": "От чего зависит результат",
         "machine": {
-          "title": "Техника под условия участка",
-          "description": "Подбираем экскаватор по подъезду, плотности зарослей и размеру пней. Учитываем место для работы рядом с постройками."
+          "title": "Машина по размеру задачи",
+          "description": "Во двор и к узкому въезду идёт трёхтонный экскаватор, на гектар зарослей - тринадцатитонный Komatsu. Большая машина на большом участке обходится дешевле маленькой."
         },
         "roots": {
-          "title": "Сохраняем нужные деревья",
-          "description": "Заранее отмечаем, что нужно оставить, и согласуем границы расчистки. Учитываем эти зоны при работе техники."
+          "title": "Сохранённые деревья",
+          "description": "Отмечаем их лентой до начала работ и держим технику в стороне от ствола и корней. Убрать дерево можно и позже, вернуть нельзя."
         },
         "removal": {
-          "title": "Вывоз в одном заказе",
-          "description": "Если остатки нужно убрать с территории, организуем погрузку и самосвалы. Объём и стоимость вывоза обсудим заранее."
+          "title": "Куда девается срезанное",
+          "description": "Вывозим на полигон своими самосвалами и заранее называем число рейсов. Стволы и ветки по желанию оставляем на участке."
         }
       },
       "seoBlock": {
@@ -349,49 +349,49 @@ useServiceSeo({
       },
       "hero": {
         "title": "Land Clearing on Koh Samui",
-        "description": "We remove vegetation, trees, stumps and debris to clear space for further work. Hauling can be arranged as part of the job."
+        "description": "We remove overgrowth, trees, palms, stumps and rubbish, and take down old structures. A typical overgrown plot is cleared in one to three days."
       },
-      "intro": "Clear the whole plot, a specific area or an access route. Before starting, we define the work boundaries, mark trees and features to keep, and agree on what to remove and haul away.",
+      "intro": "Land clearing covers everything that grows or lies on the plot and gets in the way. Before we start we mark the boundaries and the trees that stay: a mature palm or mango tree is worth more than an hour of careful excavator work around it. What happens to the ground afterwards is a separate decision.",
       "tasks": {
-        "title": "What You Can Include in Land Clearing",
+        "title": "What we remove from the plot",
         "t1": {
-          "title": "Tree & Palm Removal",
-          "description": "Removing agreed trees that obstruct the planned use of your land. The method depends on their size and nearby structures."
+          "title": "Trees and palms",
+          "description": "We fell and cut up trees and coconut palms that block construction or access. Next to a house, a fence or power lines we take them down in sections."
         },
         "t2": {
-          "title": "Stump & Root Removal",
-          "description": "Digging out stumps and large roots in the work area. We agree on the scope based on how the land will be used."
+          "title": "Stumps and roots",
+          "description": "We dig stumps out with an excavator, roots included, rather than cutting them flush. Large stumps need a machine of five tonnes or more."
         },
         "t3": {
-          "title": "Vegetation Clearing",
-          "description": "Clearing bushes, grass, vines and dense growth to open up the land."
+          "title": "Scrub and grass",
+          "description": "Scrub, vines and bamboo are cut with the excavator bucket; tall grass on open ground is mown by our tractor with a mower, which is faster and cheaper."
         },
         "t4": {
-          "title": "Small Structure Removal",
-          "description": "Removing old fences, sheds, light structures and building remains. We assess demolition feasibility before starting."
+          "title": "Old structures",
+          "description": "We demolish timber and concrete houses, sheds, fences and slabs. Concrete is broken with a hydraulic hammer; timber and metal can be stacked separately if you want to keep them."
         },
         "t5": {
-          "title": "Debris Collection & Hauling",
-          "description": "Collecting branches, stumps, roots and debris, with loading and dump truck removal arranged as needed."
+          "title": "Rubbish and dumped waste",
+          "description": "We collect whatever has piled up on abandoned land over the years: building waste, plastic, old furniture, cables. It is sorted and loaded onto a dump truck."
         },
         "t6": {
-          "title": "Access Route Clearing",
-          "description": "Removing vegetation and debris along an agreed route to open access to the work area."
+          "title": "Access and paths",
+          "description": "We cut a driveway to the far end of a plot or a path up a slope, so the land can be reached on foot and by machine."
         }
       },
       "included": {
-        "title": "Clearing Around Your Plans",
+        "title": "What the result depends on",
         "machine": {
-          "title": "Equipment for Your Site",
-          "description": "We select an excavator for the access, vegetation and stump sizes, allowing for working space near structures."
+          "title": "A machine sized to the job",
+          "description": "A three-tonne excavator goes into a yard or through a narrow gate, a thirteen-tonne Komatsu onto a hectare of jungle. On a big plot the big machine costs less than the small one."
         },
         "roots": {
-          "title": "Keep the Trees You Want",
-          "description": "We mark what should stay and agree on clearing boundaries before starting, accounting for these areas during machine work."
+          "title": "Trees that stay",
+          "description": "We tape them off before work starts and keep machines clear of the trunk and roots. A tree can always be removed later; it cannot be put back."
         },
         "removal": {
-          "title": "Hauling in the Same Booking",
-          "description": "If debris needs to leave the site, we arrange loading and dump trucks. Hauling scope and costs are discussed in advance."
+          "title": "Where the cleared material goes",
+          "description": "We haul it to the landfill with our own dump trucks and tell you the number of trips in advance. Trunks and branches can stay on the plot if you want them."
         }
       },
       "seoBlock": {
@@ -518,49 +518,49 @@ useServiceSeo({
       },
       "hero": {
         "title": "เคลียร์ที่ดินบนเกาะสมุย",
-        "description": "กำจัดวัชพืช ต้นไม้ ตอไม้ และเศษวัสดุ เปิดพื้นที่สำหรับงานขั้นต่อไป พร้อมจัดขนออกหากต้องการ"
+        "description": "เคลียร์วัชพืช ต้นไม้ ต้นมะพร้าว ตอไม้ และขยะ พร้อมรื้อสิ่งปลูกสร้างเก่า ที่ดินรกขนาดทั่วไปใช้เวลาเคลียร์หนึ่งถึงสามวัน"
       },
-      "intro": "เลือกเคลียร์ทั้งแปลง เฉพาะบางส่วน หรือทางเข้าได้ ก่อนเริ่มเราจะกำหนดขอบเขต ทำเครื่องหมายต้นไม้และสิ่งที่ต้องการเก็บไว้ พร้อมตกลงว่าจะเอาอะไรออกและต้องขนออกจากพื้นที่หรือไม่",
+      "intro": "งานเคลียร์ที่ดินคือการเอาสิ่งที่ขึ้นและกองอยู่บนที่ดินซึ่งขวางการใช้งานออก ก่อนเริ่มเราจะกำหนดขอบเขตและทำเครื่องหมายต้นไม้ที่ต้องการเก็บไว้ เพราะต้นมะพร้าวหรือมะม่วงโตเต็มที่มีค่ามากกว่าเวลารถขุดที่ต้องทำงานอ้อมหนึ่งชั่วโมง ส่วนจะทำอะไรกับพื้นดินหลังเคลียร์เป็นอีกเรื่องที่ตัดสินใจแยกกัน",
       "tasks": {
-        "title": "เลือกงานที่ต้องการรวมในการเคลียร์พื้นที่",
+        "title": "สิ่งที่เราเคลียร์ออกจากที่ดิน",
         "t1": {
-          "title": "นำต้นไม้และต้นปาล์มออก",
-          "description": "นำต้นไม้ที่ตกลงไว้ออกเพื่อให้ใช้พื้นที่ตามแผน เลือกวิธีทำงานตามขนาดต้นไม้และสิ่งปลูกสร้างใกล้เคียง"
+          "title": "ต้นไม้และต้นมะพร้าว",
+          "description": "ล้มและตัดแบ่งต้นไม้และต้นมะพร้าวที่ขวางงานก่อสร้างหรือทางเข้า หากอยู่ใกล้บ้าน รั้ว หรือสายไฟ เราจะตัดลงทีละส่วน"
         },
         "t2": {
-          "title": "ขุดตอไม้และรากไม้",
-          "description": "ขุดตอไม้และรากขนาดใหญ่ในบริเวณทำงาน โดยตกลงขอบเขตตามการใช้งานที่ดินในขั้นต่อไป"
+          "title": "ตอไม้และราก",
+          "description": "ขุดตอไม้ออกพร้อมรากด้วยรถขุด ไม่ใช่แค่ตัดให้เสมอดิน ตอขนาดใหญ่ต้องใช้รถขุดห้าตันขึ้นไป"
         },
         "t3": {
-          "title": "เคลียร์วัชพืชและพื้นที่รก",
-          "description": "กำจัดพุ่มไม้ หญ้า เถาวัลย์ และพืชหนาแน่น เพื่อเปิดพื้นที่ให้เข้าถึงได้"
+          "title": "พงหญ้าและวัชพืช",
+          "description": "พุ่มไม้ เถาวัลย์ และไผ่ใช้บุ้งกี๋รถขุดเคลียร์ ส่วนหญ้าสูงบนพื้นที่โล่งใช้รถไถติดเครื่องตัดหญ้า ซึ่งเร็วและประหยัดกว่า"
         },
         "t4": {
-          "title": "รื้อโครงสร้างขนาดเล็ก",
-          "description": "นำรั้วเก่า เพิง โครงสร้างเบา และเศษสิ่งปลูกสร้างออก โดยประเมินความเป็นไปได้ก่อนเริ่มรื้อถอน"
+          "title": "สิ่งปลูกสร้างเก่า",
+          "description": "รื้อบ้านไม้และบ้านคอนกรีต เพิง รั้ว และลานคอนกรีต งานคอนกรีตใช้หัวเจาะไฮดรอลิก ไม้และเหล็กแยกกองไว้ให้ได้หากต้องการเก็บ"
         },
         "t5": {
-          "title": "รวบรวมและขนเศษวัสดุออก",
-          "description": "รวบรวมกิ่งไม้ ตอไม้ รากไม้ และเศษวัสดุ พร้อมตักขึ้นรถดั๊มและขนออกตามที่ตกลง"
+          "title": "ขยะและกองทิ้ง",
+          "description": "เก็บสิ่งที่สะสมบนที่ดินร้างมานานปี เช่น เศษวัสดุก่อสร้าง พลาสติก เฟอร์นิเจอร์เก่า สายไฟ คัดแยกแล้วตักขึ้นรถดั๊ม"
         },
         "t6": {
-          "title": "เคลียร์ทางเข้า",
-          "description": "นำพืชรกและเศษวัสดุออกตามแนวทางเข้าที่กำหนด เพื่อเปิดทางไปยังพื้นที่ทำงาน"
+          "title": "ทางเข้าและทางเดิน",
+          "description": "เปิดทางรถเข้าไปยังส่วนลึกของที่ดินหรือทางเดินบนเนิน เพื่อให้คนและเครื่องจักรเข้าถึงที่ดินได้"
         }
       },
       "included": {
-        "title": "เคลียร์พื้นที่ให้สอดคล้องกับแผนของคุณ",
+        "title": "ผลงานขึ้นอยู่กับอะไร",
         "machine": {
-          "title": "เครื่องจักรเหมาะกับพื้นที่",
-          "description": "เลือกรถขุดตามทางเข้า ความหนาแน่นของพืชและขนาดตอไม้ พร้อมคำนึงถึงพื้นที่ทำงานใกล้สิ่งปลูกสร้าง"
+          "title": "เครื่องจักรตามขนาดงาน",
+          "description": "ลานบ้านและทางเข้าแคบใช้รถขุดสามตัน ที่ดินรกหลายไร่ใช้ Komatsu สิบสามตัน บนที่ดินใหญ่ เครื่องใหญ่จะคุ้มกว่าเครื่องเล็ก"
         },
         "roots": {
-          "title": "เก็บต้นไม้ที่คุณต้องการไว้",
-          "description": "ทำเครื่องหมายสิ่งที่ต้องเก็บและตกลงแนวเขตเคลียร์ล่วงหน้า โดยคำนึงถึงบริเวณเหล่านี้ระหว่างใช้เครื่องจักร"
+          "title": "ต้นไม้ที่เก็บไว้",
+          "description": "เราผูกเทปทำเครื่องหมายก่อนเริ่มงานและไม่ให้เครื่องจักรเข้าใกล้ลำต้นและราก ต้นไม้ตัดทีหลังได้ แต่เอากลับมาไม่ได้"
         },
         "removal": {
-          "title": "สั่งขนออกในงานเดียวได้",
-          "description": "หากต้องขนเศษวัสดุออก เราจัดงานตักและรถดั๊มให้ โดยคุยเรื่องปริมาณและค่าขนส่งก่อนเริ่ม"
+          "title": "ของที่เคลียร์แล้วไปไหน",
+          "description": "เราขนไปทิ้งที่บ่อขยะด้วยรถดั๊มของเราเองและแจ้งจำนวนเที่ยวล่วงหน้า หากต้องการเก็บลำต้นและกิ่งไม้ไว้ในที่ดินก็ได้"
         }
       },
       "seoBlock": {
@@ -679,6 +679,10 @@ useServiceSeo({
       page="services/land-clearing"
     />
 
+    <ServiceProof service="land-clearing" />
+
+    <ServiceCase slug="site-clearance-bo-put-july" />
+
     <ServiceIntro :text="t('landClearing.intro')" />
 
     <ServiceIncluded
@@ -692,6 +696,19 @@ useServiceSeo({
       :items="includedItems"
     />
 
+    <ServiceProcess
+      :title="t('landClearing.process.title')"
+      :items="processItems"
+    />
+
+    <ServiceMachines />
+
+    <ServiceNote
+      :title="t('landClearing.pricing.title')"
+      :description="t('landClearing.pricing.text')"
+      icon="i-lucide-calculator"
+    />
+
     <CoreContacts
       compact
       page="services/land-clearing"
@@ -699,39 +716,22 @@ useServiceSeo({
       :name="t('landClearing.seo.title')"
     />
 
-    <ServiceProjects service="land-clearing" />
+    <ServiceProjects
+      service="land-clearing"
+      :exclude="['site-clearance-bo-put-july']"
+    />
 
-    <ServiceGallery
+    <ProjectGallery
+      class="py-14"
       :title="t('landClearing.photos.title')"
       :items="photos"
     />
 
-    <ServiceIncluded
-      :title="t('landClearing.process.title')"
-      :items="processItems"
-    />
+    <ServiceReview :index="0" />
 
-    <UAlert
-      :title="t('landClearing.pricing.title')"
-      :description="t('landClearing.pricing.text')"
-      class="mt-6"
-      variant="soft"
-      color="primary"
-      icon="i-lucide-calculator"
-    />
-
-    <UAlert
-      :title="t('landClearing.cta.title')"
-      :description="t('landClearing.cta.text')"
-      class="mt-6 mb-10 sm:mb-14"
-      variant="soft"
-      color="primary"
-      icon="i-lucide-camera"
-    />
-
-    <ServiceRelated
-      :title="t('landClearing.related.title')"
-      :items="relatedServices"
+    <CoreFAQ
+      :title="t('landClearing.faq.title')"
+      :items="faqItems"
     />
 
     <ServiceSeoBlock
@@ -739,14 +739,16 @@ useServiceSeo({
       :paragraphs="seoBlock.paragraphs"
     />
 
-    <CoreFAQ
-      :title="t('landClearing.faq.title')"
-      :items="faqItems"
+    <ServiceRelated
+      :title="t('landClearing.related.title')"
+      :items="relatedServices"
     />
 
     <CoreContacts
       page="services/land-clearing"
       location="bottom"
+      :title="t('landClearing.cta.title')"
+      :description="t('landClearing.cta.text')"
       :name="t('landClearing.seo.title')"
     />
 

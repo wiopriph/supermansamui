@@ -216,22 +216,22 @@ useServiceSeo({
       },
       "hero": {
         "title": "Земляные работы на Самуи",
-        "description": "Копаем котлованы и траншеи, перемещаем грунт, выполняем отсыпку и планировку. Можно заказать отдельный этап или комплекс работ на участке."
+        "description": "Котлованы, траншеи, отсыпка и вывоз грунта своей техникой. Берём задачу целиком: вы говорите, что должно получиться, мы решаем, какими машинами и в каком порядке."
       },
-      "intro": "Работаем на участках под дома, виллы, дороги и благоустройство. Не обязательно заранее знать, какие машины понадобятся: расскажите, что хотите сделать, — мы оценим условия, предложим порядок работ и подберём технику.",
+      "intro": "Земляные работы - общее название всего, что делается с грунтом. Если ваша задача уже понятна, выберите её ниже: у расчистки, выравнивания, дренажа и подготовки под стройку свои страницы с ценами и примерами. Если задача не укладывается в одну из них, расскажите о ней, и мы соберём состав работ сами.",
       "value": {
         "title": "Что мы берём на себя",
         "v1": {
-          "title": "Понятный объём работ",
-          "description": "Определим, что нужно сделать и какой результат вы получите. Согласуем границы работ до выхода техники."
+          "title": "Состав работ",
+          "description": "По фото и локации определяем, что нужно сделать и в каком объёме. Часто выходит, что бригада из трёх машин на три дня дешевле одного экскаватора на две недели."
         },
         "v2": {
-          "title": "Порядок выполнения",
-          "description": "Свяжем этапы между собой с учётом подъезда, рельефа и отвода воды, чтобы сократить переделки."
+          "title": "Технику и людей",
+          "description": "Одиннадцать своих машин с операторами: экскаваторы от 3 до 13 тонн, самосвалы, грузовик с краном, трактор."
         },
         "v3": {
-          "title": "Технику и перевозки",
-          "description": "Подберём машины и организуем завоз материалов и вывоз грунта в нужный момент."
+          "title": "Вывоз и завоз",
+          "description": "Лишний грунт уезжает, песок и щебень приезжают в тот день, когда они нужны, а не лежат неделю поперёк въезда."
         }
       },
       "services": {
@@ -391,22 +391,22 @@ useServiceSeo({
       },
       "hero": {
         "title": "Earthworks on Koh Samui",
-        "description": "Excavation, trenching, soil moving, backfilling and grading. Book a single task or let us coordinate several stages of work on your land."
+        "description": "Excavations, trenches, fill and spoil removal with our own machines. We take the whole task: you tell us what the result should be, we decide which machines and in what order."
       },
-      "intro": "We work on sites for houses, villas, roads and landscaping. You don’t need to know which machines to book: tell us what you want to achieve, and we’ll assess the conditions, recommend a work plan and select the equipment.",
+      "intro": "Earthworks is the general name for everything done with the ground. If your task is already clear, pick it below: clearing, leveling, drainage and site preparation each have their own page with prices and examples. If it does not fit any single one, tell us about it and we will put the scope together ourselves.",
       "value": {
-        "title": "What We Take Care Of",
+        "title": "What we take on",
         "v1": {
-          "title": "A Clear Scope",
-          "description": "We define the work and the result you can expect, agreeing on the scope before machinery arrives."
+          "title": "The scope",
+          "description": "From photos and the location we work out what needs doing and how much. Often a crew of three machines for three days costs less than one excavator for two weeks."
         },
         "v2": {
-          "title": "A Practical Work Sequence",
-          "description": "We coordinate the stages around access, terrain and water runoff to reduce rework."
+          "title": "Machines and people",
+          "description": "Eleven machines of our own with operators: excavators from 3 to 13 tonnes, dump trucks, a crane truck and a tractor."
         },
         "v3": {
-          "title": "Equipment & Hauling",
-          "description": "We select the machines and arrange material deliveries and soil removal when they are needed."
+          "title": "Haul-out and deliveries",
+          "description": "Surplus soil leaves and sand and gravel arrive on the day they are needed, instead of sitting across the entrance for a week."
         }
       },
       "services": {
@@ -566,22 +566,22 @@ useServiceSeo({
       },
       "hero": {
         "title": "งานดินบนเกาะสมุย",
-        "description": "ขุดบ่อ ขุดร่อง ย้ายดิน ถมดิน และปรับระดับ เลือกทำเฉพาะขั้นตอนที่ต้องการ หรือให้เราประสานงานหลายขั้นตอนในพื้นที่ของคุณ"
+        "description": "งานขุดบ่อ ขุดร่อง ถมดิน และขนดินออกด้วยเครื่องจักรของเราเอง เรารับงานทั้งหมด คุณบอกผลลัพธ์ที่ต้องการ เราเป็นคนเลือกเครื่องจักรและลำดับงาน"
       },
-      "intro": "รับงานสำหรับบ้าน วิลล่า ถนน และการปรับภูมิทัศน์ คุณไม่จำเป็นต้องรู้ล่วงหน้าว่าต้องใช้เครื่องจักรอะไร เพียงบอกผลลัพธ์ที่ต้องการ เราจะประเมินพื้นที่ แนะนำลำดับงาน และเลือกเครื่องจักรให้เหมาะสม",
+      "intro": "งานดินเป็นชื่อรวมของทุกอย่างที่ทำกับพื้นดิน หากงานของคุณชัดเจนแล้ว เลือกได้จากด้านล่าง งานเคลียร์ที่ ปรับระดับ ระบายน้ำ และเตรียมพื้นที่ก่อสร้างมีหน้าของตัวเองพร้อมราคาและตัวอย่าง หากงานของคุณไม่ตรงกับหน้าใดหน้าหนึ่ง เล่าให้เราฟัง แล้วเราจะจัดขอบเขตงานให้เอง",
       "value": {
-        "title": "สิ่งที่เราดูแลให้",
+        "title": "สิ่งที่เรารับผิดชอบ",
         "v1": {
-          "title": "ขอบเขตงานชัดเจน",
-          "description": "กำหนดว่าจะทำอะไรและได้ผลลัพธ์แบบไหน พร้อมตกลงขอบเขตงานก่อนนำเครื่องจักรเข้าพื้นที่"
+          "title": "ขอบเขตงาน",
+          "description": "เราประเมินจากรูปและพิกัดว่าต้องทำอะไรและมากน้อยแค่ไหน บ่อยครั้งทีมเครื่องจักรสามคันสามวันถูกกว่ารถขุดคันเดียวสองสัปดาห์"
         },
         "v2": {
-          "title": "ลำดับงานที่เหมาะสม",
-          "description": "วางลำดับแต่ละขั้นตอนโดยคำนึงถึงทางเข้า ลักษณะพื้นที่ และการระบายน้ำ เพื่อลดการแก้งานซ้ำ"
+          "title": "เครื่องจักรและคน",
+          "description": "เครื่องจักรของเราเองสิบเอ็ดคันพร้อมคนขับ ได้แก่รถขุด 3 ถึง 13 ตัน รถดั๊ม รถบรรทุกติดเครน และรถไถ"
         },
         "v3": {
-          "title": "เครื่องจักรและขนส่ง",
-          "description": "เลือกเครื่องจักร พร้อมจัดส่งวัสดุและขนดินออกให้สอดคล้องกับช่วงเวลาที่ต้องใช้งาน"
+          "title": "ขนออกและขนเข้า",
+          "description": "ดินส่วนเกินถูกขนออก ทรายและหินมาถึงในวันที่ต้องใช้ ไม่ใช่กองขวางทางเข้าเป็นสัปดาห์"
         }
       },
       "services": {
@@ -732,12 +732,9 @@ useServiceSeo({
       page="services/earthworks"
     />
 
-    <ServiceIntro :text="t('earthworks.intro')" />
+    <ServiceProof service="earthworks" />
 
-    <ServiceIncluded
-      :title="t('earthworks.value.title')"
-      :items="valueItems"
-    />
+    <ServiceIntro :text="t('earthworks.intro')" />
 
     <ServiceRelated
       :title="t('earthworks.services.title')"
@@ -745,39 +742,60 @@ useServiceSeo({
       :items="serviceHubItems"
     />
 
-    <section class="py-10 space-y-6 border-b border-default">
-      <p class="text-base leading-7 text-toned">
+    <section class="py-8">
+      <p class="text-base leading-7 text-muted">
         {{ t('earthworks.services.linksText.prefix') }}
         <NuxtLink
           :to="localePath({ name: 'services-land-clearing' })"
-          class="font-medium text-primary hover:underline"
+          class="font-medium text-highlighted underline decoration-primary decoration-2 underline-offset-4 hover:text-primary"
         >
           {{ t('earthworks.services.linksText.landClearing') }}
         </NuxtLink>
         ,
         <NuxtLink
           :to="localePath({ name: 'services-land-leveling' })"
-          class="font-medium text-primary hover:underline"
+          class="font-medium text-highlighted underline decoration-primary decoration-2 underline-offset-4 hover:text-primary"
         >
           {{ t('earthworks.services.linksText.landLeveling') }}
         </NuxtLink>
         ,
         <NuxtLink
           :to="localePath({ name: 'services-drainage' })"
-          class="font-medium text-primary hover:underline"
+          class="font-medium text-highlighted underline decoration-primary decoration-2 underline-offset-4 hover:text-primary"
         >
           {{ t('earthworks.services.linksText.drainage') }}
         </NuxtLink>
         ,
         <NuxtLink
           :to="localePath({ name: 'services-site-preparation' })"
-          class="font-medium text-primary hover:underline"
+          class="font-medium text-highlighted underline decoration-primary decoration-2 underline-offset-4 hover:text-primary"
         >
           {{ t('earthworks.services.linksText.sitePreparation') }}
         </NuxtLink>
         {{ t('earthworks.services.linksText.suffix') }}
       </p>
     </section>
+
+    <ServiceBeforeAfter
+      :title="t('earthworks.beforeAfter.title')"
+      :items="beforeAfterItems"
+    />
+
+    <ServiceIncluded
+      :title="t('earthworks.value.title')"
+      :items="valueItems"
+    />
+
+    <ServiceProcess
+      :title="t('earthworks.process.title')"
+      :items="processItems"
+    />
+
+    <ServiceNote
+      :title="t('earthworks.pricing.title')"
+      :description="t('earthworks.pricing.text')"
+      icon="i-lucide-calculator"
+    />
 
     <CoreContacts
       compact
@@ -786,39 +804,18 @@ useServiceSeo({
       :name="t('earthworks.seo.title')"
     />
 
-    <ServiceBeforeAfter
-      :title="t('earthworks.beforeAfter.title')"
-      :items="beforeAfterItems"
-    />
-
-    <ServiceIncluded
-      :title="t('earthworks.process.title')"
-      :items="processItems"
-    />
-
     <ServiceIncluded
       :title="t('earthworks.included.title')"
       tone="muted"
       :items="includedItems"
     />
 
-    <UAlert
-      :title="t('earthworks.pricing.title')"
-      :description="t('earthworks.pricing.text')"
-      class="mt-6"
-      variant="soft"
-      color="primary"
-      icon="i-lucide-calculator"
+    <ServiceProjects
+      service="earthworks"
+      :exclude="beforeAfterItems.map(item => item.slug)"
     />
 
-    <UAlert
-      :title="t('earthworks.cta.title')"
-      :description="t('earthworks.cta.text')"
-      class="mt-6"
-      variant="soft"
-      color="primary"
-      icon="i-lucide-camera"
-    />
+    <ServiceReview :index="0" />
 
     <ServiceSeoBlock
       :title="areasBlock.title"
@@ -826,21 +823,21 @@ useServiceSeo({
       :tags="areasBlock.items"
     />
 
-    <ServiceSeoBlock
-      :title="seoBlock.title"
-      :paragraphs="seoBlock.paragraphs"
-    />
-
-    <ServiceProjects service="earthworks" />
-
     <CoreFAQ
       :title="t('earthworks.faq.title')"
       :items="faqItems"
     />
 
+    <ServiceSeoBlock
+      :title="seoBlock.title"
+      :paragraphs="seoBlock.paragraphs"
+    />
+
     <CoreContacts
       page="services/earthworks"
       location="bottom"
+      :title="t('earthworks.cta.title')"
+      :description="t('earthworks.cta.text')"
       :name="t('earthworks.seo.title')"
     />
 

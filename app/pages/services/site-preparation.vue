@@ -178,49 +178,49 @@ useServiceSeo({
       },
       "hero": {
         "title": "Подготовка участка под строительство на Самуи",
-        "description": "Готовим площадку к началу стройки: подъезд для техники, место под здание и зоны для работы и хранения материалов. Подбираем этапы с учётом вашего проекта."
+        "description": "Доводим участок до состояния, когда строители могут зайти и работать: подъезд для грузовиков, площадка под дом, ямы под фундамент, место для материалов."
       },
-      "intro": "Оценим участок, изучим план строительства и подскажем, с чего начать. Определим объём подготовки, подберём технику и пропишем стоимость и условия до начала работ. Можно заказать всю подготовку или отдельный этап.",
+      "intro": "Подготовка под стройку - это не отдельная работа, а порядок работ. Сначала убрать лишнее, потом сделать уровни, потом въезд и фундаментные ямы. Мы ведём эту цепочку одной бригадой и одной сметой, поэтому она занимает дни, а не недели.",
       "tasks": {
-        "title": "Какие работы могут понадобиться",
+        "title": "Из чего состоит подготовка",
         "t1": {
-          "title": "Оценка участка и проекта",
-          "description": "Уточняем расположение здания, границы работ и требования строителей. Проверяем подъезд и условия для техники."
+          "title": "Разбор участка с проектом",
+          "description": "Смотрим план дома, границы и требования вашего строителя. Определяем, что из подготовки действительно нужно, а что можно не делать."
         },
         "t2": {
-          "title": "Освобождение зоны строительства",
-          "description": "Убираем растительность, пни и мусор в согласованных границах. Заранее отмечаем, что нужно сохранить."
+          "title": "Пятно застройки",
+          "description": "Освобождаем и выводим в нужный уровень место под дом. Остальной участок трогаем только там, где это нужно для стройки."
         },
         "t3": {
-          "title": "Рабочие площадки",
-          "description": "Готовим место под здание, площадки для техники и хранения материалов по согласованным уровням и плану."
+          "title": "Ямы и котлован под фундамент",
+          "description": "Копаем по разметке строителей: ямы под столбы, ленты, котлован под цоколь. На склонах и в тесных местах работаем мини-экскаватором."
         },
         "t4": {
-          "title": "Отвод воды на время стройки",
-          "description": "Уточняем, куда будет уходить дождевая вода. Определяем нужные канавы, трубы и порядок их устройства."
+          "title": "Подъезд для стройтехники",
+          "description": "Расширяем и укрепляем въезд под бетоновозы и грузовики с материалами, делаем место для разворота, чтобы машины не застревали в первый же дождь."
         },
         "t5": {
-          "title": "Подъезд и движение по участку",
-          "description": "Готовим въезд и проезды с учётом машин, которые будут работать на объекте, мест разгрузки и разворота."
+          "title": "Площадки для материалов",
+          "description": "Готовим ровное твёрдое место под арматуру, блоки, песок и бытовку - так, чтобы оно не перекрыло проезд и не оказалось на месте будущего бассейна."
         },
         "t6": {
-          "title": "Доставка и вывоз",
-          "description": "Организуем доставку грунта, песка и щебня, вывоз лишнего грунта и мусора в нужной последовательности."
+          "title": "Техника на время стройки",
+          "description": "Можем остаться с объектом и после подготовки: возим материалы, вывозим грунт и копаем по мере того, как движется стройка."
         }
       },
       "included": {
-        "title": "Что даёт подготовка по плану",
+        "title": "Почему это один заказ, а не пять",
         "build": {
-          "title": "Удобный старт для строителей",
-          "description": "Подъезд, разгрузку и размещение материалов продумываем до приезда строительной команды."
+          "title": "Один ответственный",
+          "description": "Экскаваторы, самосвалы и операторы наши. Не нужно стыковать трёх подрядчиков и выяснять, кто из них задержал остальных."
         },
         "sequence": {
-          "title": "Согласованный порядок работ",
-          "description": "Подстраиваем подготовку под этапы стройки, чтобы не перекрыть проезд и не занять нужные рабочие зоны."
+          "title": "Правильный порядок",
+          "description": "Каждая машина заходит на участок один раз и в свой момент. Переделки появляются, когда въезд отсыпали раньше, чем вывезли грунт."
         },
         "team": {
-          "title": "Одна команда на подготовку",
-          "description": "Координируем работу экскаваторов и самосвалов, доставку материалов и вывоз с участка."
+          "title": "Сдача строителю",
+          "description": "Результат принимает ваш прораб или инженер: отметки, размеры ям и проезд сверяем с ним до того, как техника уедет."
         }
       },
       "seoBlock": {
@@ -346,49 +346,49 @@ useServiceSeo({
       },
       "hero": {
         "title": "Construction site preparation on Koh Samui",
-        "description": "Prepare for the start of construction with machinery access, a building area and space to work and store materials. We plan the stages your project needs."
+        "description": "We get a plot to the point where builders can move in and work: truck access, a platform for the house, foundation pits and room for materials."
       },
-      "intro": "We assess your land, review your construction plans and suggest where to start. We define the scope, select the machinery and set out prices and terms before work begins. Book the full preparation or an individual stage.",
+      "intro": "Preparing a plot for construction is not one job but a sequence of jobs. First clear what is in the way, then set the levels, then build the access and dig for foundations. We run that chain with one crew and one quote, which is why it takes days rather than weeks.",
       "tasks": {
-        "title": "Work your site may need",
+        "title": "What site preparation consists of",
         "t1": {
-          "title": "Site and project assessment",
-          "description": "We confirm the building location, work boundaries and builder requirements, then check access and machinery constraints."
+          "title": "Going through the plot with the plan",
+          "description": "We go through the house plan, the boundaries and your builder's requirements, and work out which preparation is really needed and which can be skipped."
         },
         "t2": {
-          "title": "Clearing the construction area",
-          "description": "We remove vegetation, stumps and debris within the marked boundaries, marking what needs to stay before work starts."
+          "title": "The building footprint",
+          "description": "We clear the footprint of the house and bring it to the required level. The rest of the plot is touched only where the build needs it."
         },
         "t3": {
-          "title": "Work areas",
-          "description": "We prepare the building area and space for machinery and materials to the layout and levels in your plan."
+          "title": "Foundation pits and excavation",
+          "description": "We dig to the builders' setting-out: pad footings, strip trenches, a basement excavation. On slopes and in tight spots we use a mini excavator."
         },
         "t4": {
-          "title": "Water runoff during construction",
-          "description": "We check where rainwater will go and plan any channels or pipes needed and when to install them."
+          "title": "Access for construction traffic",
+          "description": "We widen and firm up the entrance for concrete mixers and delivery trucks and make room to turn, so vehicles do not bog down in the first rain."
         },
         "t5": {
-          "title": "Access and movement on site",
-          "description": "We prepare entrances and routes around the vehicles using the site, with space for unloading and turning."
+          "title": "Laydown areas",
+          "description": "We prepare firm, level ground for rebar, blocks, sand and a site cabin - placed so it does not block the access or sit where the pool will go."
         },
         "t6": {
-          "title": "Delivery and removal",
-          "description": "We coordinate soil, sand and gravel deliveries, plus surplus soil and debris removal, around the work sequence."
+          "title": "Machines during the build",
+          "description": "We can stay with the site after preparation: delivering materials, hauling soil and digging as the build moves on."
         }
       },
       "included": {
-        "title": "Why plan site preparation",
+        "title": "Why this is one order, not five",
         "build": {
-          "title": "An easier start for your builders",
-          "description": "Access, unloading and material storage are planned before the construction team arrives."
+          "title": "One party responsible",
+          "description": "The excavators, dump trucks and operators are ours. You do not have to line up three contractors and work out which of them held up the rest."
         },
         "sequence": {
-          "title": "A clear work sequence",
-          "description": "We coordinate preparation with construction stages to keep access routes and work areas available."
+          "title": "The right order",
+          "description": "Each machine comes onto the plot once, at the right moment. Rework happens when the driveway is surfaced before the spoil has been hauled out."
         },
         "team": {
-          "title": "One team for preparation",
-          "description": "We coordinate excavators, dump trucks, material deliveries and removal from the site."
+          "title": "Handover to the builder",
+          "description": "Your foreman or engineer signs off the result: we check levels, pit sizes and access with them before the machines leave."
         }
       },
       "seoBlock": {
@@ -514,49 +514,49 @@ useServiceSeo({
       },
       "hero": {
         "title": "เตรียมพื้นที่ก่อสร้างบนเกาะสมุย",
-        "description": "เตรียมทางเข้าเครื่องจักร พื้นที่ตัวอาคาร พื้นที่ทำงานและวางวัสดุก่อนเริ่มก่อสร้าง กำหนดขั้นตอนที่จำเป็นให้เหมาะกับโครงการของคุณ"
+        "description": "เตรียมที่ดินให้ถึงขั้นที่ผู้รับเหมาเข้าทำงานได้ทันที มีทางรถบรรทุกเข้า ลานสำหรับตัวบ้าน หลุมฐานราก และพื้นที่กองวัสดุ"
       },
-      "intro": "เราประเมินพื้นที่ ดูแผนก่อสร้าง และแนะนำว่าควรเริ่มจากอะไร กำหนดขอบเขตงาน เลือกเครื่องจักร พร้อมระบุราคาและเงื่อนไขก่อนเริ่มงาน เลือกได้ทั้งการเตรียมพื้นที่ทั้งหมดหรือเฉพาะบางขั้นตอน",
+      "intro": "การเตรียมที่ดินเพื่อก่อสร้างไม่ใช่งานเดียว แต่เป็นลำดับของหลายงาน เริ่มจากเอาสิ่งกีดขวางออก ปรับระดับ ทำทางเข้า แล้วขุดฐานราก เราดูแลทั้งลำดับด้วยทีมเดียวและใบเสนอราคาเดียว งานจึงใช้เวลาเป็นวัน ไม่ใช่เป็นสัปดาห์",
       "tasks": {
-        "title": "งานที่อาจจำเป็นสำหรับพื้นที่ของคุณ",
+        "title": "งานเตรียมพื้นที่ประกอบด้วยอะไร",
         "t1": {
-          "title": "ประเมินพื้นที่และโครงการ",
-          "description": "ตรวจสอบตำแหน่งอาคาร ขอบเขตงาน และข้อกำหนดของผู้รับเหมา พร้อมดูทางเข้าและข้อจำกัดในการใช้เครื่องจักร"
+          "title": "ดูที่ดินคู่กับแบบ",
+          "description": "ดูแบบบ้าน แนวเขต และข้อกำหนดของผู้รับเหมา แล้วสรุปว่างานเตรียมส่วนไหนจำเป็นจริง และส่วนไหนไม่ต้องทำ"
         },
         "t2": {
-          "title": "เคลียร์บริเวณก่อสร้าง",
-          "description": "กำจัดพืช ตอไม้ และเศษวัสดุภายในขอบเขตที่กำหนด โดยทำเครื่องหมายสิ่งที่ต้องเก็บไว้ก่อนเริ่มงาน"
+          "title": "พื้นที่ตัวอาคาร",
+          "description": "เคลียร์และปรับระดับเฉพาะบริเวณที่จะสร้างบ้าน ส่วนอื่นของที่ดินแตะเท่าที่งานก่อสร้างจำเป็น"
         },
         "t3": {
-          "title": "เตรียมพื้นที่ทำงาน",
-          "description": "เตรียมบริเวณตัวอาคาร พื้นที่เครื่องจักร และจุดวางวัสดุตามผังและระดับที่กำหนด"
+          "title": "หลุมและบ่อฐานราก",
+          "description": "ขุดตามแนวที่ผู้รับเหมาวางผังไว้ ทั้งหลุมเสา ร่องฐานแผ่ และบ่อชั้นใต้ดิน บนเนินและในที่แคบเราใช้รถขุดเล็ก"
         },
         "t4": {
-          "title": "ทางระบายน้ำระหว่างก่อสร้าง",
-          "description": "ตรวจสอบจุดระบายน้ำฝนออกจากพื้นที่ วางแผนงานร่องระบายน้ำหรือท่อที่จำเป็นและลำดับการติดตั้ง"
+          "title": "ทางเข้าสำหรับรถก่อสร้าง",
+          "description": "ขยายและเสริมทางเข้าให้รถโม่ปูนและรถส่งวัสดุเข้าได้ พร้อมทำที่กลับรถ เพื่อไม่ให้รถติดหล่มตั้งแต่ฝนแรก"
         },
         "t5": {
-          "title": "ทางเข้าและทางสัญจรในไซต์",
-          "description": "เตรียมทางเข้าและทางวิ่งให้เหมาะกับรถที่จะใช้งาน รวมถึงจุดลงวัสดุและพื้นที่กลับรถ"
+          "title": "ลานกองวัสดุ",
+          "description": "เตรียมพื้นที่เรียบและแน่นสำหรับกองเหล็ก อิฐบล็อก ทราย และตู้สำนักงาน โดยไม่ขวางทางเข้าและไม่ทับตำแหน่งสระในอนาคต"
         },
         "t6": {
-          "title": "ส่งวัสดุและขนออก",
-          "description": "จัดส่งดิน ทราย และหิน พร้อมขนดินส่วนเกินและเศษวัสดุออกให้สอดคล้องกับลำดับงาน"
+          "title": "เครื่องจักรระหว่างก่อสร้าง",
+          "description": "เราอยู่กับไซต์ต่อได้หลังเตรียมพื้นที่เสร็จ ทั้งส่งวัสดุ ขนดิน และขุดตามความคืบหน้าของงานก่อสร้าง"
         }
       },
       "included": {
-        "title": "เตรียมพื้นที่ตามแผนช่วยอะไรบ้าง",
+        "title": "ทำไมจึงเป็นงานเดียว ไม่ใช่ห้างาน",
         "build": {
-          "title": "ทีมก่อสร้างเริ่มงานสะดวกขึ้น",
-          "description": "วางแผนทางเข้า จุดลงวัสดุ และพื้นที่จัดเก็บก่อนทีมก่อสร้างเข้าหน้างาน"
+          "title": "ผู้รับผิดชอบรายเดียว",
+          "description": "รถขุด รถดั๊ม และคนขับเป็นของเราเอง คุณไม่ต้องประสานผู้รับเหมาสามรายและหาว่าใครทำให้งานล่าช้า"
         },
         "sequence": {
-          "title": "ลำดับงานชัดเจน",
-          "description": "ประสานงานเตรียมพื้นที่กับขั้นตอนก่อสร้าง เพื่อให้ทางเข้าและพื้นที่ทำงานยังใช้งานได้"
+          "title": "ลำดับงานที่ถูกต้อง",
+          "description": "เครื่องจักรแต่ละคันเข้าหน้างานครั้งเดียวในจังหวะที่เหมาะ งานแก้เกิดขึ้นเมื่อทำผิวทางเข้าก่อนขนดินออก"
         },
         "team": {
-          "title": "ทีมเดียวดูแลงานเตรียมพื้นที่",
-          "description": "ประสานรถขุด รถดั๊มพ์ การส่งวัสดุ และการขนออกจากไซต์ให้ทำงานต่อเนื่องกัน"
+          "title": "ส่งมอบให้ผู้รับเหมา",
+          "description": "โฟร์แมนหรือวิศวกรของคุณเป็นผู้ตรวจรับงาน เราตรวจระดับ ขนาดหลุม และทางเข้าร่วมกันก่อนเครื่องจักรออกจากไซต์"
         }
       },
       "seoBlock": {
@@ -675,6 +675,10 @@ useServiceSeo({
       page="services/site-preparation"
     />
 
+    <ServiceProof service="site-preparation" />
+
+    <ServiceCase slug="lamai-demolition-and-land-clearing" />
+
     <ServiceIntro :text="t('sitePreparation.intro')" />
 
     <ServiceIncluded
@@ -688,6 +692,18 @@ useServiceSeo({
       :items="includedItems"
     />
 
+    <ServiceProcess
+      :title="t('sitePreparation.process.title')"
+      :items="processItems"
+    />
+
+    <ServiceMachines />
+
+    <ServiceNote
+      :title="t('sitePreparation.pricing.title')"
+      :description="t('sitePreparation.pricing.text')"
+      icon="i-lucide-calculator"
+    />
 
     <CoreContacts
       compact
@@ -696,39 +712,22 @@ useServiceSeo({
       :name="t('sitePreparation.seo.title')"
     />
 
-    <ServiceProjects service="site-preparation" />
+    <ServiceProjects
+      service="site-preparation"
+      :exclude="['lamai-demolition-and-land-clearing']"
+    />
 
-    <ServiceGallery
+    <ProjectGallery
+      class="py-14"
       :title="t('sitePreparation.photos.title')"
       :items="photos"
     />
 
-    <ServiceIncluded
-      :title="t('sitePreparation.process.title')"
-      :items="processItems"
-    />
+    <ServiceReview :index="0" />
 
-    <UAlert
-      :title="t('sitePreparation.pricing.title')"
-      :description="t('sitePreparation.pricing.text')"
-      class="mt-6"
-      variant="soft"
-      color="primary"
-      icon="i-lucide-calculator"
-    />
-
-    <UAlert
-      :title="t('sitePreparation.cta.title')"
-      :description="t('sitePreparation.cta.text')"
-      class="mt-6 mb-10 sm:mb-14"
-      variant="soft"
-      color="primary"
-      icon="i-lucide-camera"
-    />
-
-    <ServiceRelated
-      :title="t('sitePreparation.related.title')"
-      :items="relatedServices"
+    <CoreFAQ
+      :title="t('sitePreparation.faq.title')"
+      :items="faqItems"
     />
 
     <ServiceSeoBlock
@@ -736,14 +735,16 @@ useServiceSeo({
       :paragraphs="seoBlock.paragraphs"
     />
 
-    <CoreFAQ
-      :title="t('sitePreparation.faq.title')"
-      :items="faqItems"
+    <ServiceRelated
+      :title="t('sitePreparation.related.title')"
+      :items="relatedServices"
     />
 
     <CoreContacts
       page="services/site-preparation"
       location="bottom"
+      :title="t('sitePreparation.cta.title')"
+      :description="t('sitePreparation.cta.text')"
       :name="t('sitePreparation.seo.title')"
     />
 

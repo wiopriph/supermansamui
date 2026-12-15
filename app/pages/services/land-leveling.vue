@@ -179,49 +179,49 @@ useServiceSeo({
       },
       "hero": {
         "title": "Выравнивание участка на Самуи",
-        "description": "Срезаем возвышенности, подсыпаем низины и формируем площадки с нужными уровнями и уклонами. Планируем рельеф под дом, дорогу, парковку или сад."
+        "description": "Срезаем бугры, засыпаем низины, поднимаем уровень участка и делаем террасы на склоне. Работаем по отметкам вашего проекта или предлагаем свои."
       },
-      "intro": "Работаем по согласованным высотам и границам. До начала определим, где снять или добавить грунт, можно ли использовать его на участке и нужны ли завоз и вывоз. На Самуи почти все участки с уклоном, поэтому обычно речь о террасах и переходах между ними, а не об одной плоскости.",
+      "intro": "На Самуи почти нет ровных участков, поэтому выравнивание здесь - это решение, сколько площадок сделать и на каких высотах. Главный вопрос в цене - хватит ли своего грунта. Если срезанное с верхней части ложится в нижнюю, платить за завоз не нужно.",
       "tasks": {
-        "title": "Какие работы выполняем",
+        "title": "Что делаем с рельефом",
         "t1": {
-          "title": "Планировка рельефа",
-          "description": "Формируем рабочие зоны на согласованных высотах, переходы между ними и отдельные площадки на склоне."
+          "title": "Срезка бугров и насыпей",
+          "description": "Снимаем возвышенности, старые отвалы и кучи песка. Грунт перекладываем в низкие места участка, лишнее вывозим."
         },
         "t2": {
-          "title": "Срезка возвышенностей",
-          "description": "Снимаем лишний грунт в высоких местах. Перемещаем его в нужные зоны или организуем вывоз."
+          "title": "Подсыпка низин",
+          "description": "Засыпаем ямы и впадины слоями и разравниваем каждый слой, а не сваливаем весь грунт одной кучей в низину."
         },
         "t3": {
-          "title": "Подсыпка низин",
-          "description": "Заполняем понижения и поднимаем уровень земли. Используем подходящий грунт с участка или завозим материал."
+          "title": "Подъём уровня участка",
+          "description": "Поднимаем весь участок завозным грунтом, если он ниже дороги или соседей и после дождя превращается в лужу."
         },
         "t4": {
-          "title": "Площадка под строительство",
-          "description": "Выравниваем зону будущего дома, виллы или постройки по согласованному плану и высотным отметкам."
+          "title": "Террасы на склоне",
+          "description": "Делим склон на площадки разной высоты с откосами между ними: под дом, парковку и сад."
         },
         "t5": {
-          "title": "Подъезд и парковка",
-          "description": "Планируем поверхность проезда, въезда и парковочной зоны с учётом нужных высот и уклонов."
+          "title": "Чистовая планировка",
+          "description": "Доводим поверхность трактором с отвалом после черновых работ экскаватора. Получается ровная площадка под разметку, газон или отсыпку щебнем."
         },
         "t6": {
-          "title": "Формирование уклонов",
-          "description": "Придаём поверхности уклон в нужном направлении, чтобы дождевая вода уходила к канавам, а не к дому."
+          "title": "Уклон поверхности",
+          "description": "Площадку делаем не в ноль, а с небольшим наклоном от дома к краю участка, чтобы вода после ливня не стояла на поверхности."
         }
       },
       "included": {
-        "title": "Что учитываем при планировке",
+        "title": "Что решаем до начала работ",
         "levels": {
-          "title": "Связь между уровнями",
-          "description": "Связываем высоты площадки, подъезда и соседних зон, чтобы они соответствовали дальнейшим планам на участок."
+          "title": "Высоты площадок",
+          "description": "Привязываем уровни к дороге, въезду и соседним участкам. Если есть проект с отметками, работаем по нему."
         },
         "slope": {
-          "title": "Направление стока воды",
-          "description": "Учитываем, куда уходит дождевой сток и как новые уровни повлияют на его движение. При необходимости обсудим дренаж."
+          "title": "Куда пойдёт вода",
+          "description": "Новые уровни меняют сток. Проверяем, что вода не уйдёт к дому или соседям; если нужны канавы и трубы, это уже дренаж, считаем его отдельно."
         },
         "material": {
-          "title": "Использование грунта",
-          "description": "Оценим, какой грунт можно переместить внутри участка и сколько потребуется завезти или вывезти."
+          "title": "Баланс грунта",
+          "description": "Считаем, сколько срезать и сколько подсыпать. Число рейсов завозного грунта называем до начала, а не по факту."
         }
       },
       "seoBlock": {
@@ -295,8 +295,8 @@ useServiceSeo({
           "answer": "Участок под один дом обычно выравниваем за день-два. Площадку под несколько вилл в Бо Пут сделали за несколько дней бригадой из экскаватора, самосвала и трактора, хотя клиент планировал арендовать один экскаватор на две недели: связка машин работает быстрее и выходит дешевле."
         },
         "q6": {
-          "question": "Когда планировать дренаж — до или после выравнивания?",
-          "answer": "Уровни земли и отвод воды лучше согласовать до начала работ. Последовательность выполнения зависит от участка и выбранной системы. Так можно заранее определить места канав, труб и нужные уклоны."
+          "question": "Можно ли поднять уровень всего участка?",
+          "answer": "Да. Завозим грунт самосвалами, раскладываем слоями и разравниваем. Сколько рейсов нужно, считаем по площади и высоте подъёма: например, участок около 500 м² с небольшим подъёмом занимает порядка 20 рейсов."
         }
       },
       "photos": {
@@ -347,49 +347,49 @@ useServiceSeo({
       },
       "hero": {
         "title": "Land Leveling & Grading on Koh Samui",
-        "description": "We cut high spots, fill low areas and shape platforms to the required levels and slopes. Grading for houses, roads, parking areas and gardens."
+        "description": "We cut down high ground, fill low spots, raise the level of a plot and build terraces on slopes. We work to the levels in your design or propose our own."
       },
-      "intro": "We work to agreed elevations and boundaries. Before starting, we identify where to cut or fill, whether soil can be reused on site and what needs bringing in or hauling away. Almost every plot on Samui slopes, so the job is usually terraces and transitions between them rather than one flat plane.",
+      "intro": "Almost no plot on Koh Samui is flat, so leveling here means deciding how many platforms to build and at what heights. The main cost question is whether the plot has enough soil of its own. If what we cut from the top fills the bottom, you do not pay for imported fill.",
       "tasks": {
-        "title": "Grading Work We Carry Out",
+        "title": "What we do with the ground",
         "t1": {
-          "title": "Land Grading",
-          "description": "Shaping work areas at the set elevations, transitions between them and separate platforms on sloping land."
+          "title": "Cutting high ground",
+          "description": "We take down mounds, old spoil heaps and piles of sand. The soil goes into the low parts of the plot and the surplus is hauled away."
         },
         "t2": {
-          "title": "Cutting High Spots",
-          "description": "Removing surplus soil from high areas and moving it where needed on site or arranging removal."
+          "title": "Filling low spots",
+          "description": "We fill holes and hollows in layers and spread each one, rather than tipping all the soil into the low spot in one heap."
         },
         "t3": {
-          "title": "Filling Low Areas",
-          "description": "Filling depressions and raising ground levels with suitable soil from the site or imported material."
+          "title": "Raising the plot level",
+          "description": "We raise the whole plot with imported fill when it sits below the road or the neighbours and turns into a pond after rain."
         },
         "t4": {
-          "title": "Building Platforms",
-          "description": "Grading the area for a future house, villa or other structure to the plan and elevations."
+          "title": "Terraces on a slope",
+          "description": "We split a slope into platforms at different heights with batters between them: for the house, the parking and the garden."
         },
         "t5": {
-          "title": "Access & Parking Areas",
-          "description": "Grading driveways, entrances and parking areas to the required heights and slopes."
+          "title": "Final grading",
+          "description": "After the excavator has done the rough work, our tractor with a blade finishes the surface: an even platform ready for setting out, turf or gravel."
         },
         "t6": {
-          "title": "Slope Shaping",
-          "description": "Shaping surface slopes in the required direction, taking existing water runoff routes into account."
+          "title": "Surface fall",
+          "description": "A platform is never dead level: we give it a slight fall away from the house towards the edge of the plot so rainwater does not sit on the surface."
         }
       },
       "included": {
-        "title": "What we consider when grading",
+        "title": "What we settle before starting",
         "levels": {
-          "title": "How levels connect",
-          "description": "We match platform, access and adjacent ground levels so they fit your plans for the land."
+          "title": "Platform heights",
+          "description": "Levels are tied to the road, the entrance and the neighbouring plots. If you have a design with levels, we follow it."
         },
         "slope": {
-          "title": "Water runoff routes",
-          "description": "We consider where rainwater flows and how new levels will affect it, discussing drainage work where needed."
+          "title": "Where the water will go",
+          "description": "New levels change the run-off. We check the water will not head for the house or the neighbours; if ditches and pipes are needed, that is drainage and is priced separately."
         },
         "material": {
-          "title": "Use of existing soil",
-          "description": "We assess which soil can be moved within the site and how much material needs bringing in or hauling away."
+          "title": "Cut and fill balance",
+          "description": "We work out how much to cut and how much to fill. You get the number of truckloads of imported soil before we start, not afterwards."
         }
       },
       "seoBlock": {
@@ -463,8 +463,8 @@ useServiceSeo({
           "answer": "A plot for a single house usually takes a day or two. A platform for several villas in Bo Put took a few days with an excavator, dump truck and tractor crew, although the client had planned to rent a single excavator for two weeks: a crew works faster and comes out cheaper."
         },
         "q6": {
-          "question": "Should drainage be planned before or after leveling?",
-          "answer": "Ground levels and water runoff are best planned before work begins. The work sequence depends on the site and drainage system. This allows ditch and pipe locations and the required slopes to be defined in advance."
+          "question": "Can you raise the level of the whole plot?",
+          "answer": "Yes. We bring fill in by dump truck, spread it in layers and grade it. The number of loads comes from the area and the height: a plot of about 500 m² with a modest lift takes around 20 truckloads, for example."
         }
       },
       "photos": {
@@ -515,49 +515,49 @@ useServiceSeo({
       },
       "hero": {
         "title": "ปรับระดับที่ดินบนเกาะสมุย",
-        "description": "ตัดดินส่วนสูง ถมพื้นที่ต่ำ และทำลานให้ได้ระดับและความลาดเอียงที่ต้องการ ปรับพื้นที่สำหรับบ้าน ถนน ที่จอดรถ หรือสวน"
+        "description": "ตัดเนิน ถมที่ต่ำ ยกระดับที่ดิน และทำขั้นบันไดบนพื้นที่ลาดชัน ทำตามระดับในแบบของคุณหรือเสนอระดับที่เหมาะสมให้"
       },
-      "intro": "ทำงานตามระดับและแนวเขตที่ตกลง ก่อนเริ่มจะกำหนดจุดตัดและถม พิจารณาว่าดินเดิมใช้ต่อในพื้นที่ได้หรือไม่ และต้องขนเข้าหรือขนออกเท่าไร จากนั้นเลือกเครื่องจักรและประเมินราคา ที่ดินบนเกาะสมุยส่วนใหญ่มีความลาดเอียง งานจึงมักเป็นการทำลานเป็นชั้นและทางเชื่อมระหว่างชั้น ไม่ใช่พื้นเรียบผืนเดียว",
+      "intro": "ที่ดินบนเกาะสมุยแทบไม่มีแปลงไหนเรียบ งานปรับระดับจึงเป็นการตัดสินใจว่าจะทำลานกี่ระดับและสูงเท่าไร คำถามหลักเรื่องราคาคือดินในแปลงพอหรือไม่ ถ้าดินที่ตัดจากด้านบนถมด้านล่างได้พอดี ก็ไม่ต้องจ่ายค่าดินถมจากข้างนอก",
       "tasks": {
-        "title": "งานปรับพื้นที่ที่เรารับทำ",
+        "title": "งานปรับระดับที่เราทำ",
         "t1": {
-          "title": "ปรับรูปแบบพื้นที่",
-          "description": "ทำพื้นที่ใช้งานตามระดับที่กำหนด เชื่อมต่อแต่ละระดับ และแบ่งลานบนพื้นที่ลาดชัน"
+          "title": "ตัดเนินและกองดิน",
+          "description": "ตัดเนิน กองดินเก่า และกองทราย นำดินไปถมส่วนที่ต่ำของแปลง ส่วนที่เหลือขนออก"
         },
         "t2": {
-          "title": "ตัดดินส่วนสูง",
-          "description": "ตักดินส่วนเกินในบริเวณที่สูง แล้วย้ายไปจุดที่ต้องการหรือจัดขนออก"
+          "title": "ถมที่ต่ำ",
+          "description": "ถมหลุมและแอ่งเป็นชั้นและเกลี่ยทีละชั้น ไม่ใช่เทดินทั้งหมดลงที่ต่ำเป็นกองเดียว"
         },
         "t3": {
-          "title": "ถมพื้นที่ต่ำ",
-          "description": "เติมจุดต่ำและยกระดับดิน โดยใช้ดินเดิมที่เหมาะสมหรือนำวัสดุเข้ามาเพิ่ม"
+          "title": "ยกระดับที่ดิน",
+          "description": "ยกระดับทั้งแปลงด้วยดินถมเมื่อที่ดินต่ำกว่าถนนหรือแปลงข้างเคียงและกลายเป็นแอ่งน้ำหลังฝนตก"
         },
         "t4": {
-          "title": "ปรับพื้นที่สำหรับสิ่งปลูกสร้าง",
-          "description": "ปรับบริเวณที่จะสร้างบ้าน วิลล่า หรืออาคารตามแผนและระดับความสูงที่กำหนด"
+          "title": "ขั้นบันไดบนเนิน",
+          "description": "แบ่งพื้นที่ลาดชันเป็นลานหลายระดับพร้อมลาดคันดินระหว่างชั้น สำหรับตัวบ้าน ที่จอดรถ และสวน"
         },
         "t5": {
-          "title": "ทางเข้าและที่จอดรถ",
-          "description": "ปรับผิวทางเดินรถ ทางเข้า และลานจอดรถตามระดับและความลาดเอียงที่ต้องการ"
+          "title": "เกลี่ยปรับหน้าดิน",
+          "description": "หลังรถขุดทำงานหยาบเสร็จ เราใช้รถไถติดใบมีดเกลี่ยหน้าดินให้เรียบ พร้อมสำหรับวางผัง ปูหญ้า หรือลงหิน"
         },
         "t6": {
-          "title": "ทำความลาดเอียง",
-          "description": "ปรับความลาดเอียงของผิวดินตามทิศทางที่ต้องการ โดยคำนึงถึงเส้นทางระบายน้ำเดิม"
+          "title": "ความลาดเอียงของผิวดิน",
+          "description": "เราไม่ทำลานให้ราบสนิท แต่ให้ลาดเอียงเล็กน้อยจากตัวบ้านไปทางขอบที่ดิน เพื่อไม่ให้น้ำฝนขังบนผิวดิน"
         }
       },
       "included": {
-        "title": "สิ่งที่เราคำนึงถึงในการปรับพื้นที่",
+        "title": "สิ่งที่ตกลงกันก่อนเริ่มงาน",
         "levels": {
-          "title": "การเชื่อมต่อของระดับ",
-          "description": "จัดระดับลาน ทางเข้า และพื้นที่ข้างเคียงให้สอดคล้องกับแผนการใช้ที่ดิน"
+          "title": "ระดับของลาน",
+          "description": "กำหนดระดับโดยอ้างอิงถนน ทางเข้า และแปลงข้างเคียง หากมีแบบที่ระบุระดับไว้ เราทำตามแบบ"
         },
         "slope": {
-          "title": "ทิศทางน้ำฝน",
-          "description": "พิจารณาว่าน้ำฝนไหลไปทางไหนและระดับใหม่มีผลอย่างไร พร้อมคุยเรื่องระบบระบายน้ำหากจำเป็น"
+          "title": "น้ำจะไหลไปทางไหน",
+          "description": "ระดับใหม่ทำให้ทางน้ำเปลี่ยน เราตรวจว่าน้ำจะไม่ไหลเข้าบ้านหรือแปลงข้างเคียง หากต้องมีร่องและท่อ ถือเป็นงานระบายน้ำซึ่งคิดราคาแยก"
         },
         "material": {
-          "title": "ใช้ดินในพื้นที่",
-          "description": "ประเมินว่าดินส่วนใดย้ายใช้ภายในพื้นที่ได้ และต้องนำเข้าหรือขนออกเท่าไร"
+          "title": "สมดุลดินตัดและดินถม",
+          "description": "เราคำนวณว่าต้องตัดและถมเท่าไร และแจ้งจำนวนเที่ยวรถดินถมก่อนเริ่มงาน ไม่ใช่หลังทำเสร็จ"
         }
       },
       "seoBlock": {
@@ -631,8 +631,8 @@ useServiceSeo({
           "answer": "ที่ดินสำหรับบ้านหนึ่งหลังโดยทั่วไปใช้เวลาหนึ่งถึงสองวัน ลานสำหรับวิลล่าหลายหลังที่บ่อผุดเสร็จในไม่กี่วันด้วยทีมรถขุด รถดั๊ม และแทรกเตอร์ ทั้งที่ลูกค้าวางแผนจะเช่ารถขุดคันเดียวสองสัปดาห์ การใช้ทีมเครื่องจักรเร็วกว่าและค่าใช้จ่ายต่ำกว่า"
         },
         "q6": {
-          "question": "ควรวางแผนระบายน้ำก่อนหรือหลังปรับระดับ?",
-          "answer": "ควรวางแผนระดับดินและทางระบายน้ำก่อนเริ่มงาน ลำดับทำจริงขึ้นอยู่กับพื้นที่และระบบที่เลือก เพื่อกำหนดตำแหน่งคู ท่อ และความลาดเอียงไว้ล่วงหน้า"
+          "question": "ยกระดับที่ดินทั้งแปลงได้ไหม",
+          "answer": "ได้ เราขนดินถมด้วยรถดั๊ม ถมเป็นชั้นและเกลี่ยให้เรียบ จำนวนเที่ยวคำนวณจากพื้นที่และความสูงที่ยก เช่น ที่ดินราว 500 ตร.ม. ที่ยกไม่มากใช้ประมาณ 20 เที่ยว"
         }
       },
       "photos": {
@@ -676,6 +676,10 @@ useServiceSeo({
       page="services/land-leveling"
     />
 
+    <ServiceProof service="land-leveling" />
+
+    <ServiceCase slug="bo-put-site-leveling" />
+
     <ServiceIntro :text="t('landLeveling.intro')" />
 
     <ServiceIncluded
@@ -689,6 +693,19 @@ useServiceSeo({
       :items="includedItems"
     />
 
+    <ServiceProcess
+      :title="t('landLeveling.process.title')"
+      :items="processItems"
+    />
+
+    <ServiceMachines />
+
+    <ServiceNote
+      :title="t('landLeveling.pricing.title')"
+      :description="t('landLeveling.pricing.text')"
+      icon="i-lucide-calculator"
+    />
+
     <CoreContacts
       compact
       page="services/land-leveling"
@@ -696,39 +713,22 @@ useServiceSeo({
       :name="t('landLeveling.seo.title')"
     />
 
-    <ServiceProjects service="land-leveling" />
+    <ServiceProjects
+      service="land-leveling"
+      :slugs="['hua-thanon-villa-site-clearance', 'bang-rak-waste-removal-and-fill', 'lipa-noi-house-demolition']"
+    />
 
-    <ServiceGallery
+    <ProjectGallery
+      class="py-14"
       :title="t('landLeveling.photos.title')"
       :items="photos"
     />
 
-    <ServiceIncluded
-      :title="t('landLeveling.process.title')"
-      :items="processItems"
-    />
+    <ServiceReview :index="0" />
 
-    <UAlert
-      :title="t('landLeveling.pricing.title')"
-      :description="t('landLeveling.pricing.text')"
-      class="mt-6"
-      variant="soft"
-      color="primary"
-      icon="i-lucide-calculator"
-    />
-
-    <UAlert
-      :title="t('landLeveling.cta.title')"
-      :description="t('landLeveling.cta.text')"
-      class="mt-6 mb-10 sm:mb-14"
-      variant="soft"
-      color="primary"
-      icon="i-lucide-camera"
-    />
-
-    <ServiceRelated
-      :title="t('landLeveling.related.title')"
-      :items="relatedServices"
+    <CoreFAQ
+      :title="t('landLeveling.faq.title')"
+      :items="faqItems"
     />
 
     <ServiceSeoBlock
@@ -736,14 +736,16 @@ useServiceSeo({
       :paragraphs="seoBlock.paragraphs"
     />
 
-    <CoreFAQ
-      :title="t('landLeveling.faq.title')"
-      :items="faqItems"
+    <ServiceRelated
+      :title="t('landLeveling.related.title')"
+      :items="relatedServices"
     />
 
     <CoreContacts
       page="services/land-leveling"
       location="bottom"
+      :title="t('landLeveling.cta.title')"
+      :description="t('landLeveling.cta.text')"
       :name="t('landLeveling.seo.title')"
     />
 
