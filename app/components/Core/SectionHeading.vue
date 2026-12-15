@@ -27,7 +27,7 @@ defineProps<{
 
     <p
       v-if="subtitle"
-      class="mt-3 text-base leading-7 text-muted"
+      class="max-w-3xl mt-3 text-base leading-7 text-muted"
       v-text="subtitle"
     />
   </div>
