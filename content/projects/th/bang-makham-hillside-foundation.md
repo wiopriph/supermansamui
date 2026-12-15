@@ -7,7 +7,7 @@ location: "บางมะขาม, เกาะสมุย"
 district: "bang-makham"
 facts:
   areaSqm:
-  durationDays:
+  durationDays: 3
   truckTrips:
 cover: "/images/projects/bang-makham-hillside-foundation/hero.webp"
 gallery:

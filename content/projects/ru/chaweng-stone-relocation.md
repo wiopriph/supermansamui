@@ -7,7 +7,7 @@ location: "Горы Чавенга, Самуи"
 district: "chaweng"
 facts:
   areaSqm:
-  durationDays:
+  durationDays: 1
   truckTrips:
 cover: "/images/projects/chaweng-stone-relocation/hero.webp"
 gallery:

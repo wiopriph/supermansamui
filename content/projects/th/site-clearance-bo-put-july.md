@@ -7,7 +7,7 @@ location: "บ้านใต้, เกาะสมุย"
 district: "bo-phut"
 facts:
   areaSqm:
-  durationDays:
+  durationDays: 3
   truckTrips:
 cover: "/images/projects/site-clearance-bo-put-july/hero.webp"
 gallery:

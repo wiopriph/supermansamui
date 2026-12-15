@@ -7,7 +7,7 @@ location: "Chaweng, Koh Samui"
 district: "chaweng"
 facts:
   areaSqm:
-  durationDays:
+  durationDays: 1
   truckTrips:
 cover: "/images/projects/chaweng-steel-arch-delivery/metal-delivered.webp"
 gallery:

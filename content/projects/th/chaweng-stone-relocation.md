@@ -7,7 +7,7 @@ location: "เขาเฉวง, เกาะสมุย"
 district: "chaweng"
 facts:
   areaSqm:
-  durationDays:
+  durationDays: 1
   truckTrips:
 cover: "/images/projects/chaweng-stone-relocation/hero.webp"
 gallery:

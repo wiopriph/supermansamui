@@ -6,8 +6,8 @@ service: "site-preparation"
 location: "หลีป๊ะน้อย, เกาะสมุย"
 district: "lipa-noi"
 facts:
-  areaSqm:
-  durationDays:
+  areaSqm: 400
+  durationDays: 5
   truckTrips:
 cover: "/images/projects/lipa-noi-house-demolition/hero.webp"
 gallery:
