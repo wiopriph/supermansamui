@@ -4,6 +4,7 @@ date: 2026-11-04
 slug: "lipa-noi-land-clearing-november"
 service: "land-clearing"
 location: "Lipa Noi, Koh Samui"
+district: "lipa-noi"
 facts:
   areaSqm:
   durationDays:

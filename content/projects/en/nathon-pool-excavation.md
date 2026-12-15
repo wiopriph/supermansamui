@@ -4,6 +4,7 @@ date: 2026-06-04
 slug: "nathon-pool-excavation"
 service: "drainage"
 location: "Nathon, Koh Samui"
+district: "nathon"
 facts:
   areaSqm:
   durationDays:

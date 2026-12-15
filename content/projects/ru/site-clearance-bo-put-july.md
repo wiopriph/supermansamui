@@ -4,6 +4,7 @@ date: 2026-07-10
 slug: "site-clearance-bo-put-july"
 service: "land-clearing"
 location: "Бо Пут, Самуи"
+district: "bo-phut"
 facts:
   areaSqm:
   durationDays:

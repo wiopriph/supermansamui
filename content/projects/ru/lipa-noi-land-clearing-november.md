@@ -4,6 +4,7 @@ date: 2026-11-04
 slug: "lipa-noi-land-clearing-november"
 service: "land-clearing"
 location: "Липа Ной, Самуи"
+district: "lipa-noi"
 facts:
   areaSqm:
   durationDays:

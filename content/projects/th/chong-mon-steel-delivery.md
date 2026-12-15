@@ -4,6 +4,7 @@ date: 2026-03-05
 slug: "chong-mon-steel-delivery"
 service: "truck"
 location: "แหลมเชิงมน, เกาะสมุย"
+district: "chong-mon"
 facts:
   areaSqm:
   durationDays:

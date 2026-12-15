@@ -4,6 +4,7 @@ date: 2026-05-12
 slug: "maenam-septic-tank-and-driveway"
 service: "drainage"
 location: "Маенам, Самуи"
+district: "maenam"
 facts:
   areaSqm:
   durationDays:

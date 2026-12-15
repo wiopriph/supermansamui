@@ -4,6 +4,7 @@ date: 2026-04-15
 slug: "chaweng-steel-arch-delivery"
 service: "truck"
 location: "หาดเฉวง, เกาะสมุย"
+district: "chaweng"
 facts:
   areaSqm:
   durationDays:

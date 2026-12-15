@@ -4,6 +4,7 @@ date: 2026-04-28
 slug: "hua-thanon-villa-site-clearance"
 service: "land-leveling"
 location: "Хуа Тан, Самуи"
+district: "hua-thanon"
 facts:
   areaSqm:
   durationDays:

@@ -4,9 +4,10 @@ date: 2026-07-24
 slug: "lamai-demolition-and-land-clearing"
 service: "site-preparation"
 location: "Lamai, Koh Samui"
+district: "lamai"
 facts:
-  areaSqm:
-  durationDays:
+  areaSqm: 4800
+  durationDays: 7
   truckTrips:
 cover: "/images/projects/lamai-demolition-and-land-clearing/hero.webp"
 gallery:

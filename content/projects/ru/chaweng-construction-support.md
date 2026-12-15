@@ -4,6 +4,7 @@ date: 2026-02-10
 slug: "chaweng-construction-support"
 service: "site-preparation"
 location: "Чавенг, Самуи"
+district: "chaweng"
 facts:
   areaSqm:
   durationDays:

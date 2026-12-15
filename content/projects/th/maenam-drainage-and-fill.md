@@ -4,6 +4,7 @@ date: 2026-02-02
 slug: "maenam-drainage-and-fill"
 service: "drainage"
 location: "แม่น้ำ, เกาะสมุย"
+district: "maenam"
 facts:
   areaSqm:
   durationDays:

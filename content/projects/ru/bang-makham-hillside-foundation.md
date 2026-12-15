@@ -4,6 +4,7 @@ date: 2026-11-26
 slug: "bang-makham-hillside-foundation"
 service: "site-preparation"
 location: "Банг Макхам, Самуи"
+district: "bang-makham"
 facts:
   areaSqm:
   durationDays:

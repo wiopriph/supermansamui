@@ -4,6 +4,7 @@ date: 2026-09-29
 slug: "bang-rak-waste-removal-and-fill"
 service: "site-preparation"
 location: "Bang Rak, Koh Samui"
+district: "bang-rak"
 facts:
   areaSqm:
   durationDays:

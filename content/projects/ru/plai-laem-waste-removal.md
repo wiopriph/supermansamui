@@ -4,6 +4,7 @@ date: 2026-06-25
 slug: "plai-laem-waste-removal"
 service: "land-clearing"
 location: "Плай Лаем, Самуи"
+district: "plai-laem"
 facts:
   areaSqm:
   durationDays:

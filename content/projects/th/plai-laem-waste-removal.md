@@ -4,6 +4,7 @@ date: 2026-06-25
 slug: "plai-laem-waste-removal"
 service: "land-clearing"
 location: "ปลายแหลม เกาะสมุย"
+district: "plai-laem"
 facts:
   areaSqm:
   durationDays:

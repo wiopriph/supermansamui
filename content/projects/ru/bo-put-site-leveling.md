@@ -4,6 +4,7 @@ date: 2026-07-17
 slug: "bo-put-site-leveling"
 service: "land-leveling"
 location: "Бо Пут, Самуи"
+district: "bo-phut"
 facts:
   areaSqm:
   durationDays:

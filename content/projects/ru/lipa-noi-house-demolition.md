@@ -4,6 +4,7 @@ date: 2026-03-20
 slug: "lipa-noi-house-demolition"
 service: "site-preparation"
 location: "Липа Ной, Самуи"
+district: "lipa-noi"
 facts:
   areaSqm:
   durationDays:

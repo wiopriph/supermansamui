@@ -4,6 +4,7 @@ date: 2026-06-15
 slug: "nathon-site-clearance-june"
 service: "land-clearing"
 location: "Натон, Самуи"
+district: "nathon"
 facts:
   areaSqm:
   durationDays:

@@ -4,6 +4,7 @@ date: 2026-06-15
 slug: "nathon-site-clearance-june"
 service: "land-clearing"
 location: "Nathon, Koh Samui"
+district: "nathon"
 facts:
   areaSqm:
   durationDays:

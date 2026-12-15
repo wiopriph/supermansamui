@@ -4,6 +4,7 @@ date: 2026-03-20
 slug: "lipa-noi-house-demolition"
 service: "site-preparation"
 location: "หลีป๊ะน้อย, เกาะสมุย"
+district: "lipa-noi"
 facts:
   areaSqm:
   durationDays:

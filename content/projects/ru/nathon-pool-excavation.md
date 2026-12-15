@@ -4,6 +4,7 @@ date: 2026-06-04
 slug: "nathon-pool-excavation"
 service: "drainage"
 location: "Натон, Самуи"
+district: "nathon"
 facts:
   areaSqm:
   durationDays:

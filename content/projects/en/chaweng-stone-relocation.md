@@ -4,6 +4,7 @@ date: 2026-04-04
 slug: "chaweng-stone-relocation"
 service: "excavator"
 location: "Chaweng hills, Koh Samui"
+district: "chaweng"
 facts:
   areaSqm:
   durationDays:

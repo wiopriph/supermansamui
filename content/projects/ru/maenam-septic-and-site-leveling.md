@@ -4,6 +4,7 @@ date: 2026-07-03
 slug: "maenam-septic-and-site-leveling"
 service: "drainage"
 location: "Маенам, Самуи"
+district: "maenam"
 facts:
   areaSqm:
   durationDays:
