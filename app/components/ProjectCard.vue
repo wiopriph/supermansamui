@@ -6,9 +6,10 @@ const props = defineProps<{
   location: string;
   date: string | Date;
   service: string;
+  hasBeforeAfter?: boolean;
 }>();
 
-const { locale } = useI18n();
+const { t, locale } = useI18n();
 const localeRoute = useLocaleRoute();
 const { labelFor } = useServiceLabels(locale);
 const { dateFor } = useProjectFacts(locale);
@@ -16,6 +17,14 @@ const { dateFor } = useProjectFacts(locale);
 // "Lamai, Koh Samui" -> "Lamai": the island is implied everywhere on the site
 const district = computed(() => props.location.split(/[,→]/)[0]?.trim() || props.location);
 </script>
+
+<i18n lang="json">
+{
+  "ru": { "beforeAfter": "До / после" },
+  "en": { "beforeAfter": "Before / after" },
+  "th": { "beforeAfter": "ก่อน / หลัง" }
+}
+</i18n>
 
 <template>
   <NuxtLink
@@ -32,6 +41,13 @@ const district = computed(() => props.location.split(/[,→]/)[0]?.trim() || pro
 
       <span class="data-label absolute bottom-0 left-0 bg-pit px-2.5 py-1.5 text-highlighted">
         {{ labelFor(service) }}
+      </span>
+
+      <span
+        v-if="hasBeforeAfter"
+        class="data-label absolute right-0 bottom-0 bg-primary px-2.5 py-1.5 text-white"
+      >
+        {{ t('beforeAfter') }}
       </span>
     </div>
 
