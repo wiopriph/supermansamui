@@ -1,55 +1,82 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 
-/* IBM Plex: one family for Latin, Cyrillic and Thai, so all three locales look alike */
-@import "@fontsource/ibm-plex-sans/400.css";
-@import "@fontsource/ibm-plex-sans/500.css";
-@import "@fontsource/ibm-plex-sans/600.css";
-@import "@fontsource/ibm-plex-sans-condensed/600.css";
-@import "@fontsource/ibm-plex-sans-condensed/700.css";
-@import "@fontsource/ibm-plex-mono/400.css";
-@import "@fontsource/ibm-plex-mono/500.css";
-@import "@fontsource/ibm-plex-sans-thai/400.css";
-@import "@fontsource/ibm-plex-sans-thai/500.css";
-@import "@fontsource/ibm-plex-sans-thai/600.css";
-@import "@fontsource/ibm-plex-sans-thai/700.css";
+/* Roboto for Latin and Cyrillic, Noto Sans Thai for Thai: the Roboto family has no Thai */
+@import "@fontsource/roboto/400.css";
+@import "@fontsource/roboto/500.css";
+@import "@fontsource/roboto/600.css";
+@import "@fontsource/roboto-condensed/600.css";
+@import "@fontsource/roboto-condensed/700.css";
+@import "@fontsource/roboto-mono/400.css";
+@import "@fontsource/roboto-mono/500.css";
+@import "@fontsource/noto-sans-thai/400.css";
+@import "@fontsource/noto-sans-thai/500.css";
+@import "@fontsource/noto-sans-thai/600.css";
+@import "@fontsource/noto-sans-thai/700.css";
 
 @theme {
-  --font-sans: "IBM Plex Sans", "IBM Plex Sans Thai", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "IBM Plex Sans Condensed", "IBM Plex Sans Thai", "Arial Narrow", sans-serif;
-  --font-mono: "IBM Plex Mono", "IBM Plex Sans Thai", ui-monospace, monospace;
+  --font-sans: "Roboto", "Noto Sans Thai", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Roboto Condensed", "Noto Sans Thai", "Arial Narrow", sans-serif;
+  --font-mono: "Roboto Mono", "Noto Sans Thai", ui-monospace, monospace;
 
-  /* Darker than the page: closing contact band and footer */
-  --color-pit: #0d0e11;
+  /* Backdrop of the fullscreen photo viewer */
+  --color-pit: #16181c;
 }
 
-/* Graphite theme. Color mode is off, so the Nuxt UI tokens are set once here */
+/* White page, one light grey, graphite and red. Color mode is off, so the Nuxt UI tokens are set once here */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
   --ui-radius: 0.2rem;
 
+  /* Slightly deeper than the logo red so white button text stays readable */
+  --ui-primary: #d02c23;
+  --ui-secondary: #5a5e64;
+
+  --ui-bg: #ffffff;
+  --ui-bg-muted: #f4f4f3;
+  --ui-bg-elevated: #f4f4f3;
+  --ui-bg-accented: #e6e6e4;
+  --ui-bg-inverted: #16181c;
+
+  --ui-text-dimmed: #8a8d91;
+  --ui-text-muted: #5c6066;
+  --ui-text-toned: #3f4349;
+  --ui-text: #2a2d32;
+  --ui-text-highlighted: #16181c;
+  --ui-text-inverted: #ffffff;
+
+  --ui-border: #e2e2e0;
+  --ui-border-muted: #ececea;
+  --ui-border-accented: #c9c9c6;
+  --ui-border-inverted: #16181c;
+}
+
+/* Dark surface on the light site: the fullscreen photo viewer */
+.zone-graphite {
+  color-scheme: dark;
+  color: var(--ui-text);
+
   --ui-primary: #e2362c;
-  /* The old blue accent is gone; secondary reads as quiet grey */
   --ui-secondary: #a1a5ab;
 
   --ui-bg: #16181c;
-  --ui-bg-muted: #1b1d22;
-  --ui-bg-elevated: #1f2227;
+  --ui-bg-muted: #16181c;
+  --ui-bg-elevated: #22252b;
   --ui-bg-accented: #2a2e35;
-  --ui-bg-inverted: #f2f0ea;
+  --ui-bg-inverted: #ffffff;
 
   --ui-text-dimmed: #73787f;
   --ui-text-muted: #a1a5ab;
   --ui-text-toned: #c3c5c9;
-  --ui-text: #dddcd7;
-  --ui-text-highlighted: #f5f3ee;
+  --ui-text: #dcdde0;
+  --ui-text-highlighted: #ffffff;
   --ui-text-inverted: #16181c;
 
   --ui-border: #33373e;
   --ui-border-muted: #2a2d33;
   --ui-border-accented: #454a53;
-  --ui-border-inverted: #f2f0ea;
+  --ui-border-inverted: #ffffff;
 }
 
 @layer base {

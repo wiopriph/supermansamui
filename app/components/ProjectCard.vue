@@ -39,7 +39,7 @@ const district = computed(() => props.location.split(/[,→]/)[0]?.trim() || pro
         class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
       >
 
-      <span class="data-label absolute bottom-0 left-0 bg-pit px-2.5 py-1.5 text-highlighted">
+      <span class="data-label absolute bottom-0 left-0 bg-default px-2.5 py-1.5 text-highlighted">
         {{ labelFor(service) }}
       </span>
 

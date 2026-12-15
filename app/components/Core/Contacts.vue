@@ -197,7 +197,7 @@ const onSocialClick = (key: SocialKey, url: string) => {
   <section
     v-else
     data-contact-block
-    class="bleed bg-pit py-16"
+    class="bleed border-t border-default bg-elevated py-16"
   >
     <div class="space-y-8">
       <CoreSectionHeading

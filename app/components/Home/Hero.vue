@@ -151,7 +151,7 @@ const onPhoneClick = () => {
 
       <div
         v-if="project"
-        class="absolute bottom-0 left-0 max-w-[90%] bg-pit px-4 py-3.5"
+        class="absolute bottom-0 left-0 max-w-[90%] bg-default px-4 py-3.5"
       >
         <p class="data-label">
           {{ t('project') }} · {{ dateFor(project.date) }}

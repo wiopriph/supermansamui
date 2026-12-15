@@ -150,7 +150,7 @@ const onSocialClick = (social: SocialItem, location: string) => {
 </i18n>
 
 <template>
-  <footer class="border-t border-default bg-pit">
+  <footer class="border-t border-default bg-default">
     <UContainer class="py-10 lg:py-12">
       <div class="grid gap-10 lg:grid-cols-[1.4fr_1fr_1fr]">
         <div>
@@ -217,7 +217,7 @@ const onSocialClick = (social: SocialItem, location: string) => {
               v-for="item in services"
               :key="item.label"
               :to="item.to"
-              class="text-sm text-muted hover:text-primary"
+              class="text-sm text-highlighted hover:text-primary"
             >
               {{ item.label }}
             </NuxtLink>
@@ -243,12 +243,12 @@ const onSocialClick = (social: SocialItem, location: string) => {
           <div class="grid gap-3">
             <ULink
               :to="phoneLink"
-              class="flex items-center gap-3 text-sm text-muted hover:text-primary"
+              class="flex items-center gap-3 text-sm text-highlighted hover:text-primary"
               @click="onPhoneClick('footer')"
             >
               <UIcon
                 name="i-lucide-phone"
-                class="size-5 text-dimmed"
+                class="size-5"
               />
               {{ CONTACT_PHONE }}
             </ULink>
@@ -258,12 +258,12 @@ const onSocialClick = (social: SocialItem, location: string) => {
               :key="social.key"
               :to="social.href"
               target="_blank"
-              class="flex items-center gap-3 text-sm text-muted hover:text-primary"
+              class="flex items-center gap-3 text-sm text-highlighted hover:text-primary"
               @click="onSocialClick(social, 'footer')"
             >
               <UIcon
                 :name="social.icon"
-                class="size-5 text-dimmed"
+                class="size-5"
               />
               {{ social.label }}
             </ULink>

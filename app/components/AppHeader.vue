@@ -174,7 +174,7 @@ const onSocialClick = (social: SocialItem, location: string) => {
 </i18n>
 
 <template>
-  <UHeader>
+  <UHeader class="bg-default">
     <template #left>
       <NuxtLink
         :to="localeRoute({ name: 'index' })"
@@ -205,7 +205,7 @@ const onSocialClick = (social: SocialItem, location: string) => {
         :openDelay="0"
         :closeDelay="120"
         :content="{ align: 'start', sideOffset: 14 }"
-        :ui="{ content: 'rounded-sm bg-elevated ring-default shadow-2xl shadow-black/40' }"
+        :ui="{ content: 'rounded-sm bg-default ring-default shadow-xl shadow-black/10' }"
       >
         <button
           type="button"

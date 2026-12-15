@@ -121,7 +121,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
       fullscreen
       :title="title"
       :description="active?.alt"
-      :ui="{ content: 'bg-pit' }"
+      :ui="{ content: 'zone-graphite bg-pit' }"
     >
       <template #content>
         <div
