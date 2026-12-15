@@ -7,7 +7,7 @@ location: "Хуа Тан, Самуи"
 district: "hua-thanon"
 facts:
   areaSqm:
-  durationDays:
+  durationDays: 2
   truckTrips:
 cover: "/images/projects/hua-thanon-villa-site-clearance/hero.webp"
 gallery:

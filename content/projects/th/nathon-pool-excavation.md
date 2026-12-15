@@ -7,7 +7,7 @@ location: "นาทอน, เกาะสมุย"
 district: "nathon"
 facts:
   areaSqm:
-  durationDays:
+  durationDays: 2
   truckTrips:
 cover: "/images/projects/nathon-pool-excavation/hero.webp"
 gallery:

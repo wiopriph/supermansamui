@@ -7,7 +7,7 @@ location: "นาทอน, เกาะสมุย"
 district: "nathon"
 facts:
   areaSqm:
-  durationDays:
+  durationDays: 1
   truckTrips:
 cover: "/images/projects/nathon-site-clearance-june/hero.webp"
 gallery:

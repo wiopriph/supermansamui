@@ -7,8 +7,8 @@ location: "Липа Ной, Самуи"
 district: "lipa-noi"
 facts:
   areaSqm:
-  durationDays:
-  truckTrips:
+  durationDays: 1
+  truckTrips: 3
 cover: "/images/projects/lipa-noi-land-clearing-november/hero.webp"
 gallery:
   - src: "/images/projects/lipa-noi-land-clearing-november/excavator-arrives-on-overgrown-plot.webp"

@@ -7,7 +7,7 @@ location: "Plai Laem, Koh Samui"
 district: "plai-laem"
 facts:
   areaSqm:
-  durationDays:
+  durationDays: 1
   truckTrips:
 cover: "/images/projects/plai-laem-waste-removal/hero.webp"
 gallery:

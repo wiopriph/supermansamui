@@ -7,7 +7,7 @@ location: "บ่อผุด เกาะสมุย"
 district: "bo-phut"
 facts:
   areaSqm:
-  durationDays:
+  durationDays: 3
   truckTrips:
 cover: "/images/projects/bo-put-site-leveling/hero.webp"
 gallery:

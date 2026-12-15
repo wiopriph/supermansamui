@@ -6,9 +6,9 @@ service: "site-preparation"
 location: "บางรัก เกาะสมุย"
 district: "bang-rak"
 facts:
-  areaSqm:
-  durationDays:
-  truckTrips:
+  areaSqm: 488
+  durationDays: 3
+  truckTrips: 30
 cover: "/images/projects/bang-rak-waste-removal-and-fill/hero.webp"
 gallery:
   - src: "/images/projects/bang-rak-waste-removal-and-fill/excavator-starting-on-waste-and-overgrowth.webp"

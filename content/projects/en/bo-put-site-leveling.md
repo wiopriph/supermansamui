@@ -7,7 +7,7 @@ location: "Bo Put, Koh Samui"
 district: "bo-phut"
 facts:
   areaSqm:
-  durationDays:
+  durationDays: 3
   truckTrips:
 cover: "/images/projects/bo-put-site-leveling/hero.webp"
 gallery:

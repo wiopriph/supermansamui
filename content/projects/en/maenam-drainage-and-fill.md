@@ -6,9 +6,9 @@ service: "drainage"
 location: "Maenam, Koh Samui"
 district: "maenam"
 facts:
-  areaSqm:
+  areaSqm: 3200
   durationDays:
-  truckTrips:
+  truckTrips: 200
 cover: "/images/projects/maenam-drainage-and-fill/hero.webp"
 gallery:
   - src: "/images/projects/maenam-drainage-and-fill/excavator-cleared-vegetation-exposed-ground.webp"
