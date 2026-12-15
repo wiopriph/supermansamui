@@ -5,6 +5,7 @@ import {
   SOCIALS_WHATSAPP,
   SOCIALS_MESSENGER,
 } from '~/constants/contacts';
+import { SERVICE_ROUTE, type ServiceKey } from '~/constants/services';
 import type { SocialKey } from '~/composables/useAnalyticsEvent';
 
 
@@ -34,27 +35,16 @@ const page = computed(() =>
 
 const phoneLink = computed(() => `tel:${CONTACT_PHONE}`);
 
-const services = computed(() => [
-  {
-    label: t('footer.earthworks'),
-    to: localeRoute({ name: 'services-earthworks' }),
-  },
-  {
-    label: t('footer.excavator'),
-    to: localeRoute({ name: 'services-excavator' }),
-  },
-  {
-    label: t('footer.truck'),
-    to: localeRoute({ name: 'services-truck' }),
-  },
-  {
-    label: t('footer.projects'),
-    to: localeRoute({ name: 'projects' }),
-  },
-  {
-    label: t('footer.equipment'),
-    to: localeRoute({ name: 'equipment' }),
-  },
+const { labelFor } = useServiceLabels(locale);
+
+const services = computed(() => (Object.keys(SERVICE_ROUTE) as ServiceKey[]).map(key => ({
+  label: labelFor(key),
+  to: localeRoute({ name: SERVICE_ROUTE[key] }),
+})));
+
+const pages = computed(() => [
+  { label: t('footer.projects'), to: localeRoute({ name: 'projects' }) },
+  { label: t('footer.equipment'), to: localeRoute({ name: 'equipment' }) },
 ]);
 
 const socials = computed<SocialItem[]>(() => {
@@ -121,11 +111,8 @@ const onSocialClick = (social: SocialItem, location: string) => {
       "services": "Услуги",
       "contacts": "Контакты",
       "languages": "Язык",
-      "earthworks": "Земляные работы",
-      "excavator": "Аренда экскаватора",
       "projects": "Проекты",
       "equipment": "Техника",
-      "truck": "Аренда грузовиков",
       "call": "Позвонить",
       "getEstimate": "Получить расчёт",
       "rights": "Все права защищены."
@@ -138,11 +125,8 @@ const onSocialClick = (social: SocialItem, location: string) => {
       "services": "Services",
       "contacts": "Contacts",
       "languages": "Language",
-      "earthworks": "Earthworks",
-      "excavator": "Excavator Rental",
       "projects": "Projects",
       "equipment": "Equipment",
-      "truck": "Truck Rental",
       "call": "Call now",
       "getEstimate": "Get estimate",
       "rights": "All rights reserved."
@@ -155,11 +139,8 @@ const onSocialClick = (social: SocialItem, location: string) => {
       "services": "บริการ",
       "contacts": "ติดต่อ",
       "languages": "ภาษา",
-      "earthworks": "งานดิน / ปรับพื้นที่",
-      "excavator": "บริการเช่ารถขุด",
       "projects": "ผลงาน",
       "equipment": "เครื่องจักร",
-      "truck": "บริการเช่ารถบรรทุก",
       "call": "โทรเลย",
       "getEstimate": "ประเมินราคา",
       "rights": "สงวนลิขสิทธิ์ทั้งหมด"
@@ -237,6 +218,17 @@ const onSocialClick = (social: SocialItem, location: string) => {
               :key="item.label"
               :to="item.to"
               class="text-sm text-muted hover:text-primary"
+            >
+              {{ item.label }}
+            </NuxtLink>
+          </nav>
+
+          <nav class="mt-5 grid gap-3 border-t border-default pt-5">
+            <NuxtLink
+              v-for="item in pages"
+              :key="item.label"
+              :to="item.to"
+              class="text-sm font-medium text-highlighted hover:text-primary"
             >
               {{ item.label }}
             </NuxtLink>
