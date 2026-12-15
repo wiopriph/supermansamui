@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { DISTRICTS, type DistrictKey } from '~/constants/districts';
+import { DISTRICT_POINTS, districtLabel, type DistrictKey } from '~/constants/districts';
 
 
 const props = defineProps<{
@@ -9,11 +9,11 @@ const props = defineProps<{
 
 const { t, locale } = useI18n();
 
-const points = computed(() => DISTRICTS
+const points = computed(() => DISTRICT_POINTS
   .map(district => ({
     ...district,
     count: props.counts[district.key] ?? 0,
-    name: district.label[locale.value as 'en' | 'ru' | 'th'] ?? district.label.en,
+    name: districtLabel(district.key, locale.value),
   }))
   .filter(district => district.count > 0));
 </script>

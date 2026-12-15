@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Collections } from '@nuxt/content';
 import { JOBS_IN_YEAR } from '~/constants/company';
-import { DISTRICTS, type DistrictKey } from '~/constants/districts';
+import { DISTRICT_POINTS, districtLabel, type DistrictKey } from '~/constants/districts';
 import { SERVICE_ROUTE, type ServiceKey } from '~/constants/services';
 
 
@@ -50,11 +50,11 @@ const serviceOptions = computed(() => {
 const districtOptions = computed(() => {
   const counts = countBy('district');
 
-  return DISTRICTS
+  return DISTRICT_POINTS
     .filter(district => counts[district.key])
     .map(district => ({
       key: district.key,
-      label: district.label[locale.value as 'en' | 'ru' | 'th'] ?? district.label.en,
+      label: districtLabel(district.key, locale.value),
       count: counts[district.key],
     }));
 });
