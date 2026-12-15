@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { GOOGLE_MAPS_URL, GOOGLE_RATING, GOOGLE_REVIEWS_COUNT, REVIEWS } from '~/constants/company';
+import { GOOGLE_MAPS_URL, GOOGLE_RATING, REVIEWS } from '~/constants/company';
 
 
 const { t } = useI18n();
@@ -10,21 +10,21 @@ const { t } = useI18n();
   "ru": {
     "eyebrow": "Отзывы",
     "title": "Что говорят клиенты",
-    "summary": "{count} отзывов на Google Maps. Все с оценкой 5.",
+    "summary": "Оценка 5 из 5 на Google Maps.",
     "all": "Все отзывы на Google Maps",
     "write": "Оставить отзыв"
   },
   "en": {
     "eyebrow": "Reviews",
     "title": "What clients say",
-    "summary": "{count} reviews on Google Maps. Every one is 5 stars.",
+    "summary": "Rated 5 out of 5 on Google Maps.",
     "all": "All reviews on Google Maps",
     "write": "Write a review"
   },
   "th": {
     "eyebrow": "รีวิว",
     "title": "เสียงจากลูกค้า",
-    "summary": "{count} รีวิวบน Google Maps ทุกรีวิวได้ 5 ดาว",
+    "summary": "คะแนน 5 เต็ม 5 บน Google Maps",
     "all": "รีวิวทั้งหมดบน Google Maps",
     "write": "เขียนรีวิว"
   }
@@ -64,7 +64,7 @@ const { t } = useI18n();
           </p>
 
           <p class="mt-1 text-sm leading-5 text-muted lg:mt-2">
-            {{ t('summary', { count: GOOGLE_REVIEWS_COUNT }) }}
+            {{ t('summary') }}
           </p>
         </div>
       </div>
