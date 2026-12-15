@@ -15,7 +15,7 @@ const RENTAL_CATEGORY: Partial<Record<ServiceKey, EquipmentCategory>> = {
 
 const { t, locale } = useI18n();
 
-const formatBaht = (value: number) => `${new Intl.NumberFormat(locale.value).format(value)} ฿`;
+const formatBaht = (value: number) => `${new Intl.NumberFormat(locale.value).format(value)} ฿`;
 
 const items = computed(() => {
   const isTruckService = props.service === 'truck';

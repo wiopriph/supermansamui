@@ -26,7 +26,7 @@ export const REVIEWS: Review[] = [
   },
   {
     author: 'Tatiana K.',
-    text: 'The team arrived on time, carefully packed all my things, and nothing was damaged. They worked fast, politely and with a smile.',
+    text: 'They worked fast, politely and with a smile. Highly recommend!',
     year: 2025,
   },
 ];

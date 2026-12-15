@@ -9,7 +9,7 @@ const localePath = useLocalePath();
 const heroTitle = computed(() => t('excavator.hero.title'));
 const heroDescription = computed(() => t('excavator.hero.description'));
 
-const formatBaht = (value: number) => `${new Intl.NumberFormat(locale.value).format(value)} ฿`;
+const formatBaht = (value: number) => `${new Intl.NumberFormat(locale.value).format(value)} ฿`;
 
 const heroPrice = computed(() => {
   const machines = getEquipmentByCategory('excavator');
