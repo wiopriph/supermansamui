@@ -48,6 +48,8 @@ export type Equipment = {
   prices: EquipmentPrices;
   specs: EquipmentSpecs;
   services: ServiceKey[];
+  /** Left out of the catalogue and counts; its page stays reachable from projects */
+  isUnlisted?: boolean;
   i18n: {
     en: EquipmentLocale;
     ru: EquipmentLocale;
@@ -494,6 +496,7 @@ export const EQUIPMENT: Equipment[] = [
   {
     id: 'hino-super-fm18',
     category: 'truck',
+    isUnlisted: true,
     name: 'Hino Super FM18',
     image: '/images/equipment/trucks/hino_super_fm18.webp',
     gallery: ['/images/equipment/trucks/hino_super_fm18.webp'],
@@ -724,4 +727,8 @@ export function getEquipmentByCategory(category: EquipmentCategory): Equipment[]
 
 export function getEquipmentByService(service: string): Equipment[] {
   return EQUIPMENT.filter(item => item.services.includes(service as ServiceKey));
+}
+
+export function getListedEquipment(): Equipment[] {
+  return EQUIPMENT.filter(item => !item.isUnlisted);
 }

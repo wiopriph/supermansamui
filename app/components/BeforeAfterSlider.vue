@@ -19,7 +19,7 @@ const { t } = useI18n();
 </i18n>
 
 <template>
-  <div class="relative aspect-video w-full select-none overflow-hidden rounded-2xl bg-elevated">
+  <div class="relative aspect-video w-full select-none overflow-hidden rounded-sm bg-elevated">
     <img
       :src="afterImage"
       :alt="afterAlt"
@@ -43,12 +43,12 @@ const { t } = useI18n();
 
     <div class="pointer-events-none absolute inset-x-0 bottom-3 flex justify-between px-4">
       <span
-        class="rounded-full bg-black/55 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-white backdrop-blur-sm"
+        class="bg-black/70 px-2.5 py-1.5 font-mono text-[11px] font-medium tracking-wider text-white uppercase"
         v-text="t('before')"
       />
 
       <span
-        class="rounded-full bg-white/85 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-gray-900 backdrop-blur-sm"
+        class="bg-white/90 px-2.5 py-1.5 font-mono text-[11px] font-medium tracking-wider text-gray-900 uppercase"
         v-text="t('after')"
       />
     </div>
