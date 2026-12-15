@@ -4,6 +4,10 @@ date: 2026-04-28
 slug: "hua-thanon-villa-site-clearance"
 service: "land-leveling"
 location: "Хуа Тан, Самуи"
+facts:
+  areaSqm:
+  durationDays:
+  truckTrips:
 cover: "/images/projects/hua-thanon-villa-site-clearance/hero.webp"
 gallery:
   - src: "/images/projects/hua-thanon-villa-site-clearance/two-excavators-working.webp"

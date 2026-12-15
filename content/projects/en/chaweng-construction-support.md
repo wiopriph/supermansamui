@@ -4,6 +4,10 @@ date: 2026-02-10
 slug: "chaweng-construction-support"
 service: "site-preparation"
 location: "Chaweng, Koh Samui"
+facts:
+  areaSqm:
+  durationDays:
+  truckTrips:
 cover: "/images/projects/chaweng-construction-support/hero.webp"
 gallery:
   - src: "/images/projects/chaweng-construction-support/site-leveling-with-excavator.webp"

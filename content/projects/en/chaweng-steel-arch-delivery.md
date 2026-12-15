@@ -4,6 +4,10 @@ date: 2026-04-15
 slug: "chaweng-steel-arch-delivery"
 service: "truck"
 location: "Chaweng, Koh Samui"
+facts:
+  areaSqm:
+  durationDays:
+  truckTrips:
 cover: "/images/projects/chaweng-steel-arch-delivery/metal-delivered.webp"
 gallery:
   - src: "/images/projects/chaweng-steel-arch-delivery/loading-door-arch.webp"

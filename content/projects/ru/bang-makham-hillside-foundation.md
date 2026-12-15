@@ -4,6 +4,10 @@ date: 2026-11-26
 slug: "bang-makham-hillside-foundation"
 service: "site-preparation"
 location: "Банг Макхам, Самуи"
+facts:
+  areaSqm:
+  durationDays:
+  truckTrips:
 cover: "/images/projects/bang-makham-hillside-foundation/hero.webp"
 gallery:
   - src: "/images/projects/bang-makham-hillside-foundation/hillside-plot-before-work.webp"

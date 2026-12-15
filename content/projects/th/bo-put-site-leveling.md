@@ -4,6 +4,10 @@ date: 2026-07-17
 slug: "bo-put-site-leveling"
 service: "land-leveling"
 location: "บ่อผุด เกาะสมุย"
+facts:
+  areaSqm:
+  durationDays:
+  truckTrips:
 cover: "/images/projects/bo-put-site-leveling/hero.webp"
 gallery:
   - src: "/images/projects/bo-put-site-leveling/plot-overview-before-leveling.webp"

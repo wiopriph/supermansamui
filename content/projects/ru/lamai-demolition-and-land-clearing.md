@@ -4,6 +4,10 @@ date: 2026-07-24
 slug: "lamai-demolition-and-land-clearing"
 service: "site-preparation"
 location: "Ламай, Самуи"
+facts:
+  areaSqm:
+  durationDays:
+  truckTrips:
 cover: "/images/projects/lamai-demolition-and-land-clearing/hero.webp"
 gallery:
   - src: "/images/projects/lamai-demolition-and-land-clearing/abandoned-building-and-overgrowth.webp"

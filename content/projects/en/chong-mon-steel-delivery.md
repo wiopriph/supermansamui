@@ -4,6 +4,10 @@ date: 2026-03-05
 slug: "chong-mon-steel-delivery"
 service: "truck"
 location: "Chong Mon, Koh Samui"
+facts:
+  areaSqm:
+  durationDays:
+  truckTrips:
 cover: "/images/projects/chong-mon-steel-delivery/hero.webp"
 gallery:
   - src: "/images/projects/chong-mon-steel-delivery/loading-steel-with-forklift.webp"

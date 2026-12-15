@@ -17,6 +17,12 @@ const projectSchema = z.object({
     'site-preparation',
   ]),
   location: z.string(),
+  // Locale-independent numbers; empty until filled in, formatted per locale in the UI
+  facts: z.object({
+    areaSqm: z.number().nullish(),
+    durationDays: z.number().nullish(),
+    truckTrips: z.number().nullish(),
+  }).nullish(),
   cover: z.string(),
   gallery: z.array(z.object({ src: z.string(), alt: z.string() })),
   summary: z.string(),

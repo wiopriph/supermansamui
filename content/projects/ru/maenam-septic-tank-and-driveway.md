@@ -4,6 +4,10 @@ date: 2026-05-12
 slug: "maenam-septic-tank-and-driveway"
 service: "drainage"
 location: "Маенам, Самуи"
+facts:
+  areaSqm:
+  durationDays:
+  truckTrips:
 cover: "/images/projects/maenam-septic-tank-and-driveway/hero.webp"
 gallery:
   - src: "/images/projects/maenam-septic-tank-and-driveway/removing-tree-from-garden.webp"

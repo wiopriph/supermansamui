@@ -4,6 +4,10 @@ date: 2026-09-29
 slug: "bang-rak-waste-removal-and-fill"
 service: "site-preparation"
 location: "Банг Рак, Самуи"
+facts:
+  areaSqm:
+  durationDays:
+  truckTrips:
 cover: "/images/projects/bang-rak-waste-removal-and-fill/hero.webp"
 gallery:
   - src: "/images/projects/bang-rak-waste-removal-and-fill/excavator-starting-on-waste-and-overgrowth.webp"

@@ -4,6 +4,10 @@ date: 2026-07-03
 slug: "maenam-septic-and-site-leveling"
 service: "drainage"
 location: "Maenam, Koh Samui"
+facts:
+  areaSqm:
+  durationDays:
+  truckTrips:
 cover: "/images/projects/maenam-septic-and-site-leveling/hero.webp"
 gallery:
   - src: "/images/projects/maenam-septic-and-site-leveling/excavator-working-between-villas.webp"

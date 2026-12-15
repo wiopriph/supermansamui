@@ -4,6 +4,10 @@ date: 2026-06-25
 slug: "plai-laem-waste-removal"
 service: "land-clearing"
 location: "Плай Лаем, Самуи"
+facts:
+  areaSqm:
+  durationDays:
+  truckTrips:
 cover: "/images/projects/plai-laem-waste-removal/hero.webp"
 gallery:
   - src: "/images/projects/plai-laem-waste-removal/plot-before-cleanup.webp"

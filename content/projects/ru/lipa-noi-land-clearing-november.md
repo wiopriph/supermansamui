@@ -4,6 +4,10 @@ date: 2026-11-04
 slug: "lipa-noi-land-clearing-november"
 service: "land-clearing"
 location: "Липа Ной, Самуи"
+facts:
+  areaSqm:
+  durationDays:
+  truckTrips:
 cover: "/images/projects/lipa-noi-land-clearing-november/hero.webp"
 gallery:
   - src: "/images/projects/lipa-noi-land-clearing-november/excavator-arrives-on-overgrown-plot.webp"

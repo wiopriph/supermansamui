@@ -4,6 +4,10 @@ date: 2026-09-29
 slug: "bang-rak-waste-removal-and-fill"
 service: "site-preparation"
 location: "Bang Rak, Koh Samui"
+facts:
+  areaSqm:
+  durationDays:
+  truckTrips:
 cover: "/images/projects/bang-rak-waste-removal-and-fill/hero.webp"
 gallery:
   - src: "/images/projects/bang-rak-waste-removal-and-fill/excavator-starting-on-waste-and-overgrowth.webp"

@@ -4,6 +4,10 @@ date: 2026-04-10
 slug: "crocodile-transport-phuket"
 service: "truck"
 location: "Самуи → Пхукет"
+facts:
+  areaSqm:
+  durationDays:
+  truckTrips:
 cover: "/images/projects/crocodile-transport-phuket/hero.webp"
 gallery:
   - src: "/images/projects/crocodile-transport-phuket/trucks-arrived-for-night-loading.webp"

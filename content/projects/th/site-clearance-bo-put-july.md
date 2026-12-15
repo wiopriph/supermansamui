@@ -4,6 +4,10 @@ date: 2026-07-10
 slug: "site-clearance-bo-put-july"
 service: "land-clearing"
 location: "บ้านใต้, เกาะสมุย"
+facts:
+  areaSqm:
+  durationDays:
+  truckTrips:
 cover: "/images/projects/site-clearance-bo-put-july/hero.webp"
 gallery:
   - src: "/images/projects/site-clearance-bo-put-july/plot-before-clearance.webp"

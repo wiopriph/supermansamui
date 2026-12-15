@@ -4,6 +4,10 @@ date: 2026-03-20
 slug: "lipa-noi-house-demolition"
 service: "site-preparation"
 location: "Липа Ной, Самуи"
+facts:
+  areaSqm:
+  durationDays:
+  truckTrips:
 cover: "/images/projects/lipa-noi-house-demolition/hero.webp"
 gallery:
   - src: "/images/projects/lipa-noi-house-demolition/house-before-demolition.webp"

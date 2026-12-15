@@ -4,6 +4,10 @@ date: 2026-02-02
 slug: "maenam-drainage-and-fill"
 service: "drainage"
 location: "Маенам, Самуи"
+facts:
+  areaSqm:
+  durationDays:
+  truckTrips:
 cover: "/images/projects/maenam-drainage-and-fill/hero.webp"
 gallery:
   - src: "/images/projects/maenam-drainage-and-fill/excavator-cleared-vegetation-exposed-ground.webp"
