@@ -80,6 +80,8 @@ export function useServiceSeo(options: ServiceSeoOptions) {
     ],
   }));
 
+  const previewMeta = useSharePreview(() => options.image.url);
+
   useHead(() => {
     const title = t(`${options.prefix}.seo.title`);
     const description = t(`${options.prefix}.seo.description`);
@@ -93,14 +95,9 @@ export function useServiceSeo(options: ServiceSeoOptions) {
 
         { property: 'og:title', content: title },
         { property: 'og:description', content: description },
-        { property: 'og:image', content: options.image.url },
-        { property: 'og:image:width', content: options.image.width },
-        { property: 'og:image:height', content: options.image.height },
-
-        { name: 'twitter:card', content: 'summary_large_image' },
         { name: 'twitter:title', content: title },
         { name: 'twitter:description', content: description },
-        { name: 'twitter:image', content: options.image.url },
+        ...previewMeta.value,
       ],
       script: [
         {

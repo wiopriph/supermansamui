@@ -8,6 +8,7 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "check": "node scripts/check-generate.mjs",
+    "og": "node scripts/generate-og.mjs",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "lint": "eslint .",
@@ -33,6 +34,7 @@
     "@iconify-json/heroicons": "1.2.3",
     "@iconify-json/lucide": "1.2.104",
     "@wiopriph/eslint-config": "github:wiopriph/nuxt4-eslint-config#80d7405d6462d6c2d46bb412610b878564f69060",
-    "oxc-parser": "0.128.0"
+    "oxc-parser": "0.128.0",
+    "playwright-core": "1.66.0"
   }
 }

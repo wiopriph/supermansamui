@@ -98,11 +98,12 @@ const jsonLd = computed(() => ({
   ],
 }));
 
+const previewMeta = useSharePreview('/images/services/excavators/hero.webp');
+
 useHead(() => {
   const title = t('seo.title');
   const description = t('seo.desc');
   const keywords = t('seo.keywords');
-  const image = 'https://supermansamui.com/images/services/excavators/hero.webp';
 
   return {
     title,
@@ -114,14 +115,9 @@ useHead(() => {
       { property: 'og:type', content: 'website' },
       { property: 'og:title', content: title },
       { property: 'og:description', content: description },
-      { property: 'og:image', content: image },
-      { property: 'og:image:width', content: '720' },
-      { property: 'og:image:height', content: '540' },
-
-      { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'twitter:title', content: title },
       { name: 'twitter:description', content: description },
-      { name: 'twitter:image', content: image },
+      ...previewMeta.value,
     ],
     script: [
       {

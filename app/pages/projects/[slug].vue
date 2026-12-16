@@ -184,6 +184,8 @@ const jsonLd = computed(() => {
 
 // ─── Head ─────────────────────────────────────────────────────────────────────
 
+const previewMeta = useSharePreview(coverUrl);
+
 useHead(() => {
   if (!project.value) return {};
 
@@ -200,10 +202,7 @@ useHead(() => {
       { property: 'og:url', content: canonicalUrl.value },
       { property: 'og:title', content: project.value.title },
       { property: 'og:description', content: project.value.summary },
-      { property: 'og:image', content: coverUrl.value },
       { property: 'og:image:alt', content: project.value.title },
-      { property: 'og:image:width', content: '1200' },
-      { property: 'og:image:height', content: '630' },
       { property: 'og:locale', content: OG_LOCALE[locale.value] ?? 'en_US' },
       { property: 'og:site_name', content: 'Superman Samui' },
 
@@ -211,10 +210,9 @@ useHead(() => {
       { property: 'article:modified_time', content: dateIso },
       { property: 'article:section', content: serviceLabel.value },
 
-      { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'twitter:title', content: project.value.title },
       { name: 'twitter:description', content: project.value.summary },
-      { name: 'twitter:image', content: coverUrl.value },
+      ...previewMeta.value,
     ],
     script: [{ key: 'project-schema', type: 'application/ld+json', innerHTML: JSON.stringify(jsonLd.value) }],
   };

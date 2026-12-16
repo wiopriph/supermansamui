@@ -1,0 +1,105 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="../../node_modules/@fontsource/roboto/400.css">
+    <link rel="stylesheet" href="../../node_modules/@fontsource/roboto-condensed/700.css">
+    <link rel="stylesheet" href="../../node_modules/@fontsource/roboto-mono/500.css">
+    <link rel="stylesheet" href="../../node_modules/@fontsource/noto-sans-thai/400.css">
+    <link rel="stylesheet" href="../../node_modules/@fontsource/noto-sans-thai/500.css">
+    <link rel="stylesheet" href="../../node_modules/@fontsource/noto-sans-thai/700.css">
+    <style>
+      * { box-sizing: border-box; margin: 0; }
+
+      body {
+        display: grid;
+        grid-template-columns: 590px 610px;
+        grid-template-rows: 630px;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: #ffffff;
+        color: #16181c;
+        font-family: "Roboto", "Noto Sans Thai", sans-serif;
+      }
+
+      .panel {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        padding: 56px 52px 56px 60px;
+      }
+
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        color: #5c6066;
+        font-family: "Roboto Mono", "Noto Sans Thai", monospace;
+        font-size: 19px;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .eyebrow::before {
+        flex: none;
+        width: 44px;
+        height: 4px;
+        background: #d02c23;
+        content: "";
+      }
+
+      .text {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        justify-content: center;
+        min-height: 0;
+        overflow: hidden;
+        padding: 20px 0;
+      }
+
+      .title {
+        font-family: "Roboto Condensed", "Noto Sans Thai", sans-serif;
+        font-weight: 700;
+        line-height: 1.04;
+        text-transform: uppercase;
+        text-wrap: balance;
+      }
+
+      /* Thai stacks vowels and tone marks above and below the line */
+      :lang(th) .title { line-height: 1.32; }
+      :lang(th) .eyebrow { letter-spacing: 0.04em; }
+
+      .subtitle {
+        margin-top: 18px;
+        color: #5c6066;
+        font-size: 28px;
+        line-height: 1.3;
+      }
+
+      .subtitle:empty { display: none; }
+
+
+      .photo {
+        width: 100%;
+        height: 630px;
+        object-fit: cover;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="panel">
+      <p class="eyebrow"></p>
+
+      <div class="text">
+        <h1 class="title"></h1>
+        <p class="subtitle"></p>
+      </div>
+    </div>
+
+    <img class="photo" alt="">
+  </body>
+</html>

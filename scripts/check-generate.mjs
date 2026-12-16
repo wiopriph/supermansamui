@@ -48,6 +48,20 @@ for (const page of ['index.html', 'ru/index.html', 'th/index.html']) {
   if (!html.includes('Superman Samui')) errors.push(`suspicious content: ${page}`);
 }
 
+// Every page names its link preview card in og:image; the card is drawn by `npm run og`.
+for (const sitemap of readdirSync(join(OUT, '__sitemap__'))) {
+  const xml = readFileSync(join(OUT, '__sitemap__', sitemap), 'utf8');
+
+  for (const match of xml.matchAll(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/g)) {
+    const html = readFileSync(join(OUT, match[1], 'index.html'), 'utf8');
+    const card = html.match(/<meta property="og:image" content="https?:\/\/[^/]+([^"]+)"/);
+
+    if (!card || !existsSync(join(OUT, card[1]))) {
+      errors.push(`missing preview card for ${match[1] || '/'} - run \`npm run og\``);
+    }
+  }
+}
+
 if (errors.length) {
   for (const e of errors) console.error(`✗ ${e}`);
   process.exit(1);

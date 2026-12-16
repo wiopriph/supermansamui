@@ -97,6 +97,8 @@ const jsonLd = computed(() => ({
   ],
 }));
 
+const previewMeta = useSharePreview(OG_IMAGE);
+
 useHead(() => {
   const title = t('seo.title');
   const description = t('seo.description');
@@ -113,15 +115,11 @@ useHead(() => {
       { property: 'og:title', content: title },
       { property: 'og:description', content: description },
       { property: 'og:url', content: canonicalUrl.value },
-      { property: 'og:image', content: OG_IMAGE },
-      { property: 'og:image:width', content: '960' },
-      { property: 'og:image:height', content: '466' },
       { property: 'og:image:alt', content: t('seo.imageAlt') },
 
-      { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'twitter:title', content: title },
       { name: 'twitter:description', content: description },
-      { name: 'twitter:image', content: OG_IMAGE },
+      ...previewMeta.value,
     ],
     script: [
       {

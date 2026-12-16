@@ -153,6 +153,8 @@ const jsonLd = computed(() => {
   };
 });
 
+const previewMeta = useSharePreview(() => equipment.value?.image ?? '');
+
 useHead(() => {
   if (!equipment.value) return {};
 
@@ -165,8 +167,10 @@ useHead(() => {
       { name: 'description', content: localeData.value.summary },
       { property: 'og:title', content: title },
       { property: 'og:description', content: localeData.value.summary },
-      { property: 'og:image', content: `${SITE_URL}${equipment.value.image}` },
       { property: 'og:type', content: 'website' },
+      { name: 'twitter:title', content: title },
+      { name: 'twitter:description', content: localeData.value.summary },
+      ...previewMeta.value,
     ],
     script: [{ key: 'equipment-schema', type: 'application/ld+json', innerHTML: JSON.stringify(jsonLd.value) }],
   };
