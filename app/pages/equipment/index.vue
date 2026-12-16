@@ -46,7 +46,7 @@ const summary = computed(() => [
 ]);
 
 const BASE_URL = 'https://supermansamui.com';
-const OG_IMAGE = `${BASE_URL}/images/services/excavators/hero.webp`;
+const OG_IMAGE = `${BASE_URL}/images/previews/excavator-fleet-lineup.webp`;
 
 const canonicalUrl = computed(() => {
   const prefix = locale.value === 'en' ? '' : `/${locale.value}`;

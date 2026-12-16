@@ -165,7 +165,7 @@ useServiceSeo({
   prefix: 'excavator',
   schemaNameKey: 'excavator.seo.title',
   image: {
-    url: 'https://supermansamui.com/images/services/excavators/hero.webp',
+    url: 'https://supermansamui.com/images/previews/excavator-backfilling-foundation.webp',
     width: '960',
     height: '466',
   },

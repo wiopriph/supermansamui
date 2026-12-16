@@ -86,7 +86,7 @@ const resetFilters = () => {
   activeDistrict.value = null;
 };
 
-const previewMeta = useSharePreview('/images/services/land-clearing/hero.webp');
+const previewMeta = useSharePreview('/images/previews/septic-pit-from-excavator-cab.webp');
 
 useHead(() => ({
   title: t('seo.title'),
