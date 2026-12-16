@@ -157,6 +157,21 @@
 
 
 /* Long-form case study text rendered from markdown */
+/* Photo zoom on hover of the parent .group. The image stays on its own layer:
+   without it the browser re-snaps it to whole pixels when the transition ends */
+@utility photo-zoom {
+  transform: translateZ(0) scale(1);
+  backface-visibility: hidden;
+  will-change: transform;
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    :where(.group):hover & {
+      transform: translateZ(0) scale(1.04);
+    }
+  }
+}
+
 @layer components {
   .project-prose {
     font-size: 1.0625rem;

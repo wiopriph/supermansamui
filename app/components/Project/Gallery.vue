@@ -101,7 +101,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
               :src="item.src"
               :alt="item.alt"
               loading="lazy"
-              class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+              class="h-full w-full object-cover photo-zoom"
             >
 
             <span class="data-label absolute top-0 left-0 bg-default/90 px-2 py-1.5 text-highlighted">

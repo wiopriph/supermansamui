@@ -146,7 +146,7 @@ const onPhoneClick = () => {
         :src="project?.cover || fallbackImage"
         :alt="project?.title || title"
         fetchpriority="high"
-        class="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.02] lg:aspect-[5/4.4]"
+        class="aspect-[4/3] w-full object-cover photo-zoom lg:aspect-[5/4.4]"
       >
 
       <div
