@@ -136,7 +136,7 @@ useHead(() => {
   "ru": {
     "seo": {
       "title": "Аренда строительной техники на Самуи",
-      "description": "Собственный парк техники Superman Samui на Ко Самуи: 5 экскаваторов, 5 грузовиков, трактор. Технические характеристики, стоимость аренды и фотографии каждой единицы.",
+      "description": "Собственный парк техники Superman Samui на Ко Самуи: 5 экскаваторов, 6 грузовиков, трактор. Технические характеристики, стоимость аренды и фотографии каждой единицы.",
       "keywords": "строительная техника Самуи, аренда экскаватора Самуи, самосвал Ко Самуи, трактор аренда Самуи, строительные работы Самуи, Superman Samui техника",
       "imageAlt": "Строительная техника Superman Samui на Ко Самуи",
       "intro": "Весь парк находится в собственности компании и постоянно базируется на Ко Самуи - без посредников и ожидания доставки с материка. Операторы работают с этой техникой каждый день, поэтому мы гарантируем точные сроки и предсказуемое качество работ."
@@ -174,7 +174,7 @@ useHead(() => {
   "en": {
     "seo": {
       "title": "Construction Equipment Rental on Koh Samui",
-      "description": "Superman Samui owns and operates 11 machines on Koh Samui: 5 excavators, 5 trucks and a tractor. Full specifications, rental rates and photos for every unit.",
+      "description": "Superman Samui owns and operates 12 machines on Koh Samui: 5 excavators, 6 trucks and a tractor. Full specifications, rental rates and photos for every unit.",
       "keywords": "construction equipment Koh Samui, excavator rental Samui, dump truck rental Samui, tractor Samui, earthworks machinery Samui, Superman Samui equipment",
       "imageAlt": "Superman Samui construction equipment fleet on Koh Samui",
       "intro": "All machinery is company-owned and permanently based on Koh Samui - no middlemen, no waiting for mainland deliveries. Our operators work with these machines daily, so you get reliable schedules and consistent quality on every job."
@@ -212,7 +212,7 @@ useHead(() => {
   "th": {
     "seo": {
       "title": "เครื่องจักรก่อสร้าง เกาะสมุย - รถขุด รถดั๊มพ์ แทรกเตอร์",
-      "description": "Superman Samui มีเครื่องจักร 11 คันบนเกาะสมุย: รถขุด 5 คัน รถบรรทุก 5 คัน และแทรกเตอร์ พร้อมสเปค ราคา และรูปภาพ",
+      "description": "Superman Samui มีเครื่องจักร 12 คันบนเกาะสมุย: รถขุด 5 คัน รถบรรทุก 6 คัน และแทรกเตอร์ พร้อมสเปค ราคา และรูปภาพ",
       "keywords": "เครื่องจักรก่อสร้างเกาะสมุย, เช่ารถขุดสมุย, รถดั๊มพ์สมุย, แทรกเตอร์สมุย, งานดินสมุย, Superman Samui",
       "imageAlt": "เครื่องจักรก่อสร้าง Superman Samui บนเกาะสมุย",
       "intro": "เครื่องจักรทั้งหมดเป็นของบริษัทและประจำอยู่บนเกาะสมุย ไม่มีตัวกลาง ไม่ต้องรอขนส่งจากแผ่นดินใหญ่ ผู้ควบคุมของเราทำงานกับเครื่องจักรเหล่านี้ทุกวัน จึงรับประกันตารางงานที่แม่นยำและคุณภาพงานที่สม่ำเสมอ"

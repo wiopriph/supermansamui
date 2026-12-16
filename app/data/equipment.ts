@@ -388,6 +388,58 @@ export const EQUIPMENT: Equipment[] = [
   },
 
   {
+    id: 'hino-ranger-fc',
+    category: 'truck',
+    name: 'Hino Ranger FC',
+    image: '/images/equipment/trucks/hino_ranger_fc.webp',
+    gallery: [
+      '/images/equipment/trucks/hino_ranger_fc.webp',
+      '/images/equipment/trucks/hino_ranger_fc_2.webp',
+    ],
+    prices: { trip: 1500, shift: 5500 },
+    specs: {
+      payload: '4 t',
+      axles: '4×2',
+      bodyType: 'Tipper / dump',
+    },
+    services: ['truck', 'earthworks', 'land-clearing', 'site-preparation'],
+    i18n: {
+      en: {
+        type: 'Dump truck · 4 t',
+        summary: 'Six-wheel dump truck for soil, sand and gravel, available by trip or shift.',
+        description: 'A six-wheel dump truck for removing soil and delivering sand, gravel or fill. It covers everyday hauling on private plots and building sites, working alone or alongside an excavator. Individual trips or shift rental can be arranged. Before booking, we confirm the material, route, loading arrangements and unloading point, which determine the load and transport cost.',
+        features: [
+          'Soil removal after excavation',
+          'Sand, gravel and fill deliveries',
+          'Individual trips or shift rental',
+          'Coordinated with excavator loading',
+        ],
+      },
+      ru: {
+        type: 'Самосвал · 4 т',
+        summary: 'Шестиколёсный самосвал для грунта, песка и щебня: разовые рейсы или работа на смену.',
+        description: 'Шестиколёсный самосвал для вывоза грунта и доставки песка, щебня или материала для отсыпки. Закрывает повседневные перевозки на частных участках и стройплощадках, работает сам или в паре с экскаватором. Можно согласовать отдельные рейсы или работу на смену. Перед заказом уточним материал, маршрут, условия погрузки и место выгрузки — от них зависят загрузка и стоимость перевозки.',
+        features: [
+          'Вывоз грунта после земляных работ',
+          'Доставка песка, щебня и материала для отсыпки',
+          'Разовые рейсы или работа на смену',
+          'Подача под погрузку экскаватором',
+        ],
+      },
+      th: {
+        type: 'รถดั๊มพ์ · 4 ตัน',
+        summary: 'รถดั๊มพ์หกล้อสำหรับขนดิน ทราย และหิน เลือกงานรายเที่ยวหรือเป็นกะได้',
+        description: 'รถดั๊มพ์หกล้อสำหรับขนดินออกและส่งทราย หิน หรือวัสดุถม รองรับงานขนส่งประจำวันในที่ดินส่วนบุคคลและไซต์ก่อสร้าง ทำงานเดี่ยวหรือคู่กับรถขุดได้ เลือกตกลงเป็นรายเที่ยวหรือเหมาทำงานเป็นกะได้ ก่อนจองเราจะสอบถามชนิดวัสดุ เส้นทาง วิธีขึ้นของ และจุดลงวัสดุ ซึ่งมีผลต่อปริมาณบรรทุกและค่าขนส่ง',
+        features: [
+          'ขนดินที่ได้จากงานขุดออก',
+          'ส่งทราย หิน และวัสดุถม',
+          'ตกลงงานรายเที่ยวหรือเป็นกะได้',
+          'ประสานการตักขึ้นรถด้วยรถขุด',
+        ],
+      },
+    },
+  },
+  {
     id: 'hino-300',
     category: 'truck',
     name: 'Hino 300',
