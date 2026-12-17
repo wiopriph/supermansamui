@@ -102,7 +102,7 @@ const listPagePaths = () => {
 };
 
 const describePage = (pagePath) => {
-  const html = readFileSync(join(BUILD_DIR, pagePath, 'index.html'), 'utf8');
+  const html = readFileSync(join(BUILD_DIR, pagePath ? `${pagePath}.html` : 'index.html'), 'utf8');
   const segments = pagePath.split('/').filter(Boolean);
   const locale = PREFIXED_LOCALES.includes(segments[0]) ? segments.shift() : 'en';
   const section = sectionOf(segments);

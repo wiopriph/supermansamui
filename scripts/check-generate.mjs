@@ -7,14 +7,14 @@ const OUT = '.output/public';
 
 const REQUIRED_PAGES = [
   'index.html',
-  'ru/index.html',
-  'th/index.html',
+  'ru.html',
+  'th.html',
   '404.html',
-  'projects/index.html',
-  'ru/projects/index.html',
-  'th/projects/index.html',
-  'equipment/index.html',
-  'services/earthworks/index.html',
+  'projects.html',
+  'ru/projects.html',
+  'th/projects.html',
+  'equipment.html',
+  'services/earthworks.html',
   'sitemap_index.xml',
   'robots.txt',
 ];
@@ -37,13 +37,13 @@ const slugs = readdirSync('content/projects/en')
 
 for (const slug of slugs) {
   for (const prefix of ['', 'ru/', 'th/']) {
-    const page = `${prefix}projects/${slug}/index.html`;
+    const page = `${prefix}projects/${slug}.html`;
     if (!existsSync(join(OUT, page))) errors.push(`missing project page: ${page}`);
   }
 }
 
 // A page that prerendered as an error shell is as bad as a missing one.
-for (const page of ['index.html', 'ru/index.html', 'th/index.html']) {
+for (const page of ['index.html', 'ru.html', 'th.html']) {
   const html = readFileSync(join(OUT, page), 'utf8');
   if (!html.includes('Superman Samui')) errors.push(`suspicious content: ${page}`);
 }
@@ -53,7 +53,8 @@ for (const sitemap of readdirSync(join(OUT, '__sitemap__'))) {
   const xml = readFileSync(join(OUT, '__sitemap__', sitemap), 'utf8');
 
   for (const match of xml.matchAll(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/g)) {
-    const html = readFileSync(join(OUT, match[1], 'index.html'), 'utf8');
+    const pagePath = match[1].replace(/\/$/, '');
+    const html = readFileSync(join(OUT, pagePath ? `${pagePath}.html` : 'index.html'), 'utf8');
     const card = html.match(/<meta property="og:image" content="https?:\/\/[^/]+([^"]+)"/);
 
     if (!card || !existsSync(join(OUT, card[1]))) {

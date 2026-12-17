@@ -62,6 +62,9 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       crawlLinks: true,
+      // Pages as /path.html, not /path/index.html: the host then serves /path itself
+      // instead of redirecting it to /path/, which the canonical and sitemap URLs do not use
+      autoSubfolderIndex: false,
     },
   },
 
