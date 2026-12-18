@@ -1,3 +1,21 @@
 User-Agent: *
+Allow: /
 
+# AI assistants and AI search: welcome to read and cite the site
+User-Agent: GPTBot
+User-Agent: OAI-SearchBot
+User-Agent: ChatGPT-User
+User-Agent: ClaudeBot
+User-Agent: Claude-SearchBot
+User-Agent: Claude-User
+User-Agent: PerplexityBot
+User-Agent: Perplexity-User
+User-Agent: Google-Extended
+User-Agent: Applebot-Extended
+User-Agent: Amazonbot
+User-Agent: Meta-ExternalAgent
+User-Agent: CCBot
+Allow: /
+
+# Summary of the site for language models: https://supermansamui.com/llms.txt
 Sitemap: https://supermansamui.com/sitemap_index.xml
