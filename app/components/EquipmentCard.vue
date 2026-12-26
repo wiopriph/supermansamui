@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Equipment } from '~/data/equipment';
+import { getMainRate, type Equipment } from '~/data/equipment';
 
 
 const props = defineProps<{
@@ -18,11 +18,20 @@ const texts = computed(() => textsFor(props.machine));
 const specs = computed(() => rowsFor(props.machine).slice(0, 3));
 
 const rate = computed(() => {
-  const { hour, trip } = props.machine.prices;
+  const { unit, price } = getMainRate(props.machine);
 
-  return hour ?
-    { value: formatBaht(hour), unit: t('hour') } :
-    { value: formatBaht(trip ?? 0), unit: t('trip') };
+  return { value: formatBaht(price), unit: t(unit) };
+});
+
+// Trucks lead with the trip price, so their hourly rate goes next to the shift
+const extraRates = computed(() => {
+  const { hour, shift } = props.machine.prices;
+  const isHourExtra = Boolean(hour) && getMainRate(props.machine).unit === 'trip';
+
+  return [
+    ...(isHourExtra ? [t('hourRate', { price: formatBaht(hour ?? 0) })] : []),
+    ...(shift ? [t('shift', { price: formatBaht(shift) })] : []),
+  ].join(' · ');
 });
 </script>
 
@@ -31,17 +40,20 @@ const rate = computed(() => {
   "ru": {
     "hour": "час",
     "trip": "рейс",
-    "shift": "Смена {price}"
+    "shift": "Смена {price}",
+    "hourRate": "Час {price}"
   },
   "en": {
     "hour": "hour",
     "trip": "trip",
-    "shift": "Shift {price}"
+    "shift": "Shift {price}",
+    "hourRate": "Hour {price}"
   },
   "th": {
     "hour": "ชม.",
     "trip": "เที่ยว",
-    "shift": "เหมาวัน {price}"
+    "shift": "เหมาวัน {price}",
+    "hourRate": "ชม. {price}"
   }
 }
 </i18n>
@@ -108,8 +120,8 @@ const rate = computed(() => {
     </dl>
 
     <div
-      class="mt-auto flex items-baseline justify-between"
-      :class="isCompact ? 'order-3 flex-wrap gap-x-3 gap-y-1 pt-3' : 'gap-4 pt-4'"
+      class="mt-auto flex flex-wrap items-baseline justify-between gap-y-1"
+      :class="isCompact ? 'order-3 gap-x-3 pt-3' : 'gap-x-4 pt-4'"
     >
       <p
         class="font-display font-bold whitespace-nowrap text-highlighted"
@@ -119,7 +131,7 @@ const rate = computed(() => {
       </p>
 
       <p class="font-mono text-xs whitespace-nowrap text-muted">
-        {{ t('shift', { price: formatBaht(machine.prices.shift) }) }}
+        {{ extraRates }}
       </p>
     </div>
   </NuxtLink>

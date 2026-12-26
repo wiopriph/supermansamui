@@ -28,7 +28,8 @@ export type EquipmentSpecs = {
 
 export type EquipmentPrices = {
   hour?: number;
-  shift: number;
+  // Trucks in the catalogue are hired per trip or per hour only
+  shift?: number;
   trip?: number;
 };
 
@@ -397,7 +398,7 @@ export const EQUIPMENT: Equipment[] = [
       '/images/equipment/trucks/hino_ranger_fc.webp',
       '/images/equipment/trucks/hino_ranger_fc_2.webp',
     ],
-    prices: { trip: 1500, shift: 5500 },
+    prices: { hour: 1000, trip: 1500 },
     specs: {
       payload: '4 t',
       axles: '4×2',
@@ -407,34 +408,34 @@ export const EQUIPMENT: Equipment[] = [
     i18n: {
       en: {
         type: 'Dump truck · 4 t',
-        summary: 'Six-wheel dump truck for soil, sand and gravel, available by trip or shift.',
-        description: 'A six-wheel dump truck for removing soil and delivering sand, gravel or fill. It covers everyday hauling on private plots and building sites, working alone or alongside an excavator. Individual trips or shift rental can be arranged. Before booking, we confirm the material, route, loading arrangements and unloading point, which determine the load and transport cost.',
+        summary: 'Six-wheel dump truck for soil, sand and gravel, available by trip or by the hour.',
+        description: 'A six-wheel dump truck for removing soil and delivering sand, gravel or fill. It covers everyday hauling on private plots and building sites, working alone or alongside an excavator. Individual trips or hourly hire can be arranged. Before booking, we confirm the material, route, loading arrangements and unloading point, which determine the load and transport cost.',
         features: [
           'Soil removal after excavation',
           'Sand, gravel and fill deliveries',
-          'Individual trips or shift rental',
+          'Individual trips or hourly hire',
           'Coordinated with excavator loading',
         ],
       },
       ru: {
         type: 'Самосвал · 4 т',
-        summary: 'Шестиколёсный самосвал для грунта, песка и щебня: разовые рейсы или работа на смену.',
-        description: 'Шестиколёсный самосвал для вывоза грунта и доставки песка, щебня или материала для отсыпки. Закрывает повседневные перевозки на частных участках и стройплощадках, работает сам или в паре с экскаватором. Можно согласовать отдельные рейсы или работу на смену. Перед заказом уточним материал, маршрут, условия погрузки и место выгрузки — от них зависят загрузка и стоимость перевозки.',
+        summary: 'Шестиколёсный самосвал для грунта, песка и щебня: разовые рейсы или почасовая работа.',
+        description: 'Шестиколёсный самосвал для вывоза грунта и доставки песка, щебня или материала для отсыпки. Закрывает повседневные перевозки на частных участках и стройплощадках, работает сам или в паре с экскаватором. Можно согласовать отдельные рейсы или почасовую работу. Перед заказом уточним материал, маршрут, условия погрузки и место выгрузки — от них зависят загрузка и стоимость перевозки.',
         features: [
           'Вывоз грунта после земляных работ',
           'Доставка песка, щебня и материала для отсыпки',
-          'Разовые рейсы или работа на смену',
+          'Разовые рейсы или почасовая работа',
           'Подача под погрузку экскаватором',
         ],
       },
       th: {
         type: 'รถดั๊มพ์ · 4 ตัน',
-        summary: 'รถดั๊มพ์หกล้อสำหรับขนดิน ทราย และหิน เลือกงานรายเที่ยวหรือเป็นกะได้',
-        description: 'รถดั๊มพ์หกล้อสำหรับขนดินออกและส่งทราย หิน หรือวัสดุถม รองรับงานขนส่งประจำวันในที่ดินส่วนบุคคลและไซต์ก่อสร้าง ทำงานเดี่ยวหรือคู่กับรถขุดได้ เลือกตกลงเป็นรายเที่ยวหรือเหมาทำงานเป็นกะได้ ก่อนจองเราจะสอบถามชนิดวัสดุ เส้นทาง วิธีขึ้นของ และจุดลงวัสดุ ซึ่งมีผลต่อปริมาณบรรทุกและค่าขนส่ง',
+        summary: 'รถดั๊มพ์หกล้อสำหรับขนดิน ทราย และหิน เลือกงานรายเที่ยวหรือรายชั่วโมงได้',
+        description: 'รถดั๊มพ์หกล้อสำหรับขนดินออกและส่งทราย หิน หรือวัสดุถม รองรับงานขนส่งประจำวันในที่ดินส่วนบุคคลและไซต์ก่อสร้าง ทำงานเดี่ยวหรือคู่กับรถขุดได้ เลือกตกลงเป็นรายเที่ยวหรือเหมาทำงานรายชั่วโมงได้ ก่อนจองเราจะสอบถามชนิดวัสดุ เส้นทาง วิธีขึ้นของ และจุดลงวัสดุ ซึ่งมีผลต่อปริมาณบรรทุกและค่าขนส่ง',
         features: [
           'ขนดินที่ได้จากงานขุดออก',
           'ส่งทราย หิน และวัสดุถม',
-          'ตกลงงานรายเที่ยวหรือเป็นกะได้',
+          'ตกลงงานรายเที่ยวหรือรายชั่วโมงได้',
           'ประสานการตักขึ้นรถด้วยรถขุด',
         ],
       },
@@ -446,7 +447,7 @@ export const EQUIPMENT: Equipment[] = [
     name: 'Hino 300',
     image: '/images/equipment/trucks/hino_300.webp',
     gallery: ['/images/equipment/trucks/hino_300.webp'],
-    prices: { trip: 1500, shift: 5500 },
+    prices: { hour: 1000, trip: 1500 },
     specs: {
       payload: '5 t',
       bodyVolume: '5 m³',
@@ -459,34 +460,34 @@ export const EQUIPMENT: Equipment[] = [
     i18n: {
       en: {
         type: 'Dump truck · 5 t',
-        summary: 'Dump truck for sand, gravel and soil, available by trip or shift.',
-        description: 'A dump truck for soil removal and deliveries of sand, gravel or fill. Suited to regular hauling during house construction, access work and land grading. Individual trips or shift rental can be arranged. Before booking, we confirm the material, route, loading arrangements and unloading point, which determine the load and transport cost.',
+        summary: 'Dump truck for sand, gravel and soil, available by trip or by the hour.',
+        description: 'A dump truck for soil removal and deliveries of sand, gravel or fill. Suited to regular hauling during house construction, access work and land grading. Individual trips or hourly hire can be arranged. Before booking, we confirm the material, route, loading arrangements and unloading point, which determine the load and transport cost.',
         features: [
           'Sand, gravel and soil deliveries',
           'Removal of excavated material',
-          'Individual trips or shift rental',
+          'Individual trips or hourly hire',
           'Coordinated with excavator loading',
         ],
       },
       ru: {
         type: 'Самосвал · 5 т',
-        summary: 'Самосвал для песка, щебня и грунта: разовые рейсы или работа на смену.',
-        description: 'Самосвал для вывоза грунта и доставки песка, щебня или материала для отсыпки. Подойдёт для регулярных перевозок при строительстве дома, устройстве подъезда и планировке участка. Можно согласовать отдельные рейсы или работу на смену. Перед заказом уточним материал, маршрут, условия погрузки и место выгрузки — от них зависят загрузка и стоимость перевозки.',
+        summary: 'Самосвал для песка, щебня и грунта: разовые рейсы или почасовая работа.',
+        description: 'Самосвал для вывоза грунта и доставки песка, щебня или материала для отсыпки. Подойдёт для регулярных перевозок при строительстве дома, устройстве подъезда и планировке участка. Можно согласовать отдельные рейсы или почасовую работу. Перед заказом уточним материал, маршрут, условия погрузки и место выгрузки — от них зависят загрузка и стоимость перевозки.',
         features: [
           'Доставка песка, щебня и грунта',
           'Вывоз материала после земляных работ',
-          'Разовые рейсы или работа на смену',
+          'Разовые рейсы или почасовая работа',
           'Подача под погрузку экскаватором',
         ],
       },
       th: {
         type: 'รถดั๊มพ์ · 5 ตัน',
-        summary: 'รถดั๊มพ์ขนทราย หิน และดิน เลือกงานรายเที่ยวหรือเป็นกะได้',
-        description: 'รถดั๊มพ์สำหรับขนดินออกและส่งทราย หิน หรือวัสดุถม เหมาะกับงานขนส่งต่อเนื่องระหว่างสร้างบ้าน ทำทางเข้า และปรับที่ดิน เลือกตกลงเป็นรายเที่ยวหรือเหมาทำงานเป็นกะได้ ก่อนจองเราจะสอบถามชนิดวัสดุ เส้นทาง วิธีขึ้นของ และจุดลงวัสดุ ซึ่งมีผลต่อปริมาณบรรทุกและค่าขนส่ง',
+        summary: 'รถดั๊มพ์ขนทราย หิน และดิน เลือกงานรายเที่ยวหรือรายชั่วโมงได้',
+        description: 'รถดั๊มพ์สำหรับขนดินออกและส่งทราย หิน หรือวัสดุถม เหมาะกับงานขนส่งต่อเนื่องระหว่างสร้างบ้าน ทำทางเข้า และปรับที่ดิน เลือกตกลงเป็นรายเที่ยวหรือเหมาทำงานรายชั่วโมงได้ ก่อนจองเราจะสอบถามชนิดวัสดุ เส้นทาง วิธีขึ้นของ และจุดลงวัสดุ ซึ่งมีผลต่อปริมาณบรรทุกและค่าขนส่ง',
         features: [
           'ส่งทราย หิน และดิน',
           'ขนวัสดุที่ได้จากงานขุดออก',
-          'ตกลงงานรายเที่ยวหรือเป็นกะได้',
+          'ตกลงงานรายเที่ยวหรือรายชั่วโมงได้',
           'ประสานการตักขึ้นรถด้วยรถขุด',
         ],
       },
@@ -607,7 +608,7 @@ export const EQUIPMENT: Equipment[] = [
     name: 'Nissan CWA12M',
     image: '/images/equipment/trucks/nissan_cwa12m.webp',
     gallery: ['/images/equipment/trucks/nissan_cwa12m.webp'],
-    prices: { trip: 2500, shift: 8000 },
+    prices: { hour: 1500, trip: 2500 },
     specs: {
       payload: '10 t',
       gvw: '20 000 kg',
@@ -786,6 +787,17 @@ export function getEquipmentByService(service: string): Equipment[] {
 
 export function getListedEquipment(): Equipment[] {
   return EQUIPMENT.filter(item => !item.isUnlisted);
+}
+
+/** Headline rate: trucks are quoted per trip first, other machines per hour */
+export function getMainRate(machine: Equipment): { unit: 'hour' | 'trip'; price: number } {
+  const { hour, trip, shift } = machine.prices;
+
+  if (trip && (machine.category === 'truck' || !hour)) {
+    return { unit: 'trip', price: trip };
+  }
+
+  return { unit: 'hour', price: hour ?? shift ?? 0 };
 }
 
 export function getListedEquipmentByCategory(category: EquipmentCategory): Equipment[] {

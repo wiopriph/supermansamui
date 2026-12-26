@@ -23,13 +23,13 @@ const items = computed(() => {
   // Every machine can work on any site job; rental pages count only their own category
   const machines = getListedEquipment().filter(machine => !category || machine.category === category);
   const prices = machines
-    .map(machine => (isTruckService ? machine.prices.trip : machine.prices.hour))
+    .map(machine => machine.prices.hour)
     .filter(price => price !== undefined);
 
   return [
     { value: `${JOBS_IN_YEAR}+`, label: t('jobs') },
     { value: String(machines.length), label: t(category ? `machines.${category}` : 'machines.all') },
-    { value: t('from', { price: formatBaht(Math.min(...prices)) }), label: t(isTruckService ? 'perTrip' : 'perHour') },
+    { value: t('from', { price: formatBaht(Math.min(...prices)) }), label: t(isTruckService ? 'perTruckHour' : 'perHour') },
     { value: `${GOOGLE_RATING.toFixed(1)} ★`, label: t('rating'), to: GOOGLE_MAPS_URL },
   ];
 });
@@ -42,7 +42,7 @@ const items = computed(() => {
     "machines": { "all": "своих машин с операторами: экскаваторы, самосвалы, трактор", "excavator": "своих экскаваторов от 3 до 13 тонн, с операторами", "truck": "своих грузовиков от 4 до 10 тонн, с водителями" },
     "from": "от {price}",
     "perHour": "за час работы экскаватора с оператором",
-    "perTrip": "за рейс грузовика с водителем",
+    "perTruckHour": "за час работы грузовика с водителем",
     "rating": "оценка на Google Maps"
   },
   "en": {
@@ -50,7 +50,7 @@ const items = computed(() => {
     "machines": { "all": "of our own machines with operators: excavators, dump trucks, a tractor", "excavator": "of our own excavators from 3 to 13 tonnes, with operators", "truck": "of our own trucks from 4 to 10 tonnes, with drivers" },
     "from": "from {price}",
     "perHour": "per hour for an excavator with operator",
-    "perTrip": "per trip for a truck with driver",
+    "perTruckHour": "per hour for a truck with driver",
     "rating": "rating on Google Maps"
   },
   "th": {
@@ -58,7 +58,7 @@ const items = computed(() => {
     "machines": { "all": "เครื่องจักรของเราเองพร้อมคนขับ: รถขุด รถดั๊ม และรถไถ", "excavator": "รถขุดของเราเอง ขนาด 3 ถึง 13 ตัน พร้อมคนขับ", "truck": "รถบรรทุกของเราเอง ขนาด 4 ถึง 10 ตัน พร้อมคนขับ" },
     "from": "เริ่ม {price}",
     "perHour": "ต่อชั่วโมง รถขุดพร้อมคนขับ",
-    "perTrip": "ต่อเที่ยว รถบรรทุกพร้อมคนขับ",
+    "perTruckHour": "ต่อชั่วโมง รถบรรทุกพร้อมคนขับ",
     "rating": "คะแนนบน Google Maps"
   }
 }

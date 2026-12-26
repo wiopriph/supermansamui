@@ -17,8 +17,8 @@ const heroPrice = computed(() => {
   return {
     price: t('trucks.hero.price', { price: formatBaht(Math.min(...machines.map(machine => machine.prices.trip ?? Infinity))) }),
     note: t('trucks.hero.priceNote', {
-      shift: formatBaht(Math.min(...machines.map(machine => machine.prices.shift))),
-      hours: PRICING.delivery.excavatorFreeFromHours,
+      hour: formatBaht(Math.min(...machines.map(machine => machine.prices.hour ?? Infinity))),
+      minHours: PRICING.truckMinHours,
     }),
   };
 });
@@ -65,7 +65,7 @@ const equipmentItems = computed(() =>
       to: localePath({ name: 'equipment-slug', params: { slug: item.id } }),
       prices: [
         { label: t('trucks.equipment.prices.trip'), value: formatPrice(item.prices.trip!) },
-        { label: t('trucks.equipment.prices.day'), value: formatPrice(item.prices.shift) },
+        { label: t('trucks.equipment.prices.hour'), value: formatPrice(item.prices.hour!) },
       ],
     };
   }),
@@ -92,7 +92,7 @@ const includedItems = computed(() => [
   {
     icon: 'i-heroicons-user',
     title: t('trucks.included.driver.title'),
-    description: t('trucks.included.driver.description'),
+    description: t('trucks.included.driver.description', { minHours: PRICING.truckMinHours }),
   },
   {
     icon: 'i-heroicons-map',
@@ -153,8 +153,8 @@ useServiceSeo({
   serviceTypes,
   catalogItems: tasksItems,
   priceRange: {
-    low: Math.min(...getListedEquipmentByCategory('truck').map(e => e.prices.trip ?? e.prices.shift)),
-    high: Math.max(...getListedEquipmentByCategory('truck').map(e => e.prices.shift)),
+    low: Math.min(...getListedEquipmentByCategory('truck').flatMap(e => Object.values(e.prices))),
+    high: Math.max(...getListedEquipmentByCategory('truck').flatMap(e => Object.values(e.prices))),
   },
 });
 </script>
@@ -176,14 +176,14 @@ useServiceSeo({
       },
       "seo": {
         "title": "Самосвалы и грузоперевозки на Самуи",
-        "description": "Вывоз грунта и строительного мусора, доставка песка, щебня и грунта, перевозка техники на Самуи. Подберём грузовик и согласуем цену за рейс, смену или весь объём.",
+        "description": "Вывоз грунта и строительного мусора, доставка песка, щебня и грунта, перевозка техники на Самуи. Подберём грузовик и согласуем цену за рейс, за час или за весь объём.",
         "keywords": "самосвал самуи, грузоперевозки самуи, вывоз грунта самуи, вывоз строительного мусора самуи, доставка песка самуи, доставка щебня самуи, доставка грунта самуи, перевозка техники самуи"
       },
       "hero": {
         "title": "Самосвалы и грузоперевозки на Самуи",
         "description": "Самосвалы от 4 до 10 тонн и грузовик для перевозки техники. Вывозим грунт и мусор, привозим песок, щебень и стройматериалы.",
         "price": "от {price}/рейс",
-        "priceNote": "Смена от {shift}. Водитель включён."
+        "priceNote": "Почасовая работа от {hour}, заказ от {minHours} часов. Водитель включён."
       },
       "intro": "Перевозка на Самуи упирается не в расстояние, а в дорогу: крутой подъём, узкий сой, низкие провода. Поэтому сначала спрашиваем, куда ехать, и только потом, что везти. Если большой самосвал не пройдёт, возим малым и говорим заранее, сколько рейсов это добавит.",
       "tasks": {
@@ -215,7 +215,7 @@ useServiceSeo({
         "prices": {
           "thb": "{price} бат",
           "trip": "За рейс",
-          "day": "За смену"
+          "hour": "За час"
         }
       },
       "packages": {
@@ -236,8 +236,8 @@ useServiceSeo({
       "included": {
         "title": "Как считаем перевозку",
         "driver": {
-          "title": "Рейс или смена",
-          "description": "Рейс стоит от 1 500 ฿, смена от 5 500 ฿. Если рейсов много, смена обычно выгоднее."
+          "title": "Рейс или час",
+          "description": "Разовая перевозка считается за рейс, от 1 500 ฿. Если машина нужна на объекте надолго, берите по часам, от 1 000 ฿ в час. Почасовой заказ от {minHours} часов."
         },
         "routing": {
           "title": "Рейсы по объёму",
@@ -252,7 +252,7 @@ useServiceSeo({
         "title": "Частые вопросы",
         "q1": {
           "question": "От чего зависит стоимость перевозки?",
-          "answer": "От типа и количества груза, расстояния, выбранной машины и условий погрузки и выгрузки. Обычно считаем за рейс, для длительной работы — за смену или весь объём. Заранее уточним, входят ли в расчёт погрузка, материалы и плата за приём отходов."
+          "answer": "От типа и количества груза, расстояния, выбранной машины и условий погрузки и выгрузки. Обычно считаем за рейс, для длительной работы — по часам или за весь объём. Заранее уточним, входят ли в расчёт погрузка, материалы и плата за приём отходов."
         },
         "q2": {
           "question": "Что отправить для расчёта?",
@@ -272,7 +272,7 @@ useServiceSeo({
         },
         "q6": {
           "question": "Можно заказать машину на сегодня?",
-          "answer": "Если есть свободная подходящая машина и время на выполнение рейса. Напишите локацию и задачу — проверим возможность подачи. Для нескольких рейсов или работы на смену лучше договориться заранее."
+          "answer": "Если есть свободная подходящая машина и время на выполнение рейса. Напишите локацию и задачу — проверим возможность подачи. Для нескольких рейсов или почасовой работы лучше договориться заранее."
         },
         "q7": {
           "question": "Как заказать перевозку экскаватора или оборудования?",
@@ -319,14 +319,14 @@ useServiceSeo({
       },
       "seo": {
         "title": "Dump Truck & Hauling Services on Koh Samui",
-        "description": "Soil and construction waste removal, sand, gravel and fill delivery, and equipment transport on Koh Samui. Truck selection and pricing by trip, day or full job.",
+        "description": "Soil and construction waste removal, sand, gravel and fill delivery, and equipment transport on Koh Samui. Truck selection and pricing by trip, by the hour or for the full job.",
         "keywords": "dump truck koh samui, dump truck rental samui, hauling services samui, soil removal samui, construction waste removal samui, sand delivery samui, gravel delivery samui, equipment transport samui"
       },
       "hero": {
         "title": "Dump Truck & Hauling Services on Koh Samui",
         "description": "Dump trucks from 4 to 10 tonnes and a truck for moving machinery. We haul away soil and rubble and deliver sand, gravel and building materials.",
         "price": "from {price}/trip",
-        "priceNote": "Full shift from {shift}. Driver included."
+        "priceNote": "Hourly hire from {hour}, minimum {minHours} hours. Driver included."
       },
       "intro": "Haulage on Koh Samui is limited by the road, not the distance: a steep climb, a narrow soi, low cables. So we ask where the load is going before we ask what it is. If a big dump truck cannot get through, we use a small one and tell you up front how many extra trips that means.",
       "tasks": {
@@ -358,7 +358,7 @@ useServiceSeo({
         "prices": {
           "thb": "{price} THB",
           "trip": "Per trip",
-          "day": "Per day"
+          "hour": "Per hour"
         }
       },
       "packages": {
@@ -379,8 +379,8 @@ useServiceSeo({
       "included": {
         "title": "How we price haulage",
         "driver": {
-          "title": "Per trip or per shift",
-          "description": "A trip starts at 1,500 ฿, a shift at 5,500 ฿. With many trips, a shift usually works out cheaper."
+          "title": "Per trip or per hour",
+          "description": "A one-off haul is priced per trip, from 1,500 ฿. If you need the truck on site for longer, hire it by the hour, from 1,000 ฿. Hourly bookings start at {minHours} hours."
         },
         "routing": {
           "title": "Trips worked out from volume",
@@ -395,7 +395,7 @@ useServiceSeo({
         "title": "Frequently Asked Questions",
         "q1": {
           "question": "What determines the transport price?",
-          "answer": "Load type and quantity, distance, truck choice, and loading and unloading conditions. We usually charge per trip; longer jobs can be priced per day or for the full volume. We clarify whether loading, materials and waste disposal fees are included before starting."
+          "answer": "Load type and quantity, distance, truck choice, and loading and unloading conditions. We usually charge per trip; longer jobs can be priced by the hour or for the full volume. We clarify whether loading, materials and waste disposal fees are included before starting."
         },
         "q2": {
           "question": "What should I send for a quote?",
@@ -415,7 +415,7 @@ useServiceSeo({
         },
         "q6": {
           "question": "Can I book a truck for today?",
-          "answer": "If a suitable truck is available and there is time to complete the trip. Send your location and job details so we can check availability. For several trips or a full day, booking ahead is best."
+          "answer": "If a suitable truck is available and there is time to complete the trip. Send your location and job details so we can check availability. For several trips or hourly hire, booking ahead is best."
         },
         "q7": {
           "question": "How do I book excavator or equipment transport?",
@@ -462,14 +462,14 @@ useServiceSeo({
       },
       "seo": {
         "title": "รถดั๊มและบริการขนส่งบนเกาะสมุย",
-        "description": "ขนดินและเศษวัสดุก่อสร้างออก ส่งทราย หิน ดินถม และขนย้ายเครื่องจักรบนเกาะสมุย ช่วยเลือกรถและตกลงราคาต่อเที่ยว รายวัน หรือเหมางานก่อนเริ่ม",
+        "description": "ขนดินและเศษวัสดุก่อสร้างออก ส่งทราย หิน ดินถม และขนย้ายเครื่องจักรบนเกาะสมุย ช่วยเลือกรถและตกลงราคาต่อเที่ยว รายชั่วโมง หรือเหมางานก่อนเริ่ม",
         "keywords": "รถดั๊ม สมุย, รถบรรทุก สมุย, ขนดินออก สมุย, ขนขยะก่อสร้าง สมุย, ส่งทราย สมุย, ส่งหิน สมุย, ส่งดินถม สมุย, ขนย้ายเครื่องจักร สมุย"
       },
       "hero": {
         "title": "รถดั๊มและบริการขนส่งบนเกาะสมุย",
         "description": "รถดั๊มขนาด 4 ถึง 10 ตัน และรถบรรทุกสำหรับขนเครื่องจักร รับขนดินและเศษวัสดุออก ส่งทราย หิน และวัสดุก่อสร้าง",
         "price": "เริ่ม {price}/เที่ยว",
-        "priceNote": "เหมาวันเริ่ม {shift} รวมคนขับ"
+        "priceNote": "รายชั่วโมงเริ่ม {hour} ขั้นต่ำ {minHours} ชั่วโมง รวมคนขับ"
       },
       "intro": "การขนส่งบนเกาะสมุยติดที่สภาพถนน ไม่ใช่ระยะทาง ทั้งทางชัน ซอยแคบ และสายไฟต่ำ เราจึงถามก่อนว่าจะไปส่งที่ไหน แล้วค่อยถามว่าขนอะไร ถ้ารถดั๊มคันใหญ่เข้าไม่ได้ เราใช้คันเล็กและแจ้งล่วงหน้าว่าจะเพิ่มกี่เที่ยว",
       "tasks": {
@@ -501,7 +501,7 @@ useServiceSeo({
         "prices": {
           "thb": "{price} บาท",
           "trip": "ต่อเที่ยว",
-          "day": "ต่อวัน"
+          "hour": "ต่อชั่วโมง"
         }
       },
       "packages": {
@@ -522,8 +522,8 @@ useServiceSeo({
       "included": {
         "title": "เราคิดค่าขนส่งอย่างไร",
         "driver": {
-          "title": "รายเที่ยวหรือเหมาวัน",
-          "description": "เริ่มเที่ยวละ 1,500 ฿ เหมาวันเริ่ม 5,500 ฿ ถ้าต้องวิ่งหลายเที่ยว เหมาวันมักคุ้มกว่า"
+          "title": "รายเที่ยวหรือรายชั่วโมง",
+          "description": "งานขนครั้งเดียวคิดเป็นเที่ยว เริ่ม 1,500 ฿ หากต้องใช้รถที่หน้างานนาน คิดเป็นรายชั่วโมง เริ่มชั่วโมงละ 1,000 ฿ จ้างรายชั่วโมงขั้นต่ำ {minHours} ชั่วโมง"
         },
         "routing": {
           "title": "จำนวนเที่ยวตามปริมาตร",
@@ -538,7 +538,7 @@ useServiceSeo({
         "title": "คำถามที่พบบ่อย",
         "q1": {
           "question": "ค่าขนส่งขึ้นอยู่กับอะไรบ้าง?",
-          "answer": "ประเภทและปริมาณของ ระยะทาง รถที่ใช้ และเงื่อนไขขึ้นลงของ ส่วนใหญ่คิดต่อเที่ยว งานต่อเนื่องอาจคิดรายวันหรือเหมาทั้งหมด โดยแจ้งล่วงหน้าว่ารวมค่าตัก วัสดุ และค่ารับทิ้งเศษวัสดุหรือไม่"
+          "answer": "ประเภทและปริมาณของ ระยะทาง รถที่ใช้ และเงื่อนไขขึ้นลงของ ส่วนใหญ่คิดต่อเที่ยว งานต่อเนื่องอาจคิดรายชั่วโมงหรือเหมาทั้งหมด โดยแจ้งล่วงหน้าว่ารวมค่าตัก วัสดุ และค่ารับทิ้งเศษวัสดุหรือไม่"
         },
         "q2": {
           "question": "ต้องส่งอะไรเพื่อขอราคา?",
@@ -558,7 +558,7 @@ useServiceSeo({
         },
         "q6": {
           "question": "จองรถให้มาวันนี้ได้ไหม?",
-          "answer": "ได้หากมีรถที่เหมาะสมว่างและมีเวลาพอสำหรับเที่ยวงาน ส่งโลเคชันและรายละเอียดมาให้เราตรวจสอบ หากต้องการหลายเที่ยวหรือใช้งานทั้งวัน ควรจองล่วงหน้า"
+          "answer": "ได้หากมีรถที่เหมาะสมว่างและมีเวลาพอสำหรับเที่ยวงาน ส่งโลเคชันและรายละเอียดมาให้เราตรวจสอบ หากต้องการหลายเที่ยวหรือใช้งานรายชั่วโมง ควรจองล่วงหน้า"
         },
         "q7": {
           "question": "จองขนย้ายรถขุดหรืออุปกรณ์อย่างไร?",

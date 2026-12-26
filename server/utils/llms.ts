@@ -19,7 +19,7 @@ const SERVICES: { key: ServiceKey; title: string; description: string }[] = [
   {
     key: 'truck',
     title: 'Dump trucks and hauling',
-    description: 'Soil and construction waste removal, sand, gravel and fill delivery, equipment transport. Priced per trip, per shift or per job.',
+    description: 'Soil and construction waste removal, sand, gravel and fill delivery, equipment transport. Priced per trip, per hour or per job.',
   },
   {
     key: 'earthworks',
@@ -75,7 +75,7 @@ function formatPrices(machine: Equipment): string {
   return [
     hour ? `${formatBaht(hour)} per hour` : '',
     trip ? `${formatBaht(trip)} per trip` : '',
-    `${formatBaht(shift)} per shift`,
+    shift ? `${formatBaht(shift)} per shift` : '',
   ].filter(Boolean).join(', ');
 }
 
@@ -111,6 +111,7 @@ function intro(): string[] {
     '- Service area: all of Koh Samui',
     '- Machinery is hired with an operator; prices are in Thai baht (THB)',
     `- Excavator delivery is free for bookings of ${excavatorFreeFromHours} hours or more, otherwise ${formatBaht(excavator)}`,
+    `- Trucks are hired per trip or per hour; hourly bookings start at ${PRICING.truckMinHours} hours`,
     '- Scope and cost are agreed before work starts; quotes are free',
     '- Site languages: English (default), Russian (/ru), Thai (/th)',
     '',

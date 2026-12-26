@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Collections } from '@nuxt/content';
 import { PRICING } from '~/constants/pricing';
-import { getEquipmentById, getListedEquipment, type Equipment } from '~/data/equipment';
+import { getEquipmentById, getListedEquipment, getMainRate, type Equipment } from '~/data/equipment';
 
 
 const SITE_URL = 'https://supermansamui.com';
@@ -29,9 +29,11 @@ const passport = computed(() => specRows.value.slice(0, PASSPORT_SIZE));
 
 type PriceRow = { label: string; value: string; note?: string };
 
-const rateOf = (machine: Equipment) => (machine.prices.hour ?
-  t('perHour', { price: formatBaht(machine.prices.hour) }) :
-  t('perTrip', { price: formatBaht(machine.prices.trip ?? 0) }));
+const rateOf = (machine: Equipment) => {
+  const rate = getMainRate(machine);
+
+  return t(rate.unit === 'hour' ? 'perHour' : 'perTrip', { price: formatBaht(rate.price) });
+};
 
 const priceRows = computed<PriceRow[]>(() => {
   if (!equipment.value) {
@@ -41,15 +43,14 @@ const priceRows = computed<PriceRow[]>(() => {
   const { prices, category } = equipment.value;
   const rows: PriceRow[] = [];
 
-  if (prices.hour) {
-    rows.push({ label: t('prices.hour'), value: formatBaht(prices.hour) });
-  }
+  const hourRow = prices.hour ? [{ label: t('prices.hour'), value: formatBaht(prices.hour) }] : [];
+  const tripRow = prices.trip ? [{ label: t('prices.trip'), value: formatBaht(prices.trip) }] : [];
 
-  if (prices.trip) {
-    rows.push({ label: t('prices.trip'), value: formatBaht(prices.trip) });
-  }
+  rows.push(...(category === 'truck' ? [...tripRow, ...hourRow] : [...hourRow, ...tripRow]));
 
-  rows.push({ label: t('prices.shift'), value: formatBaht(prices.shift) });
+  if (prices.shift) {
+    rows.push({ label: t('prices.shift'), value: formatBaht(prices.shift) });
+  }
 
   if (category === 'excavator') {
     rows.push({
@@ -62,12 +63,20 @@ const priceRows = computed<PriceRow[]>(() => {
   return rows;
 });
 
-const heroPriceNote = computed(() => (equipment.value ?
-  t(`priceNote.${equipment.value.category}`, {
-    shift: formatBaht(equipment.value.prices.shift),
+const heroPriceNote = computed(() => {
+  if (!equipment.value) {
+    return '';
+  }
+
+  const { category, prices } = equipment.value;
+
+  return t(prices.shift ? `priceNote.${category}` : 'priceNote.hourly', {
+    shift: formatBaht(prices.shift ?? 0),
+    hour: formatBaht(prices.hour ?? 0),
     hours: PRICING.delivery.excavatorFreeFromHours,
-  }) :
-  ''));
+    minHours: PRICING.truckMinHours,
+  });
+});
 
 // ─── Related ─────────────────────────────────────────────────────────────────
 
@@ -87,7 +96,9 @@ const otherMachines = computed(() => getListedEquipment()
     to: localePath({ name: 'equipment-slug', params: { slug: machine.id } }),
     prices: [
       { label: t('rate'), value: rateOf(machine) },
-      { label: t('shift'), value: formatBaht(machine.prices.shift) },
+      machine.prices.shift ?
+        { label: t('shift'), value: formatBaht(machine.prices.shift) } :
+        { label: t('hour'), value: t('perHour', { price: formatBaht(machine.prices.hour ?? 0) }) },
     ],
   })));
 
@@ -134,8 +145,8 @@ const jsonLd = computed(() => {
         offers: {
           '@type': 'AggregateOffer',
           priceCurrency: 'THB',
-          lowPrice: equipment.value.prices.trip ?? equipment.value.prices.hour ?? equipment.value.prices.shift,
-          highPrice: equipment.value.prices.shift,
+          lowPrice: Math.min(...Object.values(equipment.value.prices)),
+          highPrice: Math.max(...Object.values(equipment.value.prices)),
           offerCount: priceRows.value.length,
         },
         brand: { '@type': 'Brand', name: equipment.value.name.split(' ')[0] },
@@ -202,6 +213,7 @@ useHead(() => {
     "priceNote": {
       "excavator": "Смена {shift}. Оператор включён, доставка бесплатно при заказе от {hours} часов.",
       "truck": "Смена {shift}. Водитель включён.",
+      "hourly": "Час {hour}, заказ от {minHours} часов. Водитель включён.",
       "tractor": "Смена {shift}. Оператор включён."
     },
     "included": {
@@ -213,6 +225,7 @@ useHead(() => {
     "perTrip": "{price}/рейс",
     "rate": "Тариф",
     "shift": "Смена",
+    "hour": "Час",
     "servicesTitle": "В каких работах участвует",
     "projectsNote": "Где {name} уже работал: задача, сроки и фото.",
     "others": {
@@ -248,6 +261,7 @@ useHead(() => {
     "priceNote": {
       "excavator": "Shift {shift}. Operator included, free delivery for bookings of {hours} hours or more.",
       "truck": "Shift {shift}. Driver included.",
+      "hourly": "Hour {hour}, minimum {minHours} hours. Driver included.",
       "tractor": "Shift {shift}. Operator included."
     },
     "included": {
@@ -259,6 +273,7 @@ useHead(() => {
     "perTrip": "{price}/trip",
     "rate": "Rate",
     "shift": "Full shift",
+    "hour": "Hour",
     "servicesTitle": "Jobs this machine works on",
     "projectsNote": "Where the {name} has already worked: the task, the timing and photos.",
     "others": {
@@ -294,6 +309,7 @@ useHead(() => {
     "priceNote": {
       "excavator": "เหมาวัน {shift} รวมคนขับ ส่งเครื่องฟรีเมื่อจ้าง {hours} ชั่วโมงขึ้นไป",
       "truck": "เหมาวัน {shift} รวมคนขับ",
+      "hourly": "ชั่วโมงละ {hour} ขั้นต่ำ {minHours} ชั่วโมง รวมคนขับ",
       "tractor": "เหมาวัน {shift} รวมคนขับ"
     },
     "included": {
@@ -305,6 +321,7 @@ useHead(() => {
     "perTrip": "{price}/เที่ยว",
     "rate": "อัตรา",
     "shift": "เหมาวัน",
+    "hour": "รายชั่วโมง",
     "servicesTitle": "งานที่ใช้เครื่องจักรคันนี้",
     "projectsNote": "งานที่ {name} เคยทำ พร้อมรายละเอียดงาน ระยะเวลา และรูปถ่าย",
     "others": {

@@ -17,7 +17,7 @@ const heroPrice = computed(() => {
   return {
     price: t('excavator.hero.price', { price: formatBaht(Math.min(...machines.map(machine => machine.prices.hour ?? Infinity))) }),
     note: t('excavator.hero.priceNote', {
-      shift: formatBaht(Math.min(...machines.map(machine => machine.prices.shift))),
+      shift: formatBaht(Math.min(...machines.map(machine => machine.prices.shift ?? Infinity))),
       hours: PRICING.delivery.excavatorFreeFromHours,
     }),
   };
@@ -70,7 +70,7 @@ const equipmentItems = computed(() =>
       to: localePath({ name: 'equipment-slug', params: { slug: item.id } }),
       prices: [
         { label: t('excavator.equipment.prices.hour'), value: formatPrice(item.prices.hour!) },
-        { label: t('excavator.equipment.prices.day'), value: formatPrice(item.prices.shift) },
+        { label: t('excavator.equipment.prices.day'), value: formatPrice(item.prices.shift!) },
       ],
     };
   }),
@@ -172,8 +172,8 @@ useServiceSeo({
   serviceTypes,
   catalogItems: tasksItems,
   priceRange: {
-    low: Math.min(...getListedEquipmentByCategory('excavator').map(e => e.prices.hour ?? e.prices.shift)),
-    high: Math.max(...getListedEquipmentByCategory('excavator').map(e => e.prices.shift)),
+    low: Math.min(...getListedEquipmentByCategory('excavator').flatMap(e => Object.values(e.prices))),
+    high: Math.max(...getListedEquipmentByCategory('excavator').flatMap(e => Object.values(e.prices))),
   },
 });
 </script>

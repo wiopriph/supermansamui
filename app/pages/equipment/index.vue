@@ -24,6 +24,7 @@ const categories = computed(() => {
       note: t(`notes.${key}`, {
         delivery: formatBaht(PRICING.delivery.excavator),
         hours: PRICING.delivery.excavatorFreeFromHours,
+        minHours: PRICING.truckMinHours,
       }),
       items,
     };
@@ -153,7 +154,7 @@ useHead(() => {
     "priceNote": "Экскаваторы считаем по часам, грузовики по рейсам. Оператор или водитель включён.",
     "notes": {
       "excavator": "Цена за час работы с оператором. При заказе от {hours} часов привозим бесплатно, на более короткую работу доставка {delivery}.",
-      "truck": "Цена за рейс или за смену, водитель включён. Самосвалы и грузовик для перевозки техники.",
+      "truck": "Цена за рейс или за час, водитель включён. Почасовой заказ от {minHours} часов. Самосвалы и грузовик для перевозки техники.",
       "tractor": "Чистовая планировка отвалом и покос высокой травы на открытых участках."
     },
     "summary": {
@@ -191,7 +192,7 @@ useHead(() => {
     "priceNote": "Excavators are priced by the hour, trucks by the trip. Operator or driver included.",
     "notes": {
       "excavator": "Hourly rate with an operator. Delivery is free for bookings of {hours} hours or more; for shorter jobs it is {delivery}.",
-      "truck": "Priced per trip or per shift, driver included. Dump trucks and a truck for moving machinery.",
+      "truck": "Priced per trip or per hour, driver included. Hourly bookings start at {minHours} hours. Dump trucks and a truck for moving machinery.",
       "tractor": "Final grading with a blade and mowing tall grass on open ground."
     },
     "summary": {
@@ -229,7 +230,7 @@ useHead(() => {
     "priceNote": "รถขุดคิดเป็นรายชั่วโมง รถบรรทุกคิดเป็นรายเที่ยว รวมคนขับแล้ว",
     "notes": {
       "excavator": "ราคาต่อชั่วโมงรวมคนขับ จ้าง {hours} ชั่วโมงขึ้นไปส่งเครื่องฟรี งานสั้นกว่านั้นคิดค่าขนส่ง {delivery}",
-      "truck": "คิดราคาเป็นรายเที่ยวหรือเหมาวัน รวมคนขับ มีรถดั๊มและรถบรรทุกสำหรับขนเครื่องจักร",
+      "truck": "คิดราคาเป็นรายเที่ยวหรือรายชั่วโมง รวมคนขับ จ้างรายชั่วโมงขั้นต่ำ {minHours} ชั่วโมง มีรถดั๊มและรถบรรทุกสำหรับขนเครื่องจักร",
       "tractor": "เกลี่ยปรับหน้าดินด้วยใบมีดและตัดหญ้าสูงบนพื้นที่โล่ง"
     },
     "summary": {

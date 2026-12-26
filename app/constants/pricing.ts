@@ -53,6 +53,9 @@ export const PRICING = {
     hour: 1200,
   },
 
+  // Shortest hourly booking of a truck
+  truckMinHours: 4,
+
   delivery: {
     excavator: 1000,
     excavatorFreeFromHours: 3,
