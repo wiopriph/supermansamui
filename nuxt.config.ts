@@ -1,3 +1,9 @@
+import { EQUIPMENT } from './app/data/equipment';
+
+
+// Machines hidden from the catalogue have no inbound links for the crawler to follow
+const equipmentRoutes = EQUIPMENT.flatMap(machine => ['', '/ru', '/th'].map(prefix => `${prefix}/equipment/${machine.id}`));
+
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   css: ['~/assets/css/main.css'],
@@ -62,7 +68,7 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ['/llms.txt', '/llms-full.txt'],
+      routes: ['/llms.txt', '/llms-full.txt', ...equipmentRoutes],
       // Pages as /path.html, not /path/index.html: the host then serves /path itself
       // instead of redirecting it to /path/, which the canonical and sitemap URLs do not use
       autoSubfolderIndex: false,

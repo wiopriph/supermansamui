@@ -39,7 +39,7 @@ const items = computed(() => {
 {
   "ru": {
     "jobs": "объектов на Самуи за последний год",
-    "machines": { "all": "своих машин с операторами: экскаваторы, самосвалы, трактор", "excavator": "своих экскаваторов от 3 до 13 тонн, с операторами", "truck": "своих грузовиков от 2 до 10 тонн, с водителями" },
+    "machines": { "all": "своих машин с операторами: экскаваторы, самосвалы, трактор", "excavator": "своих экскаваторов от 3 до 13 тонн, с операторами", "truck": "своих грузовиков от 4 до 10 тонн, с водителями" },
     "from": "от {price}",
     "perHour": "за час работы экскаватора с оператором",
     "perTrip": "за рейс грузовика с водителем",
@@ -47,7 +47,7 @@ const items = computed(() => {
   },
   "en": {
     "jobs": "jobs on Koh Samui in the last year",
-    "machines": { "all": "of our own machines with operators: excavators, dump trucks, a tractor", "excavator": "of our own excavators from 3 to 13 tonnes, with operators", "truck": "of our own trucks from 2 to 10 tonnes, with drivers" },
+    "machines": { "all": "of our own machines with operators: excavators, dump trucks, a tractor", "excavator": "of our own excavators from 3 to 13 tonnes, with operators", "truck": "of our own trucks from 4 to 10 tonnes, with drivers" },
     "from": "from {price}",
     "perHour": "per hour for an excavator with operator",
     "perTrip": "per trip for a truck with driver",
@@ -55,7 +55,7 @@ const items = computed(() => {
   },
   "th": {
     "jobs": "งานบนเกาะสมุยในปีที่ผ่านมา",
-    "machines": { "all": "เครื่องจักรของเราเองพร้อมคนขับ: รถขุด รถดั๊ม และรถไถ", "excavator": "รถขุดของเราเอง ขนาด 3 ถึง 13 ตัน พร้อมคนขับ", "truck": "รถบรรทุกของเราเอง ขนาด 2 ถึง 10 ตัน พร้อมคนขับ" },
+    "machines": { "all": "เครื่องจักรของเราเองพร้อมคนขับ: รถขุด รถดั๊ม และรถไถ", "excavator": "รถขุดของเราเอง ขนาด 3 ถึง 13 ตัน พร้อมคนขับ", "truck": "รถบรรทุกของเราเอง ขนาด 4 ถึง 10 ตัน พร้อมคนขับ" },
     "from": "เริ่ม {price}",
     "perHour": "ต่อชั่วโมง รถขุดพร้อมคนขับ",
     "perTrip": "ต่อเที่ยว รถบรรทุกพร้อมคนขับ",

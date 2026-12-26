@@ -217,7 +217,7 @@ useServiceSeo({
         },
         "v2": {
           "title": "Технику и людей",
-          "description": "Одиннадцать своих машин с операторами: экскаваторы от 3 до 13 тонн, самосвалы, грузовик с краном, трактор."
+          "description": "Девять своих машин с операторами: экскаваторы от 3 до 13 тонн, самосвалы, трактор."
         },
         "v3": {
           "title": "Вывоз и завоз",
@@ -380,7 +380,7 @@ useServiceSeo({
         },
         "v2": {
           "title": "Machines and people",
-          "description": "Eleven machines of our own with operators: excavators from 3 to 13 tonnes, dump trucks, a crane truck and a tractor."
+          "description": "Nine machines of our own with operators: excavators from 3 to 13 tonnes, dump trucks and a tractor."
         },
         "v3": {
           "title": "Haul-out and deliveries",
@@ -543,7 +543,7 @@ useServiceSeo({
         },
         "v2": {
           "title": "เครื่องจักรและคน",
-          "description": "เครื่องจักรของเราเองสิบเอ็ดคันพร้อมคนขับ ได้แก่รถขุด 3 ถึง 13 ตัน รถดั๊ม รถบรรทุกติดเครน และรถไถ"
+          "description": "เครื่องจักรของเราเองเก้าคันพร้อมคนขับ ได้แก่รถขุด 3 ถึง 13 ตัน รถดั๊ม และรถไถ"
         },
         "v3": {
           "title": "ขนออกและขนเข้า",

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { PRICING } from '~/constants/pricing';
-import { getEquipmentByCategory } from '~/data/equipment';
+import { getListedEquipmentByCategory } from '~/data/equipment';
 
 
 const { t, locale } = useI18n();
@@ -12,7 +12,7 @@ const heroDescription = computed(() => t('trucks.hero.description'));
 const formatBaht = (value: number) => `${new Intl.NumberFormat(locale.value).format(value)} ฿`;
 
 const heroPrice = computed(() => {
-  const machines = getEquipmentByCategory('truck');
+  const machines = getListedEquipmentByCategory('truck');
 
   return {
     price: t('trucks.hero.price', { price: formatBaht(Math.min(...machines.map(machine => machine.prices.trip ?? Infinity))) }),
@@ -45,21 +45,16 @@ const tasksItems = computed(() => [
     description: t('trucks.tasks.t4.description'),
   },
   {
-    icon: 'i-lucide-shovel',
+    icon: 'i-lucide-container',
     title: t('trucks.tasks.t5.title'),
     description: t('trucks.tasks.t5.description'),
-  },
-  {
-    icon: 'i-lucide-container',
-    title: t('trucks.tasks.t6.title'),
-    description: t('trucks.tasks.t6.description'),
   },
 ]);
 
 const formatPrice = (value: number) => formatBaht(value);
 
 const equipmentItems = computed(() =>
-  getEquipmentByCategory('truck').map(item => {
+  getListedEquipmentByCategory('truck').map(item => {
     const loc = item.i18n[locale.value as 'en' | 'ru' | 'th'] ?? item.i18n.en;
 
     return {
@@ -158,8 +153,8 @@ useServiceSeo({
   serviceTypes,
   catalogItems: tasksItems,
   priceRange: {
-    low: Math.min(...getEquipmentByCategory('truck').map(e => e.prices.trip ?? e.prices.shift)),
-    high: Math.max(...getEquipmentByCategory('truck').map(e => e.prices.shift)),
+    low: Math.min(...getListedEquipmentByCategory('truck').map(e => e.prices.trip ?? e.prices.shift)),
+    high: Math.max(...getListedEquipmentByCategory('truck').map(e => e.prices.shift)),
   },
 });
 </script>
@@ -186,7 +181,7 @@ useServiceSeo({
       },
       "hero": {
         "title": "Самосвалы и грузоперевозки на Самуи",
-        "description": "Грузовики и самосвалы от 2 до 10 тонн, грузовик с краном и платформа для техники. Вывозим грунт и мусор, привозим песок, щебень и стройматериалы.",
+        "description": "Самосвалы от 4 до 10 тонн и грузовик для перевозки техники. Вывозим грунт и мусор, привозим песок, щебень и стройматериалы.",
         "price": "от {price}/рейс",
         "priceNote": "Смена от {shift}. Водитель включён."
       },
@@ -195,7 +190,7 @@ useServiceSeo({
         "title": "Что возим",
         "t1": {
           "title": "Грунт после копки",
-          "description": "Землю, глину и камни из котлованов и траншей. Считаем рейсы по объёму: Hino 300 берёт пять тонн, Isuzu Elf - три."
+          "description": "Землю, глину и камни из котлованов и траншей. Считаем рейсы по объёму: Hino 300 берёт пять тонн, Hino Ranger FC - четыре."
         },
         "t2": {
           "title": "Строительный мусор",
@@ -210,10 +205,6 @@ useServiceSeo({
           "description": "Арматура, балки, фермы, готовые металлоконструкции. Для стройки можем возить по графику, чтобы металл приезжал к нужному этапу."
         },
         "t5": {
-          "title": "Грузы с разгрузкой краном",
-          "description": "Восьмитонный Hino с краном сам снимает трубы, блоки, генераторы и оборудование там, где нет погрузчика."
-        },
-        "t6": {
           "title": "Техника и нестандартные грузы",
           "description": "Экскаваторы и оборудование на платформе между объектами. Берём и нестандартные перевозки: обсудим груз, маршрут и разрешения."
         }
@@ -246,7 +237,7 @@ useServiceSeo({
         "title": "Как считаем перевозку",
         "driver": {
           "title": "Рейс или смена",
-          "description": "Рейс малого грузовика стоит от 700 ฿, смена от 3 000 ฿. Если рейсов много, смена обычно выгоднее."
+          "description": "Рейс стоит от 1 500 ฿, смена от 5 500 ฿. Если рейсов много, смена обычно выгоднее."
         },
         "routing": {
           "title": "Рейсы по объёму",
@@ -254,7 +245,7 @@ useServiceSeo({
         },
         "flexible": {
           "title": "Погрузка",
-          "description": "Сыпучее грузим своим экскаватором, штучное - краном на грузовике. Ручную погрузку обсуждаем отдельно."
+          "description": "Сыпучее грузим своим экскаватором. Ручную погрузку обсуждаем отдельно."
         }
       },
       "faq": {
@@ -285,7 +276,7 @@ useServiceSeo({
         },
         "q7": {
           "question": "Как заказать перевозку экскаватора или оборудования?",
-          "answer": "Пришлите модель, массу, габариты, фото и точки погрузки и доставки. Сообщите, может ли техника заехать на платформу своим ходом. Подберём транспорт и при необходимости согласуем кран для погрузки."
+          "answer": "Пришлите модель, массу, габариты, фото и точки погрузки и доставки. Сообщите, может ли техника заехать на платформу своим ходом. Подберём транспорт и согласуем способ погрузки."
         }
       },
       "photos": {
@@ -333,7 +324,7 @@ useServiceSeo({
       },
       "hero": {
         "title": "Dump Truck & Hauling Services on Koh Samui",
-        "description": "Trucks and dump trucks from 2 to 10 tonnes, a crane truck and a flatbed for machinery. We haul away soil and rubble and deliver sand, gravel and building materials.",
+        "description": "Dump trucks from 4 to 10 tonnes and a truck for moving machinery. We haul away soil and rubble and deliver sand, gravel and building materials.",
         "price": "from {price}/trip",
         "priceNote": "Full shift from {shift}. Driver included."
       },
@@ -342,7 +333,7 @@ useServiceSeo({
         "title": "What we haul",
         "t1": {
           "title": "Spoil from excavations",
-          "description": "Soil, clay and rock from pits and trenches. We count trips from the volume: the Hino 300 carries five tonnes, the Isuzu Elf three."
+          "description": "Soil, clay and rock from pits and trenches. We count trips from the volume: the Hino 300 carries five tonnes, the Hino Ranger FC four."
         },
         "t2": {
           "title": "Construction waste",
@@ -357,10 +348,6 @@ useServiceSeo({
           "description": "Rebar, beams, trusses and fabricated steelwork. For a building site we can deliver to a schedule so the steel arrives for the right stage."
         },
         "t5": {
-          "title": "Loads unloaded by crane",
-          "description": "The eight-tonne Hino with a crane lifts off pipes, blocks, generators and equipment where there is no forklift."
-        },
-        "t6": {
           "title": "Machinery and unusual cargo",
           "description": "Excavators and plant on a flatbed between sites. We also take on unusual loads: we will talk through the cargo, the route and any permits."
         }
@@ -393,7 +380,7 @@ useServiceSeo({
         "title": "How we price haulage",
         "driver": {
           "title": "Per trip or per shift",
-          "description": "A trip in a small truck starts at 700 ฿, a shift at 3,000 ฿. With many trips, a shift usually works out cheaper."
+          "description": "A trip starts at 1,500 ฿, a shift at 5,500 ฿. With many trips, a shift usually works out cheaper."
         },
         "routing": {
           "title": "Trips worked out from volume",
@@ -401,7 +388,7 @@ useServiceSeo({
         },
         "flexible": {
           "title": "Loading",
-          "description": "Bulk material is loaded by our excavator, single items by the truck's own crane. Hand loading is agreed separately."
+          "description": "Bulk material is loaded by our excavator. Hand loading is agreed separately."
         }
       },
       "faq": {
@@ -432,7 +419,7 @@ useServiceSeo({
         },
         "q7": {
           "question": "How do I book excavator or equipment transport?",
-          "answer": "Send the model, weight, dimensions, photos, and pickup and delivery locations. Tell us whether the machine can drive onto a platform under its own power. We’ll select the transport and arrange crane loading if needed."
+          "answer": "Send the model, weight, dimensions, photos, and pickup and delivery locations. Tell us whether the machine can drive onto a platform under its own power. We’ll select the transport and agree how it will be loaded."
         }
       },
       "photos": {
@@ -480,7 +467,7 @@ useServiceSeo({
       },
       "hero": {
         "title": "รถดั๊มและบริการขนส่งบนเกาะสมุย",
-        "description": "รถบรรทุกและรถดั๊มขนาด 2 ถึง 10 ตัน รถบรรทุกติดเครน และรถพื้นเรียบสำหรับขนเครื่องจักร รับขนดินและเศษวัสดุออก ส่งทราย หิน และวัสดุก่อสร้าง",
+        "description": "รถดั๊มขนาด 4 ถึง 10 ตัน และรถบรรทุกสำหรับขนเครื่องจักร รับขนดินและเศษวัสดุออก ส่งทราย หิน และวัสดุก่อสร้าง",
         "price": "เริ่ม {price}/เที่ยว",
         "priceNote": "เหมาวันเริ่ม {shift} รวมคนขับ"
       },
@@ -489,7 +476,7 @@ useServiceSeo({
         "title": "งานขนส่งที่เรารับ",
         "t1": {
           "title": "ดินจากงานขุด",
-          "description": "ดิน ดินเหนียว และหินจากบ่อและร่องขุด คิดจำนวนเที่ยวจากปริมาตร Hino 300 บรรทุกได้ห้าตัน Isuzu Elf สามตัน"
+          "description": "ดิน ดินเหนียว และหินจากบ่อและร่องขุด คิดจำนวนเที่ยวจากปริมาตร Hino 300 บรรทุกได้ห้าตัน Hino Ranger FC สี่ตัน"
         },
         "t2": {
           "title": "เศษวัสดุก่อสร้าง",
@@ -504,10 +491,6 @@ useServiceSeo({
           "description": "เหล็กเส้น คาน โครงถัก และโครงสร้างเหล็กสำเร็จรูป สำหรับไซต์ก่อสร้างเราส่งตามตารางได้ เพื่อให้เหล็กมาถึงตรงกับขั้นตอนงาน"
         },
         "t5": {
-          "title": "ของที่ต้องใช้เครนยกลง",
-          "description": "Hino แปดตันติดเครนยกท่อ บล็อก เครื่องปั่นไฟ และอุปกรณ์ลงได้เองในที่ที่ไม่มีรถยก"
-        },
-        "t6": {
           "title": "เครื่องจักรและของพิเศษ",
           "description": "ขนรถขุดและอุปกรณ์ระหว่างไซต์ด้วยรถพื้นเรียบ และรับงานขนส่งพิเศษ โดยคุยเรื่องสินค้า เส้นทาง และใบอนุญาตกันก่อน"
         }
@@ -540,7 +523,7 @@ useServiceSeo({
         "title": "เราคิดค่าขนส่งอย่างไร",
         "driver": {
           "title": "รายเที่ยวหรือเหมาวัน",
-          "description": "รถบรรทุกเล็กเริ่มเที่ยวละ 700 ฿ เหมาวันเริ่ม 3,000 ฿ ถ้าต้องวิ่งหลายเที่ยว เหมาวันมักคุ้มกว่า"
+          "description": "เริ่มเที่ยวละ 1,500 ฿ เหมาวันเริ่ม 5,500 ฿ ถ้าต้องวิ่งหลายเที่ยว เหมาวันมักคุ้มกว่า"
         },
         "routing": {
           "title": "จำนวนเที่ยวตามปริมาตร",
@@ -548,7 +531,7 @@ useServiceSeo({
         },
         "flexible": {
           "title": "การตักขึ้นรถ",
-          "description": "วัสดุมวลรวมตักด้วยรถขุดของเรา ของเป็นชิ้นยกด้วยเครนบนรถ ส่วนการยกด้วยแรงคนตกลงกันแยกต่างหาก"
+          "description": "วัสดุมวลรวมตักด้วยรถขุดของเรา ส่วนการยกด้วยแรงคนตกลงกันแยกต่างหาก"
         }
       },
       "faq": {
@@ -579,7 +562,7 @@ useServiceSeo({
         },
         "q7": {
           "question": "จองขนย้ายรถขุดหรืออุปกรณ์อย่างไร?",
-          "answer": "ส่งรุ่น น้ำหนัก ขนาด รูปถ่าย และจุดรับส่ง พร้อมแจ้งว่าเครื่องจักรขับขึ้นรถบรรทุกได้เองหรือไม่ เราจะเลือกรถและตกลงการใช้เครนช่วยขึ้นของหากจำเป็น"
+          "answer": "ส่งรุ่น น้ำหนัก ขนาด รูปถ่าย และจุดรับส่ง พร้อมแจ้งว่าเครื่องจักรขับขึ้นรถบรรทุกได้เองหรือไม่ เราจะเลือกรถและตกลงวิธีขึ้นของ"
         }
       },
       "photos": {

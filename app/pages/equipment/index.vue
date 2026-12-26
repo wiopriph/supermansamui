@@ -136,13 +136,13 @@ useHead(() => {
   "ru": {
     "seo": {
       "title": "Аренда строительной техники на Самуи",
-      "description": "Собственный парк техники Superman Samui на Ко Самуи: 5 экскаваторов, 6 грузовиков, трактор. Технические характеристики, стоимость аренды и фотографии каждой единицы.",
+      "description": "Собственный парк техники Superman Samui на Ко Самуи: 5 экскаваторов, 3 грузовика, трактор. Технические характеристики, стоимость аренды и фотографии каждой единицы.",
       "keywords": "строительная техника Самуи, аренда экскаватора Самуи, самосвал Ко Самуи, трактор аренда Самуи, строительные работы Самуи, Superman Samui техника",
       "imageAlt": "Строительная техника Superman Samui на Ко Самуи",
       "intro": "Весь парк находится в собственности компании и постоянно базируется на Ко Самуи - без посредников и ожидания доставки с материка. Операторы работают с этой техникой каждый день, поэтому мы гарантируем точные сроки и предсказуемое качество работ."
     },
     "title": "Техника и цены",
-    "description": "Экскаваторы от 3 до 13 тонн, грузовики от 2 до 10 тонн и трактор. Все машины наши, стоят на Самуи и работают с нашими операторами.",
+    "description": "Экскаваторы от 3 до 13 тонн, грузовики от 4 до 10 тонн и трактор. Все машины наши, стоят на Самуи и работают с нашими операторами.",
     "categories": {
       "excavator": "Экскаваторы",
       "truck": "Грузовики",
@@ -153,12 +153,12 @@ useHead(() => {
     "priceNote": "Экскаваторы считаем по часам, грузовики по рейсам. Оператор или водитель включён.",
     "notes": {
       "excavator": "Цена за час работы с оператором. При заказе от {hours} часов привозим бесплатно, на более короткую работу доставка {delivery}.",
-      "truck": "Цена за рейс или за смену, водитель включён. Самосвалы, грузовик с краном и платформа для перевозки техники.",
+      "truck": "Цена за рейс или за смену, водитель включён. Самосвалы и грузовик для перевозки техники.",
       "tractor": "Чистовая планировка отвалом и покос высокой травы на открытых участках."
     },
     "summary": {
       "excavator": "экскаваторов от 3 до 13 тонн",
-      "truck": "грузовиков от 2 до 10 тонн",
+      "truck": "грузовиков от 4 до 10 тонн",
       "tractor": "трактор с отвалом и косилкой",
       "delivery": "доставка экскаватора при заказе от {hours} часов"
     },
@@ -174,13 +174,13 @@ useHead(() => {
   "en": {
     "seo": {
       "title": "Construction Equipment Rental on Koh Samui",
-      "description": "Superman Samui owns and operates 12 machines on Koh Samui: 5 excavators, 6 trucks and a tractor. Full specifications, rental rates and photos for every unit.",
+      "description": "Superman Samui owns and operates 9 machines on Koh Samui: 5 excavators, 3 trucks and a tractor. Full specifications, rental rates and photos for every unit.",
       "keywords": "construction equipment Koh Samui, excavator rental Samui, dump truck rental Samui, tractor Samui, earthworks machinery Samui, Superman Samui equipment",
       "imageAlt": "Superman Samui construction equipment fleet on Koh Samui",
       "intro": "All machinery is company-owned and permanently based on Koh Samui - no middlemen, no waiting for mainland deliveries. Our operators work with these machines daily, so you get reliable schedules and consistent quality on every job."
     },
     "title": "Machines and rates",
-    "description": "Excavators from 3 to 13 tonnes, trucks from 2 to 10 tonnes and a tractor. Every machine is ours, based on Koh Samui and run by our own operators.",
+    "description": "Excavators from 3 to 13 tonnes, trucks from 4 to 10 tonnes and a tractor. Every machine is ours, based on Koh Samui and run by our own operators.",
     "categories": {
       "excavator": "Excavators",
       "truck": "Trucks",
@@ -191,12 +191,12 @@ useHead(() => {
     "priceNote": "Excavators are priced by the hour, trucks by the trip. Operator or driver included.",
     "notes": {
       "excavator": "Hourly rate with an operator. Delivery is free for bookings of {hours} hours or more; for shorter jobs it is {delivery}.",
-      "truck": "Priced per trip or per shift, driver included. Dump trucks, a crane truck and a flatbed for moving machinery.",
+      "truck": "Priced per trip or per shift, driver included. Dump trucks and a truck for moving machinery.",
       "tractor": "Final grading with a blade and mowing tall grass on open ground."
     },
     "summary": {
       "excavator": "excavators from 3 to 13 tonnes",
-      "truck": "trucks from 2 to 10 tonnes",
+      "truck": "trucks from 4 to 10 tonnes",
       "tractor": "tractor with a blade and a mower",
       "delivery": "excavator delivery on bookings of {hours} hours or more"
     },
@@ -212,13 +212,13 @@ useHead(() => {
   "th": {
     "seo": {
       "title": "เครื่องจักรก่อสร้าง เกาะสมุย - รถขุด รถดั๊มพ์ แทรกเตอร์",
-      "description": "Superman Samui มีเครื่องจักร 12 คันบนเกาะสมุย: รถขุด 5 คัน รถบรรทุก 6 คัน และแทรกเตอร์ พร้อมสเปค ราคา และรูปภาพ",
+      "description": "Superman Samui มีเครื่องจักร 9 คันบนเกาะสมุย: รถขุด 5 คัน รถบรรทุก 3 คัน และแทรกเตอร์ พร้อมสเปค ราคา และรูปภาพ",
       "keywords": "เครื่องจักรก่อสร้างเกาะสมุย, เช่ารถขุดสมุย, รถดั๊มพ์สมุย, แทรกเตอร์สมุย, งานดินสมุย, Superman Samui",
       "imageAlt": "เครื่องจักรก่อสร้าง Superman Samui บนเกาะสมุย",
       "intro": "เครื่องจักรทั้งหมดเป็นของบริษัทและประจำอยู่บนเกาะสมุย ไม่มีตัวกลาง ไม่ต้องรอขนส่งจากแผ่นดินใหญ่ ผู้ควบคุมของเราทำงานกับเครื่องจักรเหล่านี้ทุกวัน จึงรับประกันตารางงานที่แม่นยำและคุณภาพงานที่สม่ำเสมอ"
     },
     "title": "เครื่องจักรและราคา",
-    "description": "รถขุดขนาด 3 ถึง 13 ตัน รถบรรทุกขนาด 2 ถึง 10 ตัน และรถไถ ทุกคันเป็นของเราเอง ประจำอยู่บนเกาะสมุย และทำงานโดยคนขับของเรา",
+    "description": "รถขุดขนาด 3 ถึง 13 ตัน รถบรรทุกขนาด 4 ถึง 10 ตัน และรถไถ ทุกคันเป็นของเราเอง ประจำอยู่บนเกาะสมุย และทำงานโดยคนขับของเรา",
     "categories": {
       "excavator": "รถขุด",
       "truck": "รถบรรทุก",
@@ -229,12 +229,12 @@ useHead(() => {
     "priceNote": "รถขุดคิดเป็นรายชั่วโมง รถบรรทุกคิดเป็นรายเที่ยว รวมคนขับแล้ว",
     "notes": {
       "excavator": "ราคาต่อชั่วโมงรวมคนขับ จ้าง {hours} ชั่วโมงขึ้นไปส่งเครื่องฟรี งานสั้นกว่านั้นคิดค่าขนส่ง {delivery}",
-      "truck": "คิดราคาเป็นรายเที่ยวหรือเหมาวัน รวมคนขับ มีรถดั๊ม รถบรรทุกติดเครน และรถพื้นเรียบสำหรับขนเครื่องจักร",
+      "truck": "คิดราคาเป็นรายเที่ยวหรือเหมาวัน รวมคนขับ มีรถดั๊มและรถบรรทุกสำหรับขนเครื่องจักร",
       "tractor": "เกลี่ยปรับหน้าดินด้วยใบมีดและตัดหญ้าสูงบนพื้นที่โล่ง"
     },
     "summary": {
       "excavator": "รถขุด ขนาด 3 ถึง 13 ตัน",
-      "truck": "รถบรรทุก ขนาด 2 ถึง 10 ตัน",
+      "truck": "รถบรรทุก ขนาด 4 ถึง 10 ตัน",
       "tractor": "รถไถพร้อมใบมีดและเครื่องตัดหญ้า",
       "delivery": "ค่าส่งรถขุดเมื่อจ้าง {hours} ชั่วโมงขึ้นไป"
     },

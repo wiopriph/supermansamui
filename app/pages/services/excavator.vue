@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { PRICING } from '~/constants/pricing';
-import { getEquipmentByCategory } from '~/data/equipment';
+import { getListedEquipmentByCategory } from '~/data/equipment';
 
 
 const { t, locale } = useI18n();
@@ -12,7 +12,7 @@ const heroDescription = computed(() => t('excavator.hero.description'));
 const formatBaht = (value: number) => `${new Intl.NumberFormat(locale.value).format(value)} ฿`;
 
 const heroPrice = computed(() => {
-  const machines = getEquipmentByCategory('excavator');
+  const machines = getListedEquipmentByCategory('excavator');
 
   return {
     price: t('excavator.hero.price', { price: formatBaht(Math.min(...machines.map(machine => machine.prices.hour ?? Infinity))) }),
@@ -59,7 +59,7 @@ const tasksItems = computed(() => [
 const formatPrice = (value: number) => formatBaht(value);
 
 const equipmentItems = computed(() =>
-  getEquipmentByCategory('excavator').map(item => {
+  getListedEquipmentByCategory('excavator').map(item => {
     const loc = item.i18n[locale.value as 'en' | 'ru' | 'th'] ?? item.i18n.en;
 
     return {
@@ -172,8 +172,8 @@ useServiceSeo({
   serviceTypes,
   catalogItems: tasksItems,
   priceRange: {
-    low: Math.min(...getEquipmentByCategory('excavator').map(e => e.prices.hour ?? e.prices.shift)),
-    high: Math.max(...getEquipmentByCategory('excavator').map(e => e.prices.shift)),
+    low: Math.min(...getListedEquipmentByCategory('excavator').map(e => e.prices.hour ?? e.prices.shift)),
+    high: Math.max(...getListedEquipmentByCategory('excavator').map(e => e.prices.shift)),
   },
 });
 </script>
@@ -265,7 +265,7 @@ useServiceSeo({
         "title": "Условия аренды",
         "flexible": {
           "title": "Час, смена или объём",
-          "description": "Мини-экскаватор стоит 1 000 ฿ в час или 8 000 ฿ за смену. Если объём понятен заранее, называем цену за всю работу."
+          "description": "Мини-экскаватор стоит 1 200 ฿ в час или 9 600 ฿ за смену. Если объём понятен заранее, называем цену за всю работу."
         },
         "machine": {
           "title": "Доставка",
@@ -429,7 +429,7 @@ useServiceSeo({
         "title": "Hire terms",
         "flexible": {
           "title": "By the hour, shift or job",
-          "description": "A mini excavator is 1,000 ฿ an hour or 8,000 ฿ a shift. When the scope is clear in advance, we quote a price for the whole job."
+          "description": "A mini excavator is 1,200 ฿ an hour or 9,600 ฿ a shift. When the scope is clear in advance, we quote a price for the whole job."
         },
         "machine": {
           "title": "Delivery",
@@ -593,7 +593,7 @@ useServiceSeo({
         "title": "เงื่อนไขการเช่า",
         "flexible": {
           "title": "รายชั่วโมง เหมาวัน หรือเหมางาน",
-          "description": "รถขุดเล็กชั่วโมงละ 1,000 ฿ หรือเหมาวัน 8,000 ฿ หากขอบเขตงานชัดเจนตั้งแต่ต้น เราเสนอราคาเหมาทั้งงาน"
+          "description": "รถขุดเล็กชั่วโมงละ 1,200 ฿ หรือเหมาวัน 9,600 ฿ หากขอบเขตงานชัดเจนตั้งแต่ต้น เราเสนอราคาเหมาทั้งงาน"
         },
         "machine": {
           "title": "ค่าขนส่งเครื่อง",

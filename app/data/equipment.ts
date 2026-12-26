@@ -68,7 +68,7 @@ export const EQUIPMENT: Equipment[] = [
     name: 'Komatsu PC30-7',
     image: '/images/equipment/excavators/komatsu-pc30-7.webp',
     gallery: ['/images/equipment/excavators/komatsu-pc30-7.webp'],
-    prices: { hour: 1000, shift: 8000 },
+    prices: { hour: 1200, shift: 9600 },
     specs: {
       operatingWeight: '3 100 kg',
       bucketCapacity: '0.09 m³',
@@ -122,7 +122,7 @@ export const EQUIPMENT: Equipment[] = [
     name: 'Yanmar B32',
     image: '/images/equipment/excavators/yanmar-b32.webp',
     gallery: ['/images/equipment/excavators/yanmar-b32.webp'],
-    prices: { hour: 1000, shift: 8000 },
+    prices: { hour: 1200, shift: 9600 },
     specs: {
       operatingWeight: '3 200 kg',
       bucketCapacity: '0.10 m³',
@@ -176,7 +176,7 @@ export const EQUIPMENT: Equipment[] = [
     name: 'Caterpillar 305CR',
     image: '/images/equipment/excavators/cat-305cr.webp',
     gallery: ['/images/equipment/excavators/cat-305cr.webp'],
-    prices: { hour: 1200, shift: 9600 },
+    prices: { hour: 1500, shift: 12000 },
     specs: {
       operatingWeight: '5 760 kg',
       bucketCapacity: '0.18 m³',
@@ -230,7 +230,7 @@ export const EQUIPMENT: Equipment[] = [
     name: 'Yanmar ViO70',
     image: '/images/equipment/excavators/yanmar-vio70.webp',
     gallery: ['/images/equipment/excavators/yanmar-vio70.webp'],
-    prices: { hour: 1500, shift: 12000 },
+    prices: { hour: 1800, shift: 14000 },
     specs: {
       operatingWeight: '7 530 kg',
       bucketCapacity: '0.28 m³',
@@ -284,7 +284,7 @@ export const EQUIPMENT: Equipment[] = [
     name: 'Komatsu PC128US',
     image: '/images/equipment/excavators/komatsu-pc128us.webp',
     gallery: ['/images/equipment/excavators/komatsu-pc128us.webp'],
-    prices: { hour: 2200, shift: 17600 },
+    prices: { hour: 2500, shift: 20000 },
     specs: {
       operatingWeight: '13 200 kg',
       bucketCapacity: '0.50 m³',
@@ -337,6 +337,7 @@ export const EQUIPMENT: Equipment[] = [
   {
     id: 'isuzu-elf',
     category: 'truck',
+    isUnlisted: true,
     name: 'Isuzu ELF',
     image: '/images/equipment/trucks/isuzu_elf.webp',
     gallery: ['/images/equipment/trucks/isuzu_elf.webp'],
@@ -495,6 +496,7 @@ export const EQUIPMENT: Equipment[] = [
   {
     id: 'hino-ranger-4d',
     category: 'truck',
+    isUnlisted: true,
     name: 'Hino Ranger 4D',
     image: '/images/equipment/trucks/hino_ranger_4d.webp',
     gallery: ['/images/equipment/trucks/hino_ranger_4d.webp'],
@@ -654,6 +656,7 @@ export const EQUIPMENT: Equipment[] = [
   {
     id: 'deva-hercules',
     category: 'truck',
+    isUnlisted: true,
     name: 'Deva Hercules',
     image: '/images/equipment/trucks/deva_hercules.webp',
     gallery: ['/images/equipment/trucks/deva_hercules.webp'],
@@ -783,4 +786,8 @@ export function getEquipmentByService(service: string): Equipment[] {
 
 export function getListedEquipment(): Equipment[] {
   return EQUIPMENT.filter(item => !item.isUnlisted);
+}
+
+export function getListedEquipmentByCategory(category: EquipmentCategory): Equipment[] {
+  return EQUIPMENT.filter(item => !item.isUnlisted && item.category === category);
 }
